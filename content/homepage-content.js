@@ -80,7 +80,7 @@ window.SHAOTING_HOME_CONTENT = {
           "English / 中文"
         ],
         "primary": "Download AUV",
-        "url": "https://github.com/ShaoJHe-SilkRoad/UMA/releases/download/v1.0.0/AUV_Mac_1.0.0_Universal.dmg",
+        "url": "https://shaotinghe.com/downloads/AUV_Mac_1.0.0_Universal.dmg",
         "secondary": "Installation guide",
         "secondaryUrl": "/auv/install/",
         "caption": "AUV 1.0.0 on macOS · Claude's usage card, sample data",
@@ -423,7 +423,7 @@ window.SHAOTING_HOME_CONTENT = {
           "English / 中文"
         ],
         "primary": "下载 AUV",
-        "url": "https://github.com/ShaoJHe-SilkRoad/UMA/releases/download/v1.0.0/AUV_Mac_1.0.0_Universal.dmg",
+        "url": "https://shaotinghe.com/downloads/AUV_Mac_1.0.0_Universal.dmg",
         "secondary": "安装指南",
         "secondaryUrl": "/auv/install/",
         "caption": "AUV 1.0.0 · macOS 上 Claude 的用量卡片（示例数据）",

@@ -15,7 +15,8 @@ window.AUV_RELEASES = {
   "macos": {
     "version": "1.0.0",
     "build": "2026112607",
-    "url": "https://github.com/ShaoJHe-SilkRoad/UMA/releases/download/v1.0.0/AUV_Mac_1.0.0_Universal.dmg",
+    "url": "https://shaotinghe.com/downloads/AUV_Mac_1.0.0_Universal.dmg",
+    "mirror": "https://github.com/ShaoJHe-SilkRoad/UMA/releases/download/v1.0.0/AUV_Mac_1.0.0_Universal.dmg",
     "release": "https://github.com/ShaoJHe-SilkRoad/UMA/releases/tag/v1.0.0",
     "sha256": "2f904f2b2828b0d5b0046ce7b6999e9b8216c036fe09fd529d535c54f37cd4d9",
     "bytes": 18812440,

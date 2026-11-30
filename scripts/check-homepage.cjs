@@ -241,6 +241,20 @@ for (const lang of ['en', 'zh-Hans']) {
 }
 for (const platform of ['macos','windows']) assert.equal((install.match(new RegExp('data-platform="'+platform+'"','g'))||[]).length,2,'Install guide has each platform mark in both languages');
 console.log('PASS: current Mac checksum and release links; English-first guide; Apple/Microsoft download marks in both locales.');
+{
+ // The site hosts only the current Mac DMG: publishing a new version
+ // replaces the file, it never adds a second one. GitHub stays the mirror.
+ const dir=path.join(root,'downloads'),mac=releaseData.macos;
+ const dmgs=fs.readdirSync(dir).filter(f=>f.toLowerCase().endsWith('.dmg'));
+ assert.deepEqual(dmgs,[path.basename(mac.url)],'downloads/ holds exactly one DMG, the current Mac version');
+ assert(mac.url.startsWith('https://shaotinghe.com/downloads/'),'Mac download is served from the site');
+ assert(mac.mirror && mac.mirror.includes('/releases/download/v'+mac.version+'/'),'GitHub mirror points at the same version');
+ const file=fs.readFileSync(path.join(dir,dmgs[0]));
+ assert.equal(file.length,mac.bytes,'hosted DMG size matches the release');
+ assert.equal(require('node:crypto').createHash('sha256').update(file).digest('hex'),mac.sha256,'hosted DMG checksum matches the release');
+ assert(install.includes(mac.mirror),'Install guide keeps the GitHub mirror link');
+ console.log('PASS: one hosted Mac DMG, current version, checksum and size match; GitHub mirror linked.');
+}
 
 
 // A failed metadata/content request must never replace two static choices with a legacy single download.
