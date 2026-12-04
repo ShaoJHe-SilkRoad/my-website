@@ -39,7 +39,7 @@
 <p>Expected SHA-256: <strong>a16ac520c8a929148eda4086e1ecab27606f630e0b9e413d1310861a60bc38a2</strong>. The ZIP is 70,461,229 bytes.</p>
 <p><a href="https://github.com/ShaoJHe-SilkRoad/UMA/releases/tag/v0.18.7-win">Windows release notes</a> · <a href="https://github.com/ShaoJHe-SilkRoad/UMA/releases/download/v0.18.7-win/HASHES.txt">Checksums</a> · <a href="https://github.com/ShaoJHe-SilkRoad/UMA/releases/download/v0.18.7-win/RELEASE-MANIFEST.json">Release manifest</a> · <a href="https://github.com/ShaoJHe-SilkRoad/UMA/issues">Report a problem</a></p>
 </section><section aria-labelledby="macos-installation-guide"><h2 id="macos-installation-guide">macOS 1.0.0</h2>
-<p><strong>macOS 14 or later · Apple silicon or Intel</strong> — one Universal download, build <strong>2026112607</strong>. Developer ID signed and Apple notarized.</p>
+<p><strong>macOS 14 or later · Apple silicon or Intel</strong> — one Universal download, build <strong>2026120401</strong>. Developer ID signed and Apple notarized.</p>
 <h3>Install or update</h3>
 <ol>
 <li><a href="https://shaotinghe.com/downloads/AUV_Mac_1.0.0_Universal.dmg">Download AUV_Mac_1.0.0_Universal.dmg</a> (or <a href="https://github.com/ShaoJHe-SilkRoad/UMA/releases/download/v1.0.0/AUV_Mac_1.0.0_Universal.dmg">from GitHub</a>). Choose the app DMG, not GitHub’s source archive.</li>
@@ -54,8 +54,8 @@
 <li><strong>ThreadOS:</strong> prepare model and thinking-level instructions for your coding team, then copy them to your Leader. <a href="/threados/">ThreadOS guide</a>.</li>
 <li><strong>Sectorium:</strong> load a Mac development volume, unload it while keeping the drive connected, or disconnect the entire external drive. <a href="/sectorium/">Sectorium guide and current progress</a>.</li>
 </ul>
-<p><strong>This 1.0.0</strong> (build 2026112607) replaces the 1.0.0 first published earlier on 26 November (build 2026112605), where the main window’s content sat under the title bar and clicks could land on the wrong control, and the 1.0.0 that followed. If you installed either, install this one.</p>
-<p><strong>New in 1.0:</strong> one usage card on every surface (the 5-hour level above the 7-day level, each with its reset time); three looks in Settings → General → Look: <strong>Standard</strong>, <strong>Wabi-sabi</strong> and <strong>Brutalist</strong>, each with its own welcome sound; the AUV / Sectorium switch and Refresh All sit beside the window buttons, and the window is one colour; Gemini usage through the Safari Bridge, and Antigravity is back; an agent whose monitoring you turned off comes back from Settings → Agents → <strong>Turned Off</strong>. The included Safari Bridge is 0.15.1: choose <strong>Update Safari Bridge</strong> on Claude’s page once.</p>
+<p><strong>This 1.0.0</strong> (build 2026120401, 3 December) replaces every earlier 1.0 package: builds 2026112605 and 2026120401, and the withdrawn 1.0.1. It fixes Claude’s sign-in loop in Safari: signed out of claude.ai, the page AUV opened closed itself while you were signing in and asked again next time. Now Claude’s page shows <strong>Sign In to Claude in Safari</strong>; sign in there and AUV reads the figures by itself within about half a minute. If you installed any earlier 1.0, install this one.</p>
+<p><strong>New in 1.0:</strong> one usage card on every surface (the 5-hour level above the 7-day level, each with its reset time); three looks in Settings → General → Look: <strong>Standard</strong>, <strong>Wabi-sabi</strong> and <strong>Brutalist</strong>, each with its own welcome sound; the AUV / Sectorium switch and Refresh All sit beside the window buttons, and the window is one colour; Gemini usage through the Safari Bridge, and Antigravity is back; an agent whose monitoring you turned off comes back from Settings → Agents → <strong>Turned Off</strong>. The included Safari Bridge is 0.15.2; AUV replaces an older one by itself when it starts. If it ever isn’t the right version, Claude’s and Gemini’s pages offer <strong>Force Reinstall</strong> and <strong>Force Uninstall</strong>.</p>
 <figure><img src="/assets/auv-100/look-wabisabi-en.png" alt="AUV 1.0.0 in the Wabi-sabi look: Claude’s usage card with its 5-hour and 7-day levels" width="1524" height="1079" loading="lazy"><figcaption>AUV 1.0.0 · Wabi-sabi look · sample data. Also: <a href="/assets/auv-100/look-standard-en.png">Standard</a> · <a href="/assets/auv-100/look-brutalist-en.png">Brutalist</a></figcaption></figure>
 <p><strong>New in 0.18.11:</strong> Sectorium’s Disconnect works in one click again. It no longer stops at “an app is using this drive” while a development volume is loaded, and it ejects disk images stored on the drive first, such as an installer opened from a development volume. <a href="https://github.com/ShaoJHe-SilkRoad/UMA/releases/download/v1.0.0/AUV_Mac_1.0.0_Universal.zip">A ZIP</a> is still available.</p>
 <p><strong>New in 0.18.10:</strong> A new icon: a bowing Qing attendant raising a ruler. AUV welcomes you with the first seven notes of 门楼; five quick clicks on its Dock icon or menu-bar button play them again. Claude syncs no longer stop for good: Claude’s page offers a one-click update to the included Safari Bridge 0.14.7. Sectorium loads and unloads faster, protects a volume when the drive is unplugged without Disconnect, and can register the volumes a drive records.</p>
@@ -75,8 +75,8 @@
 </details>
 <details><summary>Verify the download</summary>
 <pre><code>shasum -a 256 ~/Downloads/AUV_Mac_1.0.0_Universal.dmg</code></pre>
-<p>Expected SHA-256: <code>2f904f2b2828b0d5b0046ce7b6999e9b8216c036fe09fd529d535c54f37cd4d9</code>.</p>
-<p>The DMG is 18,812,440 bytes. If the checksum differs, download it again before installing. For the ZIP (18,616,935 bytes) the SHA-256 is <code>f715fb13198d0a64867e25750889413e98c50f7867b594d793ae184335d257c7</code>.</p>
+<p>Expected SHA-256: <code>da0c1fde8e2a2d4816c3fd60abc0b44dad1ef924dc95dc864bc646c99e208211</code>.</p>
+<p>The DMG is 18,877,017 bytes. If the checksum differs, download it again before installing. For the ZIP (18,660,084 bytes) the SHA-256 is <code>fff82cc31cb65ad57979747fca68963d4b8c932d89dad591c66237ca3c0408f2</code>.</p>
 </details>
 <p><a href="https://github.com/ShaoJHe-SilkRoad/UMA/releases/tag/v1.0.0">Mac 1.0.0 release notes</a> · <a href="/sectorium/">Use Sectorium</a></p>
 </section></article>
@@ -99,7 +99,7 @@
 <p>PowerShell 校验方法同上，SHA-256 应为 <strong>a16ac520c8a929148eda4086e1ecab27606f630e0b9e413d1310861a60bc38a2</strong>。ZIP 大小为 70,461,229 字节。</p>
 <p><a href="https://github.com/ShaoJHe-SilkRoad/UMA/releases/tag/v0.18.7-win">Windows 更新说明</a> · <a href="https://github.com/ShaoJHe-SilkRoad/UMA/releases/download/v0.18.7-win/HASHES.txt">校验值</a> · <a href="https://github.com/ShaoJHe-SilkRoad/UMA/releases/download/v0.18.7-win/RELEASE-MANIFEST.json">发布清单</a> · <a href="https://github.com/ShaoJHe-SilkRoad/UMA/issues">反馈问题</a></p>
 </section><section aria-labelledby="macos-中文安装指南"><h2 id="macos-中文安装指南">macOS 1.0.0</h2>
-<p><strong>macOS 14 或更新版本 · Apple silicon 或 Intel</strong>，共用一个通用安装包，构建号 <strong>2026112607</strong>。已使用 Developer ID 签名并通过 Apple 公证。</p>
+<p><strong>macOS 14 或更新版本 · Apple silicon 或 Intel</strong>，共用一个通用安装包，构建号 <strong>2026120401</strong>。已使用 Developer ID 签名并通过 Apple 公证。</p>
 <h3>安装或更新</h3>
 <ol>
 <li><a href="https://shaotinghe.com/downloads/AUV_Mac_1.0.0_Universal.dmg">下载 AUV_Mac_1.0.0_Universal.dmg</a>（也可<a href="https://github.com/ShaoJHe-SilkRoad/UMA/releases/download/v1.0.0/AUV_Mac_1.0.0_Universal.dmg">从 GitHub 下载</a>）。请选择应用 DMG，不要选 GitHub 的源码包。</li>
@@ -114,8 +114,8 @@
 <li><strong>线程工：</strong>为开发团队准备模型与思考档位指令，再复制给 Leader。<a href="/threados/">线程工指南</a>。</li>
 <li><strong>分区工：</strong>加载 Mac 开发卷；仅卸载开发卷、保留母盘连接；或安全断开整个外接硬盘。<a href="/sectorium/">分区工指南与当前进展</a>。</li>
 </ul>
-<p><strong>本版 1.0.0</strong>（构建号 2026112607）取代 11 月 26 日早些时候发布的 1.0.0（构建号 2026112605，主窗口内容跑到标题栏下面，点击会落到别的控件上）以及随后的 1.0.0。装过其中任何一个的，请安装本版。</p>
-<p><strong>1.0 的变化：</strong>处处同一张用量卡片（上方 5 小时额度，下方 7 天额度，各带重置时间）；设置 → 通用 → 外观包 提供<strong>标准</strong>、<strong>侘寂</strong>、<strong>Brutalist</strong> 三套外观，各有自己的欢迎音；“AUV / 分区工”切换和“全部刷新”挪到窗口按钮旁，整个窗口一个颜色；通过 Safari 助手读取 Gemini 用量，Antigravity 回归；关掉监控的智能体可在 设置 → 智能体 →<strong>“已关闭”</strong>中重新打开。内置 Safari 助手为 0.15.1：在 Claude 页面点一次“更新 Safari 助手”。</p>
+<p><strong>本版 1.0.0</strong>（构建号 2026120401，12 月 3 日）取代之前所有 1.0 安装包：构建号 2026112605、2026120401，以及已撤回的 1.0.1。它修复了 Safari 里 Claude 反复要求登录的问题：以前 Safari 没登录 claude.ai 时，AUV 打开的页面会在你登录到一半时自己关掉，下次又要求登录。现在 Claude 页会显示<strong>“在 Safari 登录 Claude”</strong>，在那里登录后，AUV 大约半分钟内会自己读到数据。装过之前任何一个 1.0 的，请安装本版。</p>
+<p><strong>1.0 的变化：</strong>处处同一张用量卡片（上方 5 小时额度，下方 7 天额度，各带重置时间）；设置 → 通用 → 外观包 提供<strong>标准</strong>、<strong>侘寂</strong>、<strong>Brutalist</strong> 三套外观，各有自己的欢迎音；“AUV / 分区工”切换和“全部刷新”挪到窗口按钮旁，整个窗口一个颜色；通过 Safari 助手读取 Gemini 用量，Antigravity 回归；关掉监控的智能体可在 设置 → 智能体 →<strong>“已关闭”</strong>中重新打开。内置 Safari 助手为 0.15.2，AUV 启动时会自动替换旧版。如果版本不对，Claude 和 Gemini 页会出现<strong>“强制重装”</strong>和<strong>“强制卸载”</strong>。</p>
 <figure><img src="/assets/auv-100/look-wabisabi-zh.png" alt="AUV 1.0.0 的侘寂外观：Claude 的用量卡片，含 5 小时与 7 天额度" width="1524" height="1079" loading="lazy"><figcaption>AUV 1.0.0 · 侘寂外观 · 示例数据。另见：<a href="/assets/auv-100/look-standard-zh.png">标准</a> · <a href="/assets/auv-100/look-brutalist-zh.png">Brutalist</a></figcaption></figure>
 <p><strong>0.18.11 的变化：</strong>分区工的“安全断开”恢复一键完成：开发卷加载着时不再卡在“有应用正在使用此硬盘”，并会先推出存放在硬盘上的磁盘映像，比如从开发卷里打开的安装盘。仍可下载 <a href="https://github.com/ShaoJHe-SilkRoad/UMA/releases/download/v1.0.0/AUV_Mac_1.0.0_Universal.zip">ZIP</a>。</p>
 <p><strong>0.18.10 的变化：</strong>新图标：一位躬身托起刻度尺的清宫侍从。AUV 用《门楼》的前七个音欢迎你；在程序坞图标或菜单栏按钮上快速连点 5 下可以再听一次。Claude 同步不会再一直停住：Claude 页面可一键更新内置的 Safari 助手 0.14.7。分区工加载、卸载更快，没点“断开”就拔盘时会保护开发卷，并能登记硬盘上记录的开发卷。</p>
@@ -135,8 +135,8 @@
 </details>
 <details><summary>校验下载文件</summary>
 <pre><code>shasum -a 256 ~/Downloads/AUV_Mac_1.0.0_Universal.dmg</code></pre>
-<p>SHA-256 应为：<code>2f904f2b2828b0d5b0046ce7b6999e9b8216c036fe09fd529d535c54f37cd4d9</code>。</p>
-<p>DMG 大小为 18,812,440 字节。校验不一致时，请重新下载再安装。ZIP（18,616,935 字节）的 SHA-256 为 <code>f715fb13198d0a64867e25750889413e98c50f7867b594d793ae184335d257c7</code>。</p>
+<p>SHA-256 应为：<code>da0c1fde8e2a2d4816c3fd60abc0b44dad1ef924dc95dc864bc646c99e208211</code>。</p>
+<p>DMG 大小为 18,877,017 字节。校验不一致时，请重新下载再安装。ZIP（18,660,084 字节）的 SHA-256 为 <code>fff82cc31cb65ad57979747fca68963d4b8c932d89dad591c66237ca3c0408f2</code>。</p>
 </details>
 <p><a href="https://github.com/ShaoJHe-SilkRoad/UMA/releases/tag/v1.0.0">Mac 1.0.0 更新说明</a> · <a href="/sectorium/">使用分区工</a></p>
 </section></article></main>
