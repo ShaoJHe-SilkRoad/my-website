@@ -75,7 +75,7 @@ window.SHAOTING_HOME_CONTENT = {
         "status": "macOS 1.0.2 · Windows 0.18.7",
         "kind": "Windows & Mac app",
         "headline": "Know how much AI coding time you have left.",
-        "description": "AUV is a desktop app for Mac and Windows that shows your Codex and Claude usage and limits at a glance, so you can pace your work. Version 1.0 puts every agent on one usage card and comes in three looks: Standard, Wabi-sabi and Brutalist.",
+        "description": "AUV is a desktop app for Mac and Windows that shows your Claude Code, Codex, Gemini, Antigravity and WorkBuddy usage and limits at a glance, so you can pace your work. Version 1.0 puts every agent on one usage card and comes in three looks: Standard, Wabi-sabi and Brutalist.",
         "tags": [
           "English / 中文"
         ],
@@ -85,7 +85,7 @@ window.SHAOTING_HOME_CONTENT = {
         "secondaryUrl": "/auv/install/",
         "caption": "AUV 1.0.0 on macOS · Claude's usage card, sample data",
         "whyTitle": "What it is for",
-        "why": "Seeing how much Codex and Claude time is left before starting a long piece of work, without opening each account.",
+        "why": "Seeing how much each agent has left before starting a long piece of work, without opening each account.",
         "focusTitle": "The hardest parts",
         "focus": "Exact Claude usage comes from a signed-in Safari session, so AUV has to keep reading it when Safari is hidden, minimized or on another desktop. The other half of the work is shipping a signed, notarized Universal Mac app alongside a separate Windows version.",
         "inviteTitle": "Where it stands",
@@ -418,7 +418,7 @@ window.SHAOTING_HOME_CONTENT = {
         "status": "macOS 1.0.2 · Windows 0.18.7",
         "kind": "Windows 与 Mac 应用",
         "headline": "一眼看清 AI 编程还剩多少额度。",
-        "description": "AUV 是一款 Mac 与 Windows 桌面应用，随时显示 Codex 与 Claude 的用量和限额，帮你安排工作节奏。1.0 版用同一张用量卡片显示每个智能体，并提供标准、侘寂、Brutalist 三套外观。",
+        "description": "AUV 是一款 Mac 与 Windows 桌面应用，随时显示 Claude Code、Codex、Gemini、Antigravity 和 WorkBuddy 的用量和限额，帮你安排工作节奏。1.0 版用同一张用量卡片显示每个智能体，并提供标准、侘寂、Brutalist 三套外观。",
         "tags": [
           "English / 中文"
         ],
@@ -428,7 +428,7 @@ window.SHAOTING_HOME_CONTENT = {
         "secondaryUrl": "/auv/install/",
         "caption": "AUV 1.0.0 · macOS 上 Claude 的用量卡片（示例数据）",
         "whyTitle": "用来做什么",
-        "why": "开始一段长时间的工作前，不用逐个打开账户，就能知道 Codex 与 Claude 还剩多少额度。",
+        "why": "开始一段长时间的工作前，不用逐个打开账户，就能知道每个智能体还剩多少额度。",
         "focusTitle": "最难的部分",
         "focus": "Claude 的精确用量来自已登录的 Safari 会话，所以 Safari 被隐藏、最小化或在另一个桌面时，AUV 也要能继续读取。另一半工作，是在发布签名、公证的 Mac 通用版的同时，维护一个独立的 Windows 版。",
         "inviteTitle": "目前的情况",
