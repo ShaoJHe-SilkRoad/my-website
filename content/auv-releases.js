@@ -13,13 +13,13 @@ window.AUV_RELEASES = {
     }
   },
   "macos": {
-    "version": "1.0.2",
-    "build": "2026120501",
-    "url": "https://shaotinghe.com/downloads/AUV_Mac_1.0.2_Universal.dmg",
-    "mirror": "https://github.com/ShaoJHe-SilkRoad/UMA/releases/download/v1.0.2/AUV_Mac_1.0.2_Universal.dmg",
-    "release": "https://github.com/ShaoJHe-SilkRoad/UMA/releases/tag/v1.0.2",
-    "sha256": "cfa458e376474eb501e0b99f8153bac07585577d620fef51531aad74b237bf68",
-    "bytes": 18883557,
+    "version": "1.0.3",
+    "build": "2026121502",
+    "url": "https://shaotinghe.com/downloads/AUV_Mac_1.0.3_Universal.dmg",
+    "mirror": "https://github.com/ShaoJHe-SilkRoad/UMA/releases/download/v1.0.3/AUV_Mac_1.0.3_Universal.dmg",
+    "release": "https://github.com/ShaoJHe-SilkRoad/UMA/releases/tag/v1.0.3",
+    "sha256": "a7e175017e140dab18485be82aa89e61a0ea18a93fb9f57efa1bda9b6ab014b6",
+    "bytes": 18952496,
     "requirements": {
       "en": "macOS 14+ · Apple silicon + Intel · DMG · signed and notarized",
       "zh-Hans": "macOS 14+ · Apple silicon 与 Intel · DMG · 已签名、公证"

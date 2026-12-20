@@ -9,3 +9,5 @@ body{line-height:1.75}.guide-header{position:sticky;top:0;z-index:10;background:
 .guide li+li{margin-top:8px}.guide th{font-weight:600}.guide[id]{scroll-margin-top:120px}.guide+.guide{border-top:1px solid var(--line,#456)}
 
 .guide section[id],.guide h2[id],.guide h3[id]{scroll-margin-top:130px}.guide .platform-download .button{text-decoration:none}.guide .platform-downloads{margin-bottom:28px}
+
+.guide-video{margin:28px 0 8px}.guide-video video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:12px;background:#08182c}.guide-video figcaption{margin-top:8px;font-size:13px;opacity:.7}

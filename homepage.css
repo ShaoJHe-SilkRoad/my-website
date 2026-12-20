@@ -138,6 +138,7 @@ html{scroll-padding-top:100px}
 /* The capture is the window itself, so the image fills its frame edge to edge. */
 .project--uma .uma-preview img{position:absolute;inset:0;width:100%;max-width:none;height:100%}
 .project--uma .uma-preview:hover{transform:translateY(-3px);box-shadow:0 28px 52px #0006,0 0 0 1px #c0dcf066}
+.project--uma .uma-video{display:block;width:100%;max-width:680px;height:auto;aspect-ratio:16/9;border-radius:14px;background:#08182c;box-shadow:0 28px 52px #0006,0 0 0 1px #c0dcf033}
 .project--uma .project-art figcaption{position:static;width:100%;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;text-align:left;color:#b6cce2}
 .preview-open{display:inline-flex;align-items:center;gap:6px;color:#d9eaff}
 :root[data-theme=light] .project--uma .uma-art{background:radial-gradient(ellipse at 50% 45%,#d1e1ef 0%,#e4edf5 70%,#eef4fa 100%)}
@@ -354,6 +355,8 @@ html{scroll-padding-top:100px}
     .project--uma .art-label{position:absolute;top:34px;left:40px;width:auto;z-index:3}
     .project--uma .project-art figcaption{position:absolute;top:60px;bottom:auto;left:40px;width:auto;z-index:3;gap:18px}
     .project--uma .uma-preview{position:absolute;left:40px;top:158px;width:128%;max-width:none;z-index:2}
+    /* The video keeps its controls inside the card, so it does not bleed off the edge. */
+    .project--uma .uma-video{position:absolute;left:40px;top:calc(50% + 30px);transform:translateY(-50%);width:calc(100% - 80px);max-width:none;z-index:2}
   }
 
   /* About: a larger portrait and a display-size introduction. */
