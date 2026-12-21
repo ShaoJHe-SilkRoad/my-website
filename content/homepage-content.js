@@ -63,7 +63,7 @@ window.SHAOTING_HOME_CONTENT = {
     "work": {
       "eyebrow": "01 / FROM OBSERVATION TO SOFTWARE",
       "title": "The work speaks.",
-      "intro": "Native AI usage tools for Windows and Mac. A bilingual research digest. A one-click screenshot lens for Windows.",
+      "intro": "Native AI usage tools for Windows and Mac. Health explainers in Chinese. A one-click screenshot lens for Windows.",
       "all": "Explore my GitHub"
     },
     "projects": [
@@ -198,21 +198,21 @@ window.SHAOTING_HOME_CONTENT = {
         "number": "02",
         "name": "QDigest",
         "subtitle": "Research, explained",
-        "status": "Reading Lab live · new version in progress",
-        "trust": "Every explanation cites its original paper (journal, DOI, PubMed ID) and says when it relies on the abstract alone. Educational reading, not medical advice.",
-        "kind": "Information tools · Bilingual reading",
+        "status": "Brain fog series · days 1–3 live",
+        "trust": "Every article ends with its references and links to them. Educational reading, not medical advice.",
+        "kind": "Information tools · Chinese reading",
         "headline": "Make room for understanding.",
-        "description": "Source-grounded health research, explained in English and Simplified Chinese.",
+        "description": "Health questions explained in Simplified Chinese, with the research behind them.",
         "tags": [
-          "English + 中文"
+          "Simplified Chinese"
         ],
-        "primary": "Open the Reading Lab",
+        "primary": "Read the series",
         "url": "/qdigest/",
-        "caption": "Latest edition · 16 September 2026",
+        "caption": "Brain fog series · days 1–3, in Chinese",
         "whyTitle": "The question",
         "why": "How can health research become easier to understand while keeping its evidence and uncertainty visible?",
         "focusTitle": "What I’m working on",
-        "focus": "Polishing the articles. It is stuck for now: both the finished articles and the drafts sound too much like AI, and I’m not satisfied with them.",
+        "focus": "The brain fog series: days 1–3 are online.",
         "inviteTitle": "Feedback",
         "invite": "If something is hard to read or looks wrong, please tell me.",
         "evolution": {
@@ -274,7 +274,7 @@ window.SHAOTING_HOME_CONTENT = {
               "Narrowing · Now",
               "Focusing on cognition",
               "Then I found that what I really want to go deep on is cognition.",
-              "Stuck for now: both the finished articles and the drafts sound too much like AI, and I’m not satisfied with them, so none of them are online yet.",
+              "On the development side, the AI tone is now mostly gone, the articles mostly read smoothly, and the Reading Lab rebuild is done.",
               "turn"
             ]
           ]
@@ -311,14 +311,12 @@ window.SHAOTING_HOME_CONTENT = {
       "subtitle": "Research, explained",
       "edition": "Explained on the web.",
       "topics": [
-        "Heart, metabolism & kidneys",
-        "Hearing & cognition",
-        "Stroke",
-        "Respiratory health",
-        "Cancer risk"
+        "What brain fog is",
+        "Short sleep",
+        "After an infection"
       ],
       "bottom": "Evidence and uncertainty, kept in view.",
-      "language": "EN ↔ 中文"
+      "language": "简体中文"
     },
     "about": {
       "eyebrow": "02 / NURSING IS THE FOUNDATION",
@@ -391,7 +389,7 @@ window.SHAOTING_HOME_CONTENT = {
       "linkCopied": "链接已复制",
       "readingLab": "阅读实验室",
       "readingLabTitle": "打开 QDigest 阅读实验室",
-      "readingLabUrl": "/qdigest/2026-09-16/zh-CN/"
+      "readingLabUrl": "/qdigest/brain-fog/zh-CN/"
     },
     "hero": {
       "eyebrow": "何少霆 / 注册护士",
@@ -406,7 +404,7 @@ window.SHAOTING_HOME_CONTENT = {
     "work": {
       "eyebrow": "01 / 从观察到作品",
       "title": "让作品说话。",
-      "intro": "Windows 与 Mac 原生 AI 用量工具、双语研究简报，以及一键截屏的 Windows 小镜头。",
+      "intro": "Windows 与 Mac 原生 AI 用量工具、中文健康科普，以及一键截屏的 Windows 小镜头。",
       "all": "探索我的 GitHub"
     },
     "projects": [
@@ -541,21 +539,21 @@ window.SHAOTING_HOME_CONTENT = {
         "number": "02",
         "name": "QDigest",
         "subtitle": "读懂研究",
-        "status": "阅读实验室已上线 · 新版开发中",
-        "trust": "每篇解读都注明原始论文（期刊、DOI、PubMed 编号），并说明是否仅依据摘要。仅供学习阅读，不构成医疗建议。",
-        "kind": "信息工具 · 双语阅读",
+        "status": "脑雾专题 · 第 1–3 天已上线",
+        "trust": "每篇文章文末都列出参考资料和链接。仅供学习阅读，不构成医疗建议。",
+        "kind": "信息工具 · 中文阅读",
         "headline": "看见研究，也读懂研究。",
-        "description": "用英文与简体中文解释有据可查的健康研究。",
+        "description": "用简体中文讲清健康问题，并附上背后的研究。",
         "tags": [
-          "English + 中文"
+          "简体中文"
         ],
-        "primary": "进入阅读实验室",
-        "url": "/qdigest/2026-09-16/zh-CN/",
-        "caption": "最新一期 · 2026年9月16日",
+        "primary": "阅读专题",
+        "url": "/qdigest/brain-fog/zh-CN/",
+        "caption": "脑雾专题 · 第 1–3 天",
         "whyTitle": "我在思考的问题",
         "why": "怎样让健康研究更容易理解，同时保留证据与不确定性？",
         "focusTitle": "正在做的事",
-        "focus": "润色文章。目前陷入瓶颈：成文和稿子的 AI 味道都太重，我不满意。",
+        "focus": "脑雾专题，第 1–3 天已上线。",
         "inviteTitle": "欢迎反馈",
         "invite": "如果哪里难读或者写错了，请告诉我。",
         "evolution": {
@@ -617,7 +615,7 @@ window.SHAOTING_HOME_CONTENT = {
               "进一步细分 · 现在",
               "专注认知方面",
               "之后发现，我真正想深入的是认知方面。",
-              "陷入瓶颈：成文和稿子的 AI 味道都太重，我不满意，所以都还没有上线。",
+              "从开发上看，AI 腔调的问题已大部分解决，文章基本读得通顺，阅读实验室也改造完成。",
               "turn"
             ]
           ]
@@ -654,14 +652,12 @@ window.SHAOTING_HOME_CONTENT = {
       "subtitle": "读懂研究",
       "edition": "网页上读懂研究。",
       "topics": [
-        "心脏、代谢与肾脏",
-        "听力与认知",
-        "卒中",
-        "呼吸健康",
-        "癌症风险"
+        "脑雾是什么",
+        "缺觉",
+        "感染之后"
       ],
       "bottom": "保留证据，也保留不确定性。",
-      "language": "EN ↔ 中文"
+      "language": "简体中文"
     },
     "about": {
       "eyebrow": "02 / 护理，是我的根基",

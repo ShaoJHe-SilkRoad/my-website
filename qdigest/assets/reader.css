@@ -129,3 +129,6 @@ html[lang=zh-CN] .toolbar .brand::after{content:"阅读实验室"}
 @media(max-width:800px){.toolbar{min-height:77px;padding-inline:24px}.toolbar .brand{grid-template-columns:42px;column-gap:0;font-size:0}.toolbar .brand::after{display:none}}
 @media(max-width:759px){.toolbar{min-height:71px;padding-inline:20px;gap:.25rem 12px}.toolbar nav{flex-wrap:wrap;justify-content:flex-end;gap:.25rem 4px}.toolbar button,.toolbar .reader-exit,.toolbar .depth-link,.toolbar .depth-current{padding-inline:.6rem}.toolbar #theme-cycle{min-width:34px}.toolbar nav>a[lang]{padding-inline:8px 2px}.toolbar .brand{grid-template-columns:30px;min-height:40px}.toolbar .brand::before{width:30px;height:40px;-webkit-mask-size:144px 96px;mask-size:144px 96px;-webkit-mask-position:center -20px;mask-position:center -20px}}
 @media(max-width:359px){.toolbar{padding-inline:16px;gap:.25rem 6px}.toolbar nav{gap:.25rem 2px}.toolbar button,.toolbar .reader-exit,.toolbar .depth-link,.toolbar .depth-current{padding-inline:.45rem}.toolbar #theme-cycle{min-width:28px}}
+/* Brain-fog articles: section headings and reference lists inside the full text. */
+.reading #full-reading h2.article-section{font-size:1.15em;font-weight:700;line-height:1.45;margin:2.2em 0 .2em}
+.source .reference-list{padding-inline-start:1.1rem;margin:.8rem 0}.source .reference-list li{margin:.55rem 0}
