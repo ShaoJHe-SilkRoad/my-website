@@ -1,6 +1,17 @@
 // Builds the QDigest brain-fog pages (zh-CN only) from Julius's final markdown in QD-DEV.
-// Run: node scripts/build-qdigest-brain-fog.cjs   To add a day, append it to `days` below.
-// Text is not edited: comments are stripped, markdown is turned into the reader's HTML.
+//
+// Run from the website folder:  node scripts/build-qdigest-brain-fog.cjs
+// Reads:  SRC/dayN/full-zh-终稿-*.md (and an optional Lazy final) for each entry in `days`.
+// Writes: qdigest/brain-fog/zh-CN/index.html (overview), .../day-N/index.html (articles),
+//         and qdigest/index.html (same overview, so /qdigest/ opens the series).
+// The text is not edited: <!-- --> comments are stripped and the markdown becomes the
+// reader's HTML. Term links [术语](#term-N), the 术语说明 glossary and 参考资料 are kept.
+// The script stops with an error on markdown it does not understand.
+//
+// To add a day (for example day 4): append { n: 4, file: 'day4/full-zh-终稿-YYYY-MM-DD.md',
+// date: 'YYYY-MM-DD' } to `days` (add lazy: '...' if a Lazy final exists), run the script,
+// add the new day-N URL to sitemap.xml, and check the page in the local preview.
+// If reader.css or the reader scripts change, bump V so browsers fetch the new files.
 const fs = require('fs'), path = require('path');
 const SITE = path.resolve(__dirname, '..');
 const SRC = '/Volumes/HE/DEV/QD-DEV/weekly/2026-W45-QD2/days';
