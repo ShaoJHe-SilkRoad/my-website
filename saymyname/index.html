@@ -15,17 +15,20 @@
   html, body { margin: 0; height: 100%; background: var(--paper); color: var(--ink); }
   body {
     font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", sans-serif;
-    min-height: 100svh;
-    display: grid;
-    align-items: end;
   }
+  /* The first screen: the drawing, the downloads and the thanks. The small
+     print starts at its foot, so that there is visibly more. */
+  .first { min-height: calc(100svh - 56px); display: grid; align-items: end; }
   .sketch {
     position: fixed; inset: 0; z-index: 0;
     background: var(--paper) url("heisenberg-sketch.png") center 20% / cover no-repeat;
   }
+  /* Keep the eyes above the words on short, wide screens and on phones. */
+  @media (min-aspect-ratio: 13/10) { .sketch { background-position: center 42%; } }
+  @media (max-width: 640px) { .sketch { background-position: center top; background-size: auto 62%; } }
   main {
     position: relative; z-index: 1;
-    padding: 0 clamp(20px, 6vw, 72px) max(clamp(28px, 6vh, 64px), env(safe-area-inset-bottom));
+    padding: 0 clamp(20px, 6vw, 72px) clamp(20px, 3vh, 32px);
     /* Paper fades in under the words, so they read over the drawing. */
     background: linear-gradient(to top, var(--paper) 55%, rgba(243, 242, 239, 0.85) 75%, rgba(243, 242, 239, 0));
     padding-top: clamp(80px, 16vh, 160px);
@@ -50,17 +53,31 @@
   .gets { display: flex; flex-wrap: wrap; gap: 12px; }
   .get--line { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
   .get--line:hover { background: rgba(18, 18, 18, 0.06); }
+  footer {
+    position: relative; z-index: 1; background: var(--paper);
+    padding: 0 clamp(20px, 6vw, 72px) max(clamp(28px, 6vh, 64px), env(safe-area-inset-bottom));
+  }
   .meta {
-    margin: 14px 0 0; max-width: 86ch;
+    margin: 0; max-width: 86ch;
     font-size: 13px; line-height: 1.5; color: #4a4a48;
   }
-  .thanks { margin-top: 22px; font-size: 15px; color: var(--ink); }
-  .meta a { color: inherit; text-underline-offset: 3px; }
+  .thanks { margin: clamp(26px, 3.6vh, 36px) 0 0; max-width: 920px; }
+  .thanks h2 { margin: 0 0 10px; font-size: clamp(24px, 3.4vw, 34px); line-height: 1.1; letter-spacing: -0.02em; font-weight: 800; }
+  .thanks ul { margin: 0; padding: 0; list-style: none; border-bottom: 2px solid var(--ink); }
+  /* One person, one row: the name, then what they made. */
+  .thanks li { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); column-gap: 28px; align-items: baseline; padding: 11px 0 13px; border-top: 2px solid var(--ink); }
+  .thanks a { color: inherit; font-size: clamp(24px, 3vw, 30px); line-height: 1.15; letter-spacing: -0.02em; font-weight: 800; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+  .thanks a:hover { text-decoration-thickness: 4px; }
+  .thanks a:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
+  .thanks p { margin: 0; font-size: 17px; line-height: 1.45; }
+  @media (max-width: 640px) { .thanks li { grid-template-columns: minmax(0, 1fr); row-gap: 8px; } }
+  .meta a { color: inherit; text-underline-offset: 3px; white-space: nowrap; }
   .meta code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 11.5px; word-break: break-all; }
 </style>
 </head>
 <body>
 <div class="sketch" role="img" aria-label="Pencil sketch of a man in a black pork-pie hat, glasses and a goatee"></div>
+<div class="first">
 <main>
   <h1>I've been Cooking</h1>
   <div class="gets">
@@ -73,15 +90,28 @@
     Get AUV for iPhone
   </a>
   </div>
-  <p class="meta thanks">
-    With thanks to <a href="https://github.com/ower93" rel="noopener">ower93</a>, who wrote the first version, its cost estimates and its two languages, and to <a href="https://github.com/eros69991-beep" rel="noopener">Kai</a>, who taught AUV to read Grok and Jimeng.
-  </p>
+  <section class="thanks" aria-labelledby="thanks">
+    <h2 id="thanks">Thank you</h2>
+    <ul>
+      <li>
+        <a href="https://github.com/ower93" rel="noopener">ower93</a>
+        <p>Wrote the first version of AUV: the app itself, its cost estimates, and its English and Chinese interface.</p>
+      </li>
+      <li>
+        <a href="https://github.com/eros69991-beep" rel="noopener">Kai</a>
+        <p>Taught AUV to read Grok and Jimeng.</p>
+      </li>
+    </ul>
+  </section>
+</main>
+</div>
+<footer>
   <p class="meta">
-    New in this build: an Always-On Dial on iPhone, a StandBy widget, Settings › Look &amp; Language, and much faster sync. In 2.0.7: Google Chrome as well as Safari; Grok, LibTV and Jimeng; an Ultra Small desktop view; break reminders. <a href="manual/">User manual</a><br>
+    New in this build: the iPhone Dial, a StandBy widget, Settings › Look &amp; Language, and much faster sync. In 2.0.7: Google Chrome as well as Safari; Grok, LibTV and Jimeng; an Ultra Small desktop view; break reminders. <a href="manual/">User manual</a><br>
     Mac: 2.0.7 (2026122315), notarized by Apple. macOS 14 or later. 22.6 MB.<br>
     iPhone: 2.0.7 beta through Apple's TestFlight app, iOS 18 or later. Open to the first 50 testers.<br>
     Mac DMG SHA-256 <code>ff60fff5018e0e2d55c8c9f5dc212fa511309c45c56cc9ffd2bf90450ad188f5</code>
   </p>
-</main>
+</footer>
 </body>
 </html>
