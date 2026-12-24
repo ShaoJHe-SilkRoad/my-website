@@ -81,6 +81,7 @@ input[type=search]::-webkit-search-cancel-button{display:none}
   <div class="row1">
     <div class="find" role="search"><input id="q" type="search" placeholder="What is it? Name, typo or description" aria-label="Search drugs by name, brand, misspelling or description" role="combobox" aria-expanded="false" aria-controls="sug" aria-autocomplete="list" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><button id="clr" type="button" aria-label="Clear search" hidden>×</button><ul id="sug" role="listbox" aria-label="Matching drugs" hidden></ul></div>
     <button id="tt" class="tog" aria-pressed="false">Titratable only</button>
+    <button id="so" class="tog" aria-pressed="false">Sourced only</button>
     <button id="kc" class="tog" aria-pressed="false">Key lines only</button>
   </div>
   <div class="chips" id="chips" role="group" aria-label="Filter by category"></div>
@@ -105,7 +106,10 @@ dt{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:
 dt svg{width:15px;height:15px;flex:none}
 dd{margin:0}
 dd ul{margin:0;padding-left:16px}dd li{margin:1px 0}dd li::marker{color:var(--fc)}
-.f.pu{--fc:#1c7ed6}.f.se{--fc:#e03131}.f.te{--fc:#7048e8}.f.mo{--fc:#0c8599}.f.ti{--fc:#e67700}.f.an{--fc:#2f9e44}.f.ln{--fc:#a61e8a}
+.f.pu{--fc:#1c7ed6}.f.se{--fc:#e03131}.f.te{--fc:#7048e8}.f.mo{--fc:#0c8599}.f.ti{--fc:#e67700}.f.an{--fc:#2f9e44}.f.ln{--fc:#a61e8a}.f.gi{--fc:#4c6ef5}.f.xs{--fc:#c92a2a}
+.fls{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px;font-size:12.5px;align-items:center}.fls span{border:1px solid var(--line);border-radius:6px;padding:2px 8px;background:var(--card)}.fls .y{color:light-dark(#1b6e3a,#7fd6a3);border-color:currentColor}.fls .x{color:light-dark(#a61e1e,#ff8a8a);border-color:currentColor;font-weight:600}.fls .u{color:var(--mute)}
+.src{margin:10px 0 0;font-size:12px;line-height:1.45;color:var(--mute)}
+.unv{margin:0 0 10px;padding:7px 10px;border-radius:8px;border:1.5px dashed light-dark(#b35c00,#ffb861);color:light-dark(#8a4b00,#ffb861);font-size:13px;font-weight:600}
 .ln2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:8px}
 .ln2>div{background:var(--card);border:1px solid color-mix(in srgb,var(--fc) 30%,transparent);border-radius:8px;padding:6px 9px}
 .ln2 b{display:block;font-size:12.5px;color:var(--tx)}
@@ -145,6 +149,8 @@ dd ul{margin:0;padding-left:16px}dd li{margin:1px 0}dd li::marker{color:var(--fc
 <symbol id="k-se" viewBox="0 0 24 24"><path d="M12 3l10 18H2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v5M12 17.5v.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
 <symbol id="k-te" viewBox="0 0 24 24"><path d="M4 5h16v11H10l-5 4v-4H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 9h8M8 12h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
 <symbol id="k-mo" viewBox="0 0 24 24"><path d="M2 13h4l2-5 4 10 3-7 2 2h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+<symbol id="k-gi" viewBox="0 0 24 24"><path d="M8 3h8v9a4 4 0 0 1-8 0zM12 16v5M8 8h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+<symbol id="k-xs" viewBox="0 0 24 24"><path d="M8 3h8l5 5v8l-5 5H8l-5-5V8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 8v5M12 16v.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
 <symbol id="k-ln" viewBox="0 0 24 24"><path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
 <symbol id="k-ti" viewBox="0 0 24 24"><path d="M4 7h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="9" cy="7" r="2.8" fill="var(--card)" stroke="currentColor" stroke-width="2"/><circle cx="15" cy="17" r="2.8" fill="var(--card)" stroke="currentColor" stroke-width="2"/></symbol>
 <symbol id="k-an" viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 8v7M8.5 11.5h7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
@@ -152,7 +158,7 @@ dd ul{margin:0;padding-left:16px}dd li{margin:1px 0}dd li::marker{color:var(--fc
 <main class="band" style="padding-top:16px"><div class="wrap">
   <div class="legend">
     <span><em>Sections</em></span>
-    <span style="--k:#1c7ed6"><i></i>Purpose</span><span style="--k:#e03131"><i></i>Side effects</span><span style="--k:#7048e8"><i></i>Teaching</span><span style="--k:#0c8599"><i></i>Monitoring</span><span style="--k:#e67700"><i></i>Titration / dose</span><span style="--k:#a61e8a"><i></i>IV line</span><span style="--k:#2f9e44"><i></i>Antidote</span>
+    <span style="--k:#1c7ed6"><i></i>Purpose</span><span style="--k:#e03131"><i></i>Side effects</span><span style="--k:#7048e8"><i></i>Teaching</span><span style="--k:#0c8599"><i></i>Monitoring</span><span style="--k:#e67700"><i></i>Titration / dose</span><span style="--k:#a61e8a"><i></i>IV line</span><span style="--k:#4c6ef5"><i></i>How to give</span><span style="--k:#2f9e44"><i></i>Antidote</span>
   </div>
   <div class="legend">
     <span><em>Routes</em></span>
@@ -160,8 +166,8 @@ dd ul{margin:0;padding-left:16px}dd li{margin:1px 0}dd li::marker{color:var(--fc
   </div>
   <div class="grid" id="grid"></div>
   <p class="empty" id="empty">Nothing matches. Try a brand name, a class such as “opioid”, or what it’s for.</p>
-  <p class="note">Study reference built from labels and standard ICU practice. Titration ranges are typical adult values; follow your unit’s order sets, CPS or Lexicomp, and pharmacy.</p>
-  <p class="note">Electrolyte cards: line, concentration and rate limits come from Canadian adult monographs (Southern Health–Santé Sud, Vancouver Coastal Health) and product labels. Limits differ between hospitals: confirm against your own order set and pump library before use.</p>
+  <p class="note">Cards with a source line say only what that monograph says, plus a separate box for product label warnings. Revision dates are the ones printed on each monograph. The monographs were written for use inside one health authority; elsewhere, use your own.</p>
+  <p class="note">Cards marked “Unverified” have no monograph behind them yet. Don’t rely on their doses.</p>
 </div></main>
 
 <style>
@@ -176,27 +182,27 @@ h3{font-size:22px;margin:0 0 4px}
 </style>
 <section class="band" id="electrolytes" style="padding-top:0"><div class="wrap">
   <h3>Electrolytes: peripheral or central?</h3>
-  <p class="sub" style="margin:0 0 12px">Adult limits from published Canadian monographs and labels. Your hospital’s order set and pump library win if they differ.</p>
+  <p class="sub" style="margin:0 0 12px">From the Nova Scotia IV drug therapy manual, except the two rows marked unverified. Your own order set and pump library win if they differ.</p>
   <div class="cmp">
   <table class="stack etab">
-    <thead><tr><th>Drug</th><th>Peripheral max</th><th>Central max</th><th>Usual run</th><th>Never with</th></tr></thead>
+    <thead><tr><th>Drug</th><th>Peripheral</th><th>Central</th><th>Limits</th><th>LR at Y-site</th></tr></thead>
     <tbody>
-      <tr><td class="pk">KCl</td><td>10 mmol/100 mL or 80 mmol/L; usual 10, max 20 mmol/h</td><td>20 mmol/100 mL; max 40 mmol/h with ECG</td><td>10–20 mmol/h</td><td>IV push, ever</td></tr>
-      <tr><td class="pk">K phosphate</td><td>15 mmol/250 mL; about 6.8 mmol PO4/h</td><td>15 mmol/100 mL; max 15 mmol PO4/h</td><td>15–30 mmol over 4–6 h</td><td>Calcium, Mg, LR</td></tr>
-      <tr><td class="pk">Na phosphate</td><td>15 mmol/100 mL; 7.5 mmol PO4/h</td><td>30 mmol/100 mL; max 15 mmol PO4/h</td><td>15 mmol over 2–4 h</td><td>Calcium, Mg, LR</td></tr>
-      <tr><td class="pk">Mg sulfate</td><td>2–4 g/100 mL</td><td>Same</td><td>1 g/h; 2 g over 20 min if urgent</td><td>Calcium, phosphate, bicarb</td></tr>
-      <tr><td class="pk">Ca gluconate</td><td>Yes, preferred salt</td><td>Best for infusions (max 50 mg/mL)</td><td>1–2 g over 30–60 min</td><td>Phosphate, bicarb, ceftriaxone</td></tr>
-      <tr><td class="pk">Ca chloride</td><td>Avoid; emergency only</td><td>Yes; max 100 mg/min</td><td>1 g over 10–60 min</td><td>Phosphate, bicarb, ceftriaxone</td></tr>
-      <tr><td class="pk">NaCl 3%</td><td>Large forearm vein</td><td>Preferred; max 100 mL/h continuous</td><td>100 mL over 10 min if severe</td><td>Fast correction (over 8 mmol/L in 24 h)</td></tr>
-      <tr><td class="pk">Na bicarbonate</td><td>Dilute to about 150 mmol/L; push in emergency</td><td>Undiluted 8.4%</td><td>50 mmol over 20–30 min</td><td>Calcium, Mg, norepinephrine, LR</td></tr>
+      <tr><td class="pk">KCl</td><td>10 mmol/100 mL over 30–60 min; max 100 mmol/L</td><td>10 mmol/50 mL over 30–60 min; 20 mmol/50 mL over 1 h</td><td>Cardiac monitor above 20 mmol/h; emergency max 40 mmol/h; no IV push</td><td>OK</td></tr>
+      <tr><td class="pk">K phosphate</td><td>15 mmol/250 mL over 2 h; 30/500 mL over 4 h</td><td>15 mmol/100 mL over 2 h; 30/100 mL over 4 h</td><td>Usual max 80 mmol/24 h; no IV push</td><td><b>No:</b> contains calcium</td></tr>
+      <tr><td class="pk">Mg sulfate</td><td>4 g/100 mL over 2–8 h</td><td>No central requirement listed</td><td>2 g/h for replacement; 150 mg/min direct</td><td>OK</td></tr>
+      <tr><td class="pk">Ca gluconate</td><td>Small needle, large vein, if no central line</td><td>Preferred</td><td>2 g/h for low calcium; up to 3 g over 2–5 min for high K</td><td>OK</td></tr>
+      <tr><td class="pk">Ca chloride</td><td>Small needle, large vein</td><td>Preferred; required if continuous</td><td>1 g/100 mL over 1 h; 500 mg–1 g over 2–5 min for high K</td><td>Not listed</td></tr>
+      <tr><td class="pk">Na bicarbonate</td><td>Up to 50 mmol/250 mL; 0.15 mmol/mL continuous</td><td>Undiluted infusions</td><td>1 mmol/kg/min direct</td><td><b>No</b></td></tr>
+      <tr><td class="pk">Na phosphate (unverified)</td><td>No monograph loaded</td><td></td><td></td><td></td></tr>
+      <tr><td class="pk">NaCl 3% (unverified)</td><td>No monograph loaded</td><td></td><td></td><td></td></tr>
     </tbody>
   </table>
   </div>
-  <p class="note"><b>Order that works:</b> fix Mg with or before K and Ca, because low Mg makes both hard to correct. Give calcium and phosphate at separate times or through separate lines.</p>
+  <p class="note">The manual says to check magnesium, and treat it if low, when replacing potassium or calcium.</p>
 </div></section>
 <section class="band" id="antiemetics" style="padding-top:0"><div class="wrap">
   <h3>Antiemetics: metoclopramide vs ondansetron vs dimenhydrinate</h3>
-  <p class="sub" style="margin:0 0 12px">Pick by the cause of the nausea, then by the side effect you can least afford.</p>
+  <p class="sub" style="margin:0 0 12px"><b>Only the metoclopramide dose and side-effect treatment rows come from a monograph.</b> The ondansetron and dimenhydrinate columns, and the other rows, are unverified.</p>
   <div class="cmp scroll">
   <table class="stack">
     <thead><tr><th></th><th>Metoclopramide<span>Maxeran, Reglan</span></th><th>Ondansetron<span>Zofran</span></th><th>Dimenhydrinate<span>Gravol</span></th></tr></thead>
@@ -208,19 +214,19 @@ h3{font-size:22px;margin:0 0 4px}
       <tr><th>Sedation</th><td>Mild</td><td>Minimal</td><td>High</td></tr>
       <tr><th>QT</th><td>Mild</td><td>Yes, dose-related</td><td>Minimal</td></tr>
       <tr><th>Avoid in</th><td>Bowel obstruction, Parkinson’s, seizures, pheochromocytoma</td><td>Long QT, low K or Mg; caution with serotonergic drugs</td><td>Older adults (Beers), delirium, glaucoma, BPH or retention</td></tr>
-      <tr><th>Typical adult dose</th><td>10 mg IV/PO q6h; IV over 1–2 min; halve if CrCl &lt; 40</td><td>4–8 mg IV/PO q8h</td><td>25–50 mg IV/PO q4–6h PRN</td></tr>
-      <tr><th>Fix for side effect</th><td>Dystonia: diphenhydramine 25–50 mg IV or benztropine 1–2 mg IV</td><td>Correct K and Mg; ECG</td><td>Severe anticholinergic toxicity: physostigmine (specialist)</td></tr>
+      <tr><th>Typical adult dose</th><td>10–20 mg IV PRN (every 3 h for chemo, every 4–6 h after surgery) over 1–2 min; 75% if CrCl 10–50, 50% if under 10</td><td>4–8 mg IV/PO q8h</td><td>25–50 mg IV/PO q4–6h PRN</td></tr>
+      <tr><th>Fix for side effect</th><td>EPS: diphenhydramine 25–50 mg IM/IV or benztropine 1–2 mg IM</td><td>Correct K and Mg; ECG</td><td>Severe anticholinergic toxicity: physostigmine (specialist)</td></tr>
     </tbody>
   </table>
   </div>
 </div></section>
 
-<script src="drugs.js?v=20261224b"></script>
-<script src="search.js?v=20261224b"></script>
+<script src="drugs.js?v=20261224c"></script>
+<script src="search.js?v=20261224c"></script>
 <script>
 {
 const {categories:C,drugs:D,forms:F}=window.DRUG_CARDS;
-const grid=document.getElementById('grid'),q=document.getElementById('q'),tt=document.getElementById('tt'),kc=document.getElementById('kc'),chips=document.getElementById('chips'),count=document.getElementById('count'),empty=document.getElementById('empty');
+const grid=document.getElementById('grid'),q=document.getElementById('q'),tt=document.getElementById('tt'),so=document.getElementById('so'),kc=document.getElementById('kc'),chips=document.getElementById('chips'),count=document.getElementById('count'),empty=document.getElementById('empty');
 let cat='All';
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const ul=a=>'<ul>'+a.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>';
@@ -228,7 +234,9 @@ const f=(k,l,v)=>'<div class="f '+k+'"><dt><svg><use href="#k-'+k+'"/></svg>'+l+
 const R={IV:"#1864ab","IM/SC":"#6741d9",SC:"#6741d9",IM:"#6741d9",PO:"#2b8a3e",SL:"#c2255c",ODT:"#c2255c",Eye:"#0b7285",Inhaled:"#1098ad",Patch:"#d9480f"};
 const WS=[["1","#f783ac"],["2","#b197fc"],["2.5","#8ce99a"],["3","#c9a27a"],["4","#4dabf7"],["5","#ffc078"],["6","#38d9a9"],["7.5","#ffe066"],["10","#fff"]];
 const forms=d=>{const a=F[d.n];if(!a)return'';return'<div class="forms">'+a.map(([i,r,l,c])=>'<div class="fm" style="--rc:'+R[r]+'"><svg style="--liq:'+c+'" aria-hidden="true"><use href="#i-'+i+'"/></svg><b>'+esc(r)+'</b><span>'+esc(l)+'</span></div>').join('')+'</div>'+(d.n==='Warfarin'?'<div class="strip">'+WS.map(([m,c])=>'<span><i style="background:'+c+'"></i>'+m+' mg</span>').join('')+'</div>':'')};
-const card=d=>'<article class="card" id="'+esc(d.n.toLowerCase().replace(/[^a-z]+/g,'-'))+'" style="--c:'+C[d.c]+'"><div class="badges">'+(d.t?'<span class="bd t">Titratable</span>':'')+(d.v?'<span class="bd v">Extravasation risk</span>':'')+(d.h?'<span class="bd h">High alert</span>':'')+'</div><span class="tab">'+esc(d.c)+'</span><h2>'+esc(d.n)+(d.b?' <span>'+esc(d.b)+'</span>':'')+'</h2><p class="cls">'+esc(d.cl)+'</p>'+forms(d)+'<dl>'+f('pu','Purpose',esc(d.p)+(d.ln?' <a href="#electrolytes" style="color:inherit;font-weight:600">Line table ↓</a>':'')+(d.x?' <a href="#antiemetics" style="color:inherit;font-weight:600">Compare ↓</a>':''))+f('se','Side effects',ul(d.se))+f('te','Pt/family teaching',ul(d.te))+f('mo','Monitoring',ul(d.mo))+(d.ln?f('ln','Peripheral or central?','<div class="ln2"><div><b>Peripheral</b>'+esc(d.ln[0])+'</div><div><b>Central</b>'+esc(d.ln[1])+'</div></div><p class="lnx"><b>Don’t mix:</b> '+esc(d.ln[2])+'</p>'):'')+(d.dz?f('ti','Dose and rate',ul(d.dz)):'')+(d.ti?f('ti','Titration',esc(d.ti)):'')+f('an','Antidote',esc(d.an))+'</dl></article>';
+const FL=['x','y'];
+const fluids=o=>o?'<div class="fls">Y-site:'+['NS','D5W','LR'].map(k=>'<span class="'+(o[k]===null?'u':FL[o[k]])+'">'+k+(o[k]===null?' not listed':o[k]?' ✓':' ✕ incompatible')+'</span>').join('')+'</div>':'';
+const card=d=>'<article class="card" id="'+esc(d.n.toLowerCase().replace(/[^a-z]+/g,'-'))+'" style="--c:'+C[d.c]+'"><div class="badges">'+(d.t?'<span class="bd t">Titratable</span>':'')+(d.v?'<span class="bd v">Extravasation risk</span>':'')+(d.h?'<span class="bd h">High alert</span>':'')+'</div><span class="tab">'+esc(d.c)+'</span><h2>'+esc(d.n)+(d.b?' <span>'+esc(d.b)+'</span>':'')+'</h2><p class="cls">'+esc(d.cl)+'</p>'+(d.src?'':'<p class="unv">Unverified: no monograph loaded yet. Don’t rely on these doses.</p>')+forms(d)+'<dl>'+f('pu','Purpose',esc(d.p)+(d.c==='Electrolyte IV'?' <a href="#electrolytes" style="color:inherit;font-weight:600">Line table ↓</a>':'')+(d.x?' <a href="#antiemetics" style="color:inherit;font-weight:600">Compare ↓</a>':''))+f('se','Side effects',ul(d.se))+f('te','Pt/family teaching',ul(d.te))+f('mo','Monitoring',ul(d.mo))+(d.xs?f('xs','Serious warnings (from the product label)',ul(d.xs)):'')+(d.gi?f('gi','How to give (IV)',ul(d.gi)+fluids(d.fl)):'')+(d.ln?f('ln','Peripheral or central?','<div class="ln2"><div><b>Peripheral</b>'+esc(d.ln[0])+'</div><div><b>Central</b>'+esc(d.ln[1])+'</div></div>'+(d.ln[2]?'<p class="lnx"><b>Don’t mix with:</b> '+esc(d.ln[2])+'</p>':'')):'')+(d.dz?f('ti','Dose and rate',ul(d.dz)):'')+(d.ti?f('ti','Titration',esc(d.ti)):'')+f('an','Antidote',esc(d.an))+'</dl>'+(d.src?'<p class="src"><b>Source:</b> '+esc(d.src)+'. Teaching is worded from its adverse effects.</p>':'')+'</article>';
 const cats=['All',...Object.keys(C)];
 chips.innerHTML=cats.map(k=>'<button class="chip" style="--c:'+(C[k]||'var(--ink)')+'" data-k="'+esc(k)+'" aria-pressed="'+(k==='All')+'">'+(k==='All'?'':'<i></i>')+esc(k)+'</button>').join('');
 const find=window.DrugSearch(window.DRUG_CARDS),sug=document.getElementById('sug'),clr=document.getElementById('clr'),bartop=document.getElementById('bartop');
@@ -247,7 +255,7 @@ function status(r,n){
   return n+(n===1?' match':' matches')+' for '+w;
 }
 function draw(){
-  const s=q.value.trim(),ok=d=>(cat==='All'||d.c===cat)&&(!pressed(tt)||d.t);
+  const s=q.value.trim(),ok=d=>(cat==='All'||d.c===cat)&&(!pressed(tt)||d.t)&&(!pressed(so)||d.src);
   res=s?find(s):null;
   if(res&&s.length<2&&!res.hits.length&&!res.missing)res=null;
   document.body.classList.toggle('searching',!!res);clr.hidden=!q.value;
@@ -277,7 +285,7 @@ function pick(i){const o=opts[i];if(!o)return;
   if(o.m&&o.m.href){list(false);q.blur();document.querySelector(o.m.href).scrollIntoView();return}
   show(true)}
 let had=false;
-q.addEventListener('input',()=>{const on=!!q.value.trim();if(on&&!had){setCat('All');tt.setAttribute('aria-pressed','false')}had=on;draw();list(on);if(on&&(phone.matches||bartop.getBoundingClientRect().top<0)){toTop();requestAnimationFrame(()=>requestAnimationFrame(toTop))}});
+q.addEventListener('input',()=>{const on=!!q.value.trim();if(on&&!had){setCat('All');for(const b of[tt,so])b.setAttribute('aria-pressed','false')}had=on;draw();list(on);if(on&&(phone.matches||bartop.getBoundingClientRect().top<0)){toTop();requestAnimationFrame(()=>requestAnimationFrame(toTop))}});
 q.addEventListener('focus',()=>{if(q.value.trim()){draw();list(true)}});
 q.addEventListener('blur',()=>setTimeout(()=>{if(document.activeElement!==q)list(false)},180));
 q.addEventListener('keydown',e=>{if(e.isComposing)return;
@@ -291,7 +299,7 @@ clr.addEventListener('mousedown',e=>e.preventDefault());
 clr.addEventListener('click',()=>{q.value='';had=false;draw();list(false);q.focus()});
 document.addEventListener('keydown',e=>{if(e.key==='/'&&!e.ctrlKey&&!e.metaKey&&!/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)){e.preventDefault();q.focus()}});
 chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;setCat(b.dataset.k);draw()});
-tt.addEventListener('click',()=>{tt.setAttribute('aria-pressed',tt.getAttribute('aria-pressed')!=='true');draw()});
+for(const b of[tt,so])b.addEventListener('click',()=>{b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');draw()});
 kc.addEventListener('click',()=>{const on=kc.getAttribute('aria-pressed')!=='true';kc.setAttribute('aria-pressed',on);grid.classList.toggle('compact',on)});
 draw();
 const theme=document.getElementById('theme');if(theme)theme.addEventListener('click',()=>{const t=document.documentElement.dataset.theme==='light'?'dark':'light';document.documentElement.dataset.theme=t;try{localStorage.setItem('sh-theme',t)}catch(e){}});

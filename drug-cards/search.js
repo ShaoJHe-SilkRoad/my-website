@@ -35,7 +35,7 @@ function DrugSearch(data){
   const docs=data.drugs.map(d=>{const aka=data.aka[d.n]||{};
     return{d,names:[d.n,...String(d.b).split(/[,()]| \+ /),...(aka.names||[])].map(norm).filter(x=>x&&!/^[\d.%]+$/.test(x)),
       about:[...(aka.about||[]),d.c,d.cl].map(norm),
-      body:norm([d.p,d.an,d.ti||'',d.k||'',...(d.ln||[]),...(d.dz||[]),...d.se,...d.te,...d.mo].join(' '))}});
+      body:norm([d.p,d.an,d.ti||'',d.k||'',...(d.ln||[]),...(d.dz||[]),...(d.gi||[]),...(d.xs||[]),...d.se,...d.te,...d.mo].join(' '))}});
   const gone=(data.missing||[]).map(m=>({m,names:m.names.map(norm)}));
   for(const x of docs){x.nw=[...new Set(x.names.flatMap(n=>n.split(' ')))];x.aw=[...new Set(x.about.flatMap(n=>n.split(' ')))].filter(w=>!STOP.has(w));x.bw=new Set(x.body.split(' '))}
   const vocab=[...new Set(docs.flatMap(x=>[...x.aw,...x.bw]))].filter(w=>w.length>4);
