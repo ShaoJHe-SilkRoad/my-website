@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ICU drug cards | Shaoting He</title>
+<meta name="description" content="Searchable ICU and ward drug cards: purpose, side effects, teaching, monitoring, IV line, titration and antidote. A nursing study reference.">
+<link rel="canonical" href="https://shaotinghe.com/drug-cards/">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon-32x32.png"><meta name="color-scheme" content="dark light">
+<script>(function(){try{document.documentElement.dataset.theme=localStorage.getItem('sh-theme')==='light'?'light':'dark';}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: clinical, calm, fast to scan at the bedside.
+   IDEA: a ring of indexed pocket drug cards, each with a coloured category tab.
+   PICTURE: the working deck itself, search and cards first.
+   COLOUR and TYPE: white paper, near-black ink, category tabs as the only colour; Public Sans.
+   LAYOUT: sticky search bar, responsive card grid, comparison table after. */
+:root{color-scheme:light dark;--bg:light-dark(#f4f5f7,#111315);--card:light-dark(#fff,#1b1e21);--ink:light-dark(#16181b,#eceef0);--mute:light-dark(#5b6270,#a3aab5);--line:light-dark(#e3e6ea,#2c3036);--hi:light-dark(#fff6d6,#2e2a17);--ok:light-dark(#e7f5ee,#15291f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Public Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(18px,3vw,40px) max(4vw,14px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.05;margin:0;font-weight:700;letter-spacing:-.01em;text-wrap:balance}
+.scroll{overflow-x:auto}html{scroll-padding-top:150px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute);font-size:12px}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.top{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px;padding-bottom:6px}
+.sub{color:var(--mute);margin:6px 0 0;font-size:14px}
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:10px max(4vw,14px)}
+.bar .wrap{display:flex;flex-direction:column;gap:8px}
+.row1{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+input[type=search]{flex:1 1 260px;font:inherit;font-size:16px;height:44px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+input[type=search]:focus,button:focus-visible{outline:2px solid #3b5bdb;outline-offset:2px}
+.tog{font:inherit;font-size:14px;height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;white-space:nowrap}
+.tog[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px}
+.chip{flex:none;font:inherit;font-size:13px;min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:flex;align-items:center;gap:6px}
+.chip i{width:9px;height:9px;border-radius:50%;background:var(--c)}
+.chip[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);font-weight:600}
+.count{font-size:13px;color:var(--mute)}
+.jump{display:flex;flex-wrap:wrap;gap:4px 18px}.jump a{color:var(--ink);font-size:14px;font-weight:600;padding:6px 0}
+</style>
+<style>
+.site{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;padding:8px max(4vw,14px);border-bottom:1px solid var(--line);font-size:14px}
+.site a{color:var(--ink);text-decoration:none;padding:10px 0}.site a:first-child{font-weight:700}.site a:hover{text-decoration:underline}
+.site button{margin-left:auto;width:44px;height:44px;font:inherit;font-size:18px;color:var(--ink);background:none;border:1px solid var(--line);border-radius:10px;cursor:pointer}
+.warn{margin:14px 0 0;padding:10px 14px;border-radius:10px;background:var(--hi);font-size:14px}
+</style>
+<nav class="site" aria-label="Site"><a href="/">SHAOTING HE</a><a href="/#projects">Work</a><button id="theme" type="button" aria-label="Toggle light and dark appearance">◐</button></nav>
+<header class="band" style="padding-bottom:10px"><div class="wrap"><div class="top">
+  <div><h1>ICU drug cards</h1><p class="sub">Name · class · purpose · side effects · teaching · monitoring · IV line · titration · antidote</p></div>
+  <div class="jump"><a href="#electrolytes">Electrolyte line table ↓</a><a href="#antiemetics">Antiemetic comparison ↓</a></div>
+</div>
+<p class="warn"><b>Nursing study reference, not medical advice.</b> Adult doses. Not reviewed or endorsed by any hospital. Before giving a drug, check your own order set, drug library and pharmacist.</p>
+</div></header>
+<div class="bar"><div class="wrap">
+  <div class="row1">
+    <input id="q" type="search" placeholder="Search any word: bradycardia, naloxone, QT…" aria-label="Search drug cards">
+    <button id="tt" class="tog" aria-pressed="false">Titratable only</button>
+    <button id="kc" class="tog" aria-pressed="false">Key lines only</button>
+  </div>
+  <div class="chips" id="chips" role="group" aria-label="Filter by category"></div>
+  <span class="count" id="count"></span>
+</div></div>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,370px),1fr));gap:14px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px 12px;scroll-margin-top:160px}
+.tab{display:inline-block;background:var(--c);color:#fff;font-size:12px;font-weight:600;padding:3px 10px;border-radius:6px}
+.badges{float:right;display:flex;gap:4px;flex-wrap:wrap;justify-content:end}
+.bd{font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:6px;border:1px solid var(--line);color:var(--mute)}
+.bd.t{color:light-dark(#1b5e3a,#7fd6a3);border-color:currentColor}
+.bd.v{color:light-dark(#8a4b00,#ffb861);border-color:currentColor}
+.bd.h{color:light-dark(#a61e1e,#ff8a8a);border-color:currentColor}
+.card h2{font-size:21px;line-height:1.15;margin:10px 0 2px}
+.card h2 span{font-size:14px;font-weight:400;color:var(--mute)}
+.cls{margin:0 0 8px;color:var(--mute);font-size:13.5px}
+dl{margin:0;display:flex;flex-direction:column;gap:6px}
+.f{--tx:light-dark(color-mix(in srgb,var(--fc) 78%,#000),color-mix(in srgb,var(--fc) 55%,#fff));background:color-mix(in srgb,var(--fc) 7%,var(--card));border:1px solid color-mix(in srgb,var(--fc) 22%,transparent);border-radius:10px;padding:7px 10px 8px}
+dt{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--tx);margin-bottom:3px}
+dt svg{width:15px;height:15px;flex:none}
+dd{margin:0}
+dd ul{margin:0;padding-left:16px}dd li{margin:1px 0}dd li::marker{color:var(--fc)}
+.f.pu{--fc:#1c7ed6}.f.se{--fc:#e03131}.f.te{--fc:#7048e8}.f.mo{--fc:#0c8599}.f.ti{--fc:#e67700}.f.an{--fc:#2f9e44}.f.ln{--fc:#a61e8a}
+.ln2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:8px}
+.ln2>div{background:var(--card);border:1px solid color-mix(in srgb,var(--fc) 30%,transparent);border-radius:8px;padding:6px 9px}
+.ln2 b{display:block;font-size:12.5px;color:var(--tx)}
+.lnx{margin:6px 0 0;font-size:13.5px}
+.f.ti,.f.an{border-width:1.5px;border-color:color-mix(in srgb,var(--fc) 45%,transparent)}
+.f.ti dd,.f.an dd{font-weight:500}
+.compact .f.te,.compact .f.mo{display:none}
+.forms{display:flex;gap:8px;overflow-x:auto;margin:2px 0 10px;padding-bottom:2px}
+.fm{flex:none;width:92px;border-radius:10px;background:color-mix(in srgb,var(--rc) 8%,var(--card));border:1px solid color-mix(in srgb,var(--rc) 25%,transparent);padding:6px 6px 7px;text-align:center}
+.fm svg{width:44px;height:44px;color:var(--rc);display:block;margin:0 auto 2px}
+.fm b{display:inline-block;font-size:11px;color:#fff;background:var(--rc);border-radius:5px;padding:1px 6px}
+.fm span{display:block;font-size:11.5px;line-height:1.25;color:var(--mute);margin-top:3px}
+.strip{display:flex;flex-wrap:wrap;gap:6px 10px;margin:-4px 0 10px;font-size:11.5px;color:var(--mute)}
+.strip i{display:inline-block;width:13px;height:13px;border-radius:50%;border:1px solid color-mix(in srgb,var(--ink) 25%,transparent);vertical-align:-2px;margin-right:3px}
+.empty{padding:40px 0;color:var(--mute);text-align:center;display:none}
+.note{font-size:12.5px;color:var(--mute);margin:14px 0 0}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:var(--mute);margin-bottom:12px}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.legend i{width:11px;height:11px;border-radius:3px;background:var(--k)}
+.legend em{font-style:normal;font-weight:600;color:var(--ink)}
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-vial" viewBox="0 0 48 48"><rect x="17" y="3" width="14" height="6" rx="1.5" fill="currentColor"/><rect x="19.5" y="9" width="9" height="4" fill="none" stroke="currentColor" stroke-width="2"/><rect x="14" y="13" width="20" height="31" rx="4" fill="none" stroke="currentColor" stroke-width="2.5"/><rect x="16.5" y="27" width="15" height="14.5" rx="2" fill="var(--liq,currentColor)" opacity=".85"/><rect x="16.5" y="18" width="15" height="6" rx="1" fill="currentColor" opacity=".18"/></symbol>
+<symbol id="i-amp" viewBox="0 0 48 48"><path d="M20 45h8a4 4 0 0 0 4-4V25c0-3-4-4-4-8v-2c0-2 2-3 2-6s-2-5-6-5-6 2-6 5 2 4 2 6v2c0 4-4 5-4 8v16a4 4 0 0 0 4 4z" fill="none" stroke="currentColor" stroke-width="2.5"/><rect x="18.5" y="29" width="11" height="13.5" rx="2" fill="var(--liq,currentColor)" opacity=".85"/><line x1="19" y1="15" x2="29" y2="15" stroke="currentColor" stroke-width="2" stroke-dasharray="2 2"/></symbol>
+<symbol id="i-bag" viewBox="0 0 48 48"><circle cx="24" cy="5" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 8h24a3 3 0 0 1 3 3v22c0 4-5 7-9 7H18c-4 0-9-3-9-7V11a3 3 0 0 1 3-3z" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M11.5 22h25v11c0 3-4 5-7 5H18.5c-3 0-7-2-7-5z" fill="var(--liq,currentColor)" opacity=".8"/><rect x="22" y="40" width="4" height="6" rx="1" fill="currentColor"/><line x1="15" y1="13" x2="25" y2="13" stroke="currentColor" stroke-width="2" opacity=".5"/></symbol>
+<symbol id="i-tab" viewBox="0 0 48 48"><circle cx="24" cy="24" r="15" fill="var(--liq,currentColor)" stroke="currentColor" stroke-width="2.5"/><line x1="11" y1="24" x2="37" y2="24" stroke="currentColor" stroke-width="2" opacity=".55"/></symbol>
+<symbol id="i-oval" viewBox="0 0 48 48"><rect x="7" y="14" width="34" height="20" rx="10" fill="var(--liq,currentColor)" stroke="currentColor" stroke-width="2.5"/><line x1="24" y1="16" x2="24" y2="32" stroke="currentColor" stroke-width="2" opacity=".55"/></symbol>
+<symbol id="i-cap" viewBox="0 0 48 48"><g transform="rotate(-35 24 24)"><rect x="7" y="15" width="34" height="18" rx="9" fill="var(--card)" stroke="currentColor" stroke-width="2.5"/><path d="M24 16.2h-8a7.8 7.8 0 0 0 0 15.6h8z" fill="var(--liq,currentColor)"/></g></symbol>
+<symbol id="i-odt" viewBox="0 0 48 48"><circle cx="24" cy="26" r="13" fill="var(--liq,currentColor)" stroke="currentColor" stroke-width="2.5" stroke-dasharray="4 3"/><circle cx="10" cy="10" r="2" fill="currentColor"/><circle cx="38" cy="9" r="2.5" fill="currentColor" opacity=".6"/><circle cx="31" cy="5" r="1.5" fill="currentColor"/></symbol>
+<symbol id="i-patch" viewBox="0 0 48 48"><rect x="7" y="9" width="34" height="30" rx="7" fill="none" stroke="currentColor" stroke-width="2.5"/><rect x="14" y="16" width="20" height="16" rx="3" fill="var(--liq,currentColor)" opacity=".7"/><line x1="7" y1="44" x2="41" y2="44" stroke="currentColor" stroke-width="2" stroke-dasharray="3 3" opacity=".5"/></symbol>
+<symbol id="i-drop" viewBox="0 0 48 48"><path d="M21 3h6l2.5 9h-11z" fill="currentColor"/><rect x="15" y="12" width="18" height="32" rx="5" fill="none" stroke="currentColor" stroke-width="2.5"/><rect x="17.5" y="27" width="13" height="14.5" rx="3" fill="var(--liq,currentColor)" opacity=".8"/><path d="M40 20c0 2-1.5 3.5-3 3.5S34 22 34 20s3-6 3-6 3 4 3 6z" fill="currentColor" opacity=".6"/></symbol>
+<symbol id="i-bottle" viewBox="0 0 48 48"><rect x="18" y="3" width="12" height="7" rx="1.5" fill="currentColor"/><path d="M17 10h14v4l4 4v23a4 4 0 0 1-4 4H17a4 4 0 0 1-4-4V18l4-4z" fill="none" stroke="currentColor" stroke-width="2.5"/><rect x="15.5" y="28" width="17" height="14.5" rx="2" fill="var(--liq,currentColor)" opacity=".8"/></symbol>
+<symbol id="i-neb" viewBox="0 0 48 48"><circle cx="17" cy="7" r="2" fill="currentColor" opacity=".5"/><circle cx="24" cy="4" r="2.5" fill="currentColor" opacity=".35"/><circle cx="31" cy="7" r="2" fill="currentColor" opacity=".5"/><path d="M21 21v-8h6v8" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M12 21h24l-3 19a4 4 0 0 1-4 3.5h-10a4 4 0 0 1-4-3.5z" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M14.5 31h19l-1.3 8.6a3 3 0 0 1-3 2.4H18.8a3 3 0 0 1-3-2.4z" fill="var(--liq,currentColor)" opacity=".8"/></symbol>
+<symbol id="k-pu" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="currentColor"/></symbol>
+<symbol id="k-se" viewBox="0 0 24 24"><path d="M12 3l10 18H2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v5M12 17.5v.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+<symbol id="k-te" viewBox="0 0 24 24"><path d="M4 5h16v11H10l-5 4v-4H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 9h8M8 12h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+<symbol id="k-mo" viewBox="0 0 24 24"><path d="M2 13h4l2-5 4 10 3-7 2 2h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+<symbol id="k-ln" viewBox="0 0 24 24"><path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+<symbol id="k-ti" viewBox="0 0 24 24"><path d="M4 7h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="9" cy="7" r="2.8" fill="var(--card)" stroke="currentColor" stroke-width="2"/><circle cx="15" cy="17" r="2.8" fill="var(--card)" stroke="currentColor" stroke-width="2"/></symbol>
+<symbol id="k-an" viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 8v7M8.5 11.5h7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+</defs></svg>
+<main class="band" style="padding-top:16px"><div class="wrap">
+  <div class="legend">
+    <span><em>Sections</em></span>
+    <span style="--k:#1c7ed6"><i></i>Purpose</span><span style="--k:#e03131"><i></i>Side effects</span><span style="--k:#7048e8"><i></i>Teaching</span><span style="--k:#0c8599"><i></i>Monitoring</span><span style="--k:#e67700"><i></i>Titration / dose</span><span style="--k:#a61e8a"><i></i>IV line</span><span style="--k:#2f9e44"><i></i>Antidote</span>
+  </div>
+  <div class="legend">
+    <span><em>Routes</em></span>
+    <span style="--k:#1864ab"><i></i>IV</span><span style="--k:#6741d9"><i></i>IM / SC</span><span style="--k:#2b8a3e"><i></i>PO</span><span style="--k:#c2255c"><i></i>SL / ODT</span><span style="--k:#0b7285"><i></i>Eye</span><span style="--k:#1098ad"><i></i>Inhaled</span><span style="--k:#d9480f"><i></i>Patch</span>
+  </div>
+  <div class="grid" id="grid"></div>
+  <p class="empty" id="empty">No card matches. Try another word or clear the filters.</p>
+  <p class="note">Study reference built from labels and standard ICU practice. Titration ranges are typical adult values; follow your unit’s order sets, CPS or Lexicomp, and pharmacy.</p>
+  <p class="note">Electrolyte cards: line, concentration and rate limits come from Canadian adult monographs (Southern Health–Santé Sud, Vancouver Coastal Health) and product labels. Limits differ between hospitals: confirm against your own order set and pump library before use.</p>
+</div></main>
+
+<style>
+.cmp{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 16px 10px}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;vertical-align:top;padding:9px 10px;border-top:1px solid var(--line);font-size:14px}
+thead th{border-top:0;font-size:13px}
+thead th span{display:block;font-weight:400;color:var(--mute);font-size:12px}
+tbody th{font-size:12px;color:var(--mute);font-weight:600;width:120px}
+h3{font-size:22px;margin:0 0 4px}
+.pk{font-weight:600}
+</style>
+<section class="band" id="electrolytes" style="padding-top:0"><div class="wrap">
+  <h3>Electrolytes: peripheral or central?</h3>
+  <p class="sub" style="margin:0 0 12px">Adult limits from published Canadian monographs and labels. Your hospital’s order set and pump library win if they differ.</p>
+  <div class="cmp">
+  <table class="stack etab">
+    <thead><tr><th>Drug</th><th>Peripheral max</th><th>Central max</th><th>Usual run</th><th>Never with</th></tr></thead>
+    <tbody>
+      <tr><td class="pk">KCl</td><td>10 mmol/100 mL or 80 mmol/L; usual 10, max 20 mmol/h</td><td>20 mmol/100 mL; max 40 mmol/h with ECG</td><td>10–20 mmol/h</td><td>IV push, ever</td></tr>
+      <tr><td class="pk">K phosphate</td><td>15 mmol/250 mL; about 6.8 mmol PO4/h</td><td>15 mmol/100 mL; max 15 mmol PO4/h</td><td>15–30 mmol over 4–6 h</td><td>Calcium, Mg, LR</td></tr>
+      <tr><td class="pk">Na phosphate</td><td>15 mmol/100 mL; 7.5 mmol PO4/h</td><td>30 mmol/100 mL; max 15 mmol PO4/h</td><td>15 mmol over 2–4 h</td><td>Calcium, Mg, LR</td></tr>
+      <tr><td class="pk">Mg sulfate</td><td>2–4 g/100 mL</td><td>Same</td><td>1 g/h; 2 g over 20 min if urgent</td><td>Calcium, phosphate, bicarb</td></tr>
+      <tr><td class="pk">Ca gluconate</td><td>Yes, preferred salt</td><td>Best for infusions (max 50 mg/mL)</td><td>1–2 g over 30–60 min</td><td>Phosphate, bicarb, ceftriaxone</td></tr>
+      <tr><td class="pk">Ca chloride</td><td>Avoid; emergency only</td><td>Yes; max 100 mg/min</td><td>1 g over 10–60 min</td><td>Phosphate, bicarb, ceftriaxone</td></tr>
+      <tr><td class="pk">NaCl 3%</td><td>Large forearm vein</td><td>Preferred; max 100 mL/h continuous</td><td>100 mL over 10 min if severe</td><td>Fast correction (over 8 mmol/L in 24 h)</td></tr>
+      <tr><td class="pk">Na bicarbonate</td><td>Dilute to about 150 mmol/L; push in emergency</td><td>Undiluted 8.4%</td><td>50 mmol over 20–30 min</td><td>Calcium, Mg, norepinephrine, LR</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="note"><b>Order that works:</b> fix Mg with or before K and Ca, because low Mg makes both hard to correct. Give calcium and phosphate at separate times or through separate lines.</p>
+</div></section>
+<section class="band" id="antiemetics" style="padding-top:0"><div class="wrap">
+  <h3>Antiemetics: metoclopramide vs ondansetron vs dimenhydrinate</h3>
+  <p class="sub" style="margin:0 0 12px">Pick by the cause of the nausea, then by the side effect you can least afford.</p>
+  <div class="cmp scroll">
+  <table class="stack">
+    <thead><tr><th></th><th>Metoclopramide<span>Maxeran, Reglan</span></th><th>Ondansetron<span>Zofran</span></th><th>Dimenhydrinate<span>Gravol</span></th></tr></thead>
+    <tbody>
+      <tr><th>Receptor</th><td>D2 antagonist + 5-HT4 agonist</td><td>5-HT3 antagonist</td><td>H1 antihistamine, anticholinergic</td></tr>
+      <tr><th>Best for</th><td class="pk">Slow gut: gastroparesis, feeding intolerance, high residuals</td><td class="pk">Chemo, post-op, general nausea</td><td class="pk">Motion sickness, vertigo, mild nausea</td></tr>
+      <tr><th>Gut motility</th><td>↑ speeds emptying</td><td>↓ constipating</td><td>↓ slows (anticholinergic)</td></tr>
+      <tr><th>Main risk</th><td>EPS, akathisia, tardive dyskinesia</td><td>QT prolongation, constipation, headache</td><td>Sedation, delirium, urinary retention, dry mouth</td></tr>
+      <tr><th>Sedation</th><td>Mild</td><td>Minimal</td><td>High</td></tr>
+      <tr><th>QT</th><td>Mild</td><td>Yes, dose-related</td><td>Minimal</td></tr>
+      <tr><th>Avoid in</th><td>Bowel obstruction, Parkinson’s, seizures, pheochromocytoma</td><td>Long QT, low K or Mg; caution with serotonergic drugs</td><td>Older adults (Beers), delirium, glaucoma, BPH or retention</td></tr>
+      <tr><th>Typical adult dose</th><td>10 mg IV/PO q6h; IV over 1–2 min; halve if CrCl &lt; 40</td><td>4–8 mg IV/PO q8h</td><td>25–50 mg IV/PO q4–6h PRN</td></tr>
+      <tr><th>Fix for side effect</th><td>Dystonia: diphenhydramine 25–50 mg IV or benztropine 1–2 mg IV</td><td>Correct K and Mg; ECG</td><td>Severe anticholinergic toxicity: physostigmine (specialist)</td></tr>
+    </tbody>
+  </table>
+  </div>
+</div></section>
+
+<script src="/drug-cards/drugs.js?v=20261224"></script>
+<script>
+{
+const {categories:C,drugs:D,forms:F}=window.DRUG_CARDS;
+const grid=document.getElementById('grid'),q=document.getElementById('q'),tt=document.getElementById('tt'),kc=document.getElementById('kc'),chips=document.getElementById('chips'),count=document.getElementById('count'),empty=document.getElementById('empty');
+let cat='All';
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const ul=a=>'<ul>'+a.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>';
+const f=(k,l,v)=>'<div class="f '+k+'"><dt><svg><use href="#k-'+k+'"/></svg>'+l+'</dt><dd>'+v+'</dd></div>';
+const R={IV:"#1864ab","IM/SC":"#6741d9",SC:"#6741d9",IM:"#6741d9",PO:"#2b8a3e",SL:"#c2255c",ODT:"#c2255c",Eye:"#0b7285",Inhaled:"#1098ad",Patch:"#d9480f"};
+const WS=[["1","#f783ac"],["2","#b197fc"],["2.5","#8ce99a"],["3","#c9a27a"],["4","#4dabf7"],["5","#ffc078"],["6","#38d9a9"],["7.5","#ffe066"],["10","#fff"]];
+const forms=d=>{const a=F[d.n];if(!a)return'';return'<div class="forms">'+a.map(([i,r,l,c])=>'<div class="fm" style="--rc:'+R[r]+'"><svg style="--liq:'+c+'" aria-hidden="true"><use href="#i-'+i+'"/></svg><b>'+esc(r)+'</b><span>'+esc(l)+'</span></div>').join('')+'</div>'+(d.n==='Warfarin'?'<div class="strip">'+WS.map(([m,c])=>'<span><i style="background:'+c+'"></i>'+m+' mg</span>').join('')+'</div>':'')};
+const card=d=>'<article class="card" id="'+esc(d.n.toLowerCase().replace(/[^a-z]+/g,'-'))+'" style="--c:'+C[d.c]+'"><div class="badges">'+(d.t?'<span class="bd t">Titratable</span>':'')+(d.v?'<span class="bd v">Extravasation risk</span>':'')+(d.h?'<span class="bd h">High alert</span>':'')+'</div><span class="tab">'+esc(d.c)+'</span><h2>'+esc(d.n)+(d.b?' <span>'+esc(d.b)+'</span>':'')+'</h2><p class="cls">'+esc(d.cl)+'</p>'+forms(d)+'<dl>'+f('pu','Purpose',esc(d.p)+(d.ln?' <a href="#electrolytes" style="color:inherit;font-weight:600">Line table ↓</a>':'')+(d.x?' <a href="#antiemetics" style="color:inherit;font-weight:600">Compare ↓</a>':''))+f('se','Side effects',ul(d.se))+f('te','Pt/family teaching',ul(d.te))+f('mo','Monitoring',ul(d.mo))+(d.ln?f('ln','Peripheral or central?','<div class="ln2"><div><b>Peripheral</b>'+esc(d.ln[0])+'</div><div><b>Central</b>'+esc(d.ln[1])+'</div></div><p class="lnx"><b>Don’t mix:</b> '+esc(d.ln[2])+'</p>'):'')+(d.dz?f('ti','Dose and rate',ul(d.dz)):'')+(d.ti?f('ti','Titration',esc(d.ti)):'')+f('an','Antidote',esc(d.an))+'</dl></article>';
+const cats=['All',...Object.keys(C)];
+chips.innerHTML=cats.map(k=>'<button class="chip" style="--c:'+(C[k]||'var(--ink)')+'" data-k="'+esc(k)+'" aria-pressed="'+(k==='All')+'">'+(k==='All'?'':'<i></i>')+esc(k)+'</button>').join('');
+const hay=d=>[d.n,d.b,d.c,d.cl,d.p,d.an,d.ti||'',d.k||'',...(d.ln||[]),...(d.dz||[]),...d.se,...d.te,...d.mo].join(' ').toLowerCase();
+function draw(){
+  const s=q.value.trim().toLowerCase(),onlyT=tt.getAttribute('aria-pressed')==='true';
+  const list=D.filter(d=>(cat==='All'||d.c===cat)&&(!onlyT||d.t)&&(!s||s.split(/\s+/).every(w=>hay(d).includes(w))));
+  grid.innerHTML=list.map(card).join('');
+  empty.style.display=list.length?'none':'block';
+  count.textContent=list.length+' of '+D.length+' cards';
+}
+chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cat=b.dataset.k;for(const c of chips.children)c.setAttribute('aria-pressed',c===b);draw()});
+q.addEventListener('input',draw);
+tt.addEventListener('click',()=>{tt.setAttribute('aria-pressed',tt.getAttribute('aria-pressed')!=='true');draw()});
+kc.addEventListener('click',()=>{const on=kc.getAttribute('aria-pressed')!=='true';kc.setAttribute('aria-pressed',on);grid.classList.toggle('compact',on)});
+draw();
+document.getElementById('theme').addEventListener('click',()=>{const t=document.documentElement.dataset.theme==='light'?'dark':'light';document.documentElement.dataset.theme=t;try{localStorage.setItem('sh-theme',t)}catch(e){}});
+}
+</script>
+</body>
+</html>
