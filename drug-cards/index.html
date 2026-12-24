@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ICU drug cards | Shaoting He</title>
-<meta name="description" content="Searchable ICU and ward drug cards: purpose, side effects, teaching, monitoring, IV line, titration and antidote. A nursing study reference.">
+<meta name="description" content="Fast drug lookup for nurses: what to avoid, how to prepare and give, what to check after. General standard, study reference.">
 <link rel="canonical" href="https://shaotinghe.com/drug-cards/">
 <meta name="robots" content="noindex">
 <link rel="icon" href="/favicon-32x32.png"><meta name="color-scheme" content="dark light">
@@ -12,297 +12,121 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE: clinical, calm, fast to scan at the bedside.
-   IDEA: a ring of indexed pocket drug cards, each with a coloured category tab.
-   PICTURE: the working deck itself, search and cards first.
-   COLOUR and TYPE: white paper, near-black ink, category tabs as the only colour; Public Sans.
-   LAYOUT: sticky search bar, responsive card grid, comparison table after. */
-:root{color-scheme:light dark;--bg:light-dark(#f4f5f7,#111315);--card:light-dark(#fff,#1b1e21);--ink:light-dark(#16181b,#eceef0);--mute:light-dark(#5b6270,#a3aab5);--line:light-dark(#e3e6ea,#2c3036);--hi:light-dark(#fff6d6,#2e2a17);--ok:light-dark(#e7f5ee,#15291f)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Public Sans",system-ui,sans-serif;overflow-x:clip}
-.band{padding:clamp(18px,3vw,40px) max(4vw,14px)}
-.wrap{max-width:1240px;margin:0 auto}
-h1{font-size:clamp(28px,4vw,40px);line-height:1.05;margin:0;font-weight:700;letter-spacing:-.01em;text-wrap:balance}
-.scroll{overflow-x:auto}html{scroll-padding-top:150px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute);font-size:12px}.stack td:empty{display:none}}
+/* VOICE: bedside, urgent, exact. IDEA: a pocket card with three steps: see, prep, check.
+   PICTURE: the open card. COLOUR: blue see, orange prep, green check, red stop; nothing else. LAYOUT: search on top, one card under it. */
+:root{color-scheme:light dark;--bg:#f4f5f7;--card:#fff;--ink:#15181b;--mute:#59606c;--line:#dfe3e8;--see:#1864ab;--prep:#b44700;--ok:#22753a;--stop:#c01f1f;--stopbg:#fdecec}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#101214;--card:#1a1d20;--ink:#eff1f3;--mute:#a5acb7;--line:#2e3338;--see:#74b8ef;--prep:#ffab5e;--ok:#79d594;--stop:#ff8f8f;--stopbg:#351a1b}}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark;--bg:#101214;--card:#1a1d20;--ink:#eff1f3;--mute:#a5acb7;--line:#2e3338;--see:#74b8ef;--prep:#ffab5e;--ok:#79d594;--stop:#ff8f8f;--stopbg:#351a1b}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.42 "Public Sans",system-ui,sans-serif;overflow-x:clip}
+.w{max-width:860px;margin:0 auto;padding:0 14px}
+button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:3px solid #3b7ddd;outline-offset:2px}
 </style>
-<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
-
+<style>.site{display:flex;align-items:center;gap:18px;font-size:14px;padding-top:4px;padding-bottom:4px}.site a{color:var(--ink);text-decoration:none;padding:12px 0}.site a:first-child{font-weight:700}.site button{margin-left:auto;width:44px;height:44px;border:0;background:none;font-size:18px}</style>
+<nav class="w site" aria-label="Site"><a href="/">SHAOTING HE</a><a href="/#drug-cards">Drug cards</a><button id="theme" type="button" aria-label="Toggle light and dark appearance">◐</button></nav>
 <style>
-.top{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px;padding-bottom:6px}
-.sub{color:var(--mute);margin:6px 0 0;font-size:14px}
-.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:10px max(4vw,14px)}
-.bar .wrap{display:flex;flex-direction:column;gap:8px}
-.row1{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-input[type=search]{flex:1 1 260px;font:inherit;font-size:16px;height:44px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
-input[type=search]:focus,button:focus-visible{outline:2px solid #3b5bdb;outline-offset:2px}
-.tog{font:inherit;font-size:14px;height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;white-space:nowrap}
-.tog[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px}
-.chip{flex:none;font:inherit;font-size:13px;min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:flex;align-items:center;gap:6px}
-.chip i{width:9px;height:9px;border-radius:50%;background:var(--c)}
-.chip[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);font-weight:600}
-.count{font-size:13.5px;color:var(--mute)}.count b{color:var(--ink)}
-.bar .wrap{position:relative}
-.find{position:relative;flex:1 1 260px}.find input[type=search]{width:100%;padding-right:48px;-webkit-appearance:none;appearance:none}
-input[type=search]::-webkit-search-cancel-button{display:none}
-#clr{position:absolute;right:0;top:0;width:44px;height:44px;border:0;background:none;color:var(--mute);font-size:22px;line-height:1;cursor:pointer}
-#sug{position:absolute;left:0;right:0;top:50px;z-index:9;margin:0;padding:6px;list-style:none;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 18px 40px #0005;max-height:min(330px,46vh);overflow-y:auto}
-#sug li{display:flex;align-items:center;gap:4px 10px;min-height:46px;padding:5px 10px;border-radius:8px;cursor:pointer}
-#sug li[aria-selected=true],#sug li:hover{background:color-mix(in srgb,var(--ink) 9%,transparent)}
-#sug i{flex:none;width:10px;height:10px;border-radius:50%;background:var(--c)}
-#sug div{flex:1;line-height:1.25;overflow:hidden;text-overflow:ellipsis}#sug div span{color:var(--mute);font-size:13px}
-#sug em{flex:none;font-style:normal;font-size:12px;color:var(--mute)}
-[hidden]{display:none!important}
-.searching .legend{display:none}
-@media(max-width:600px){.searching .chips,.searching .tog{display:none}}
-@supports not (color:light-dark(#fff,#000)){:root{--bg:#111315;--card:#1b1e21;--ink:#eceef0;--mute:#a3aab5;--line:#2c3036;--hi:#2e2a17}:root[data-theme=light]{--bg:#f4f5f7;--card:#fff;--ink:#16181b;--mute:#5b6270;--line:#e3e6ea;--hi:#fff6d6}}
-.jump{display:flex;flex-wrap:wrap;gap:4px 18px}.jump a{color:var(--ink);font-size:14px;font-weight:600;padding:6px 0}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:9px 0}
+.find{position:relative}
+#q{width:100%;height:52px;font:inherit;font-size:18px;padding:0 54px 0 16px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);-webkit-appearance:none;appearance:none}
+#q:focus{outline:0;border-color:#3b7ddd}#q::-webkit-search-cancel-button{display:none}
+#clr{position:absolute;right:2px;top:2px;width:48px;height:48px;border:0;background:none;font-size:26px;line-height:1;color:var(--mute)}
+#msg{font-size:14px;color:var(--mute);margin:7px 2px 0}#msg b{color:var(--ink)}#msg a{color:var(--ink)}
+main{padding:14px 0 40px}
+.grp{font-size:14px;font-weight:700;color:var(--mute);margin:18px 2px 7px}.grp:first-child{margin-top:0}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:7px}
+.t{min-height:54px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:7px 11px;font-weight:600;line-height:1.2}
+.t span{display:block;font-weight:400;font-size:13px;color:var(--mute);margin-top:2px}
+.rows .t{display:block;width:100%;margin-bottom:7px;font-size:17px}.rows .t span{font-size:14px}
 </style>
-<style>
-.site{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;padding:8px max(4vw,14px);border-bottom:1px solid var(--line);font-size:14px}
-.site a{color:var(--ink);text-decoration:none;padding:10px 0}.site a:first-child{font-weight:700}.site a:hover{text-decoration:underline}
-.site button{margin-left:auto;width:44px;height:44px;font:inherit;font-size:18px;color:var(--ink);background:none;border:1px solid var(--line);border-radius:10px;cursor:pointer}
-.warn{margin:14px 0 0;padding:10px 14px;border-radius:10px;background:var(--hi);font-size:14px}
-</style>
-<nav class="site" aria-label="Site"><a href="/">SHAOTING HE</a><a href="/#projects">Work</a><button id="theme" type="button" aria-label="Toggle light and dark appearance">◐</button></nav>
-<header class="band" style="padding-bottom:10px"><div class="wrap"><div class="top">
-  <div><h1>ICU drug cards</h1><p class="sub">Name · class · purpose · side effects · teaching · monitoring · IV line · titration · antidote</p></div>
-  <div class="jump"><a href="#electrolytes">Electrolyte line table ↓</a><a href="#antiemetics">Antiemetic comparison ↓</a></div>
-</div>
-<p class="warn"><b>Nursing study reference, not medical advice.</b> Adult doses. Not reviewed or endorsed by any hospital. Before giving a drug, check your own order set, drug library and pharmacist.</p>
-</div></header>
-<div id="bartop"></div>
-<div class="bar" id="bar"><div class="wrap">
-  <div class="row1">
-    <div class="find" role="search"><input id="q" type="search" placeholder="What is it? Name, typo or description" aria-label="Search drugs by name, brand, misspelling or description" role="combobox" aria-expanded="false" aria-controls="sug" aria-autocomplete="list" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><button id="clr" type="button" aria-label="Clear search" hidden>×</button><ul id="sug" role="listbox" aria-label="Matching drugs" hidden></ul></div>
-    <button id="tt" class="tog" aria-pressed="false">Titratable only</button>
-    <button id="so" class="tog" aria-pressed="false">Sourced only</button>
-    <button id="kc" class="tog" aria-pressed="false">Key lines only</button>
-  </div>
-  <div class="chips" id="chips" role="group" aria-label="Filter by category"></div>
-  <span class="count" id="count" role="status"></span>
+<div id="top"></div>
+<div class="bar"><div class="w">
+  <div class="find" role="search"><input id="q" type="search" placeholder="Drug name, brand, typo or use" aria-label="Search drugs" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><button id="clr" type="button" aria-label="Clear and show all drugs" hidden>×</button></div>
+  <p id="msg" role="status" hidden></p>
 </div></div>
-
 <style>
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,370px),1fr));gap:14px;align-items:start}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px 12px;scroll-margin-top:160px}
-.tab{display:inline-block;background:var(--c);color:#fff;font-size:12px;font-weight:600;padding:3px 10px;border-radius:6px}
-.badges{float:right;display:flex;gap:4px;flex-wrap:wrap;justify-content:end}
-.bd{font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:6px;border:1px solid var(--line);color:var(--mute)}
-.bd.t{color:light-dark(#1b5e3a,#7fd6a3);border-color:currentColor}
-.bd.v{color:light-dark(#8a4b00,#ffb861);border-color:currentColor}
-.bd.h{color:light-dark(#a61e1e,#ff8a8a);border-color:currentColor}
-.card h2{font-size:21px;line-height:1.15;margin:10px 0 2px}
-.card h2 span{font-size:14px;font-weight:400;color:var(--mute)}
-.cls{margin:0 0 8px;color:var(--mute);font-size:13.5px}
-dl{margin:0;display:flex;flex-direction:column;gap:6px}
-.f{--tx:light-dark(color-mix(in srgb,var(--fc) 78%,#000),color-mix(in srgb,var(--fc) 55%,#fff));background:color-mix(in srgb,var(--fc) 7%,var(--card));border:1px solid color-mix(in srgb,var(--fc) 22%,transparent);border-radius:10px;padding:7px 10px 8px}
-dt{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--tx);margin-bottom:3px}
-dt svg{width:15px;height:15px;flex:none}
-dd{margin:0}
-dd ul{margin:0;padding-left:16px}dd li{margin:1px 0}dd li::marker{color:var(--fc)}
-.f.pu{--fc:#1c7ed6}.f.se{--fc:#e03131}.f.te{--fc:#7048e8}.f.mo{--fc:#0c8599}.f.ti{--fc:#e67700}.f.an{--fc:#2f9e44}.f.ln{--fc:#a61e8a}.f.gi{--fc:#4c6ef5}.f.xs{--fc:#c92a2a}
-.fls{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px;font-size:12.5px;align-items:center}.fls span{border:1px solid var(--line);border-radius:6px;padding:2px 8px;background:var(--card)}.fls .y{color:light-dark(#1b6e3a,#7fd6a3);border-color:currentColor}.fls .x{color:light-dark(#a61e1e,#ff8a8a);border-color:currentColor;font-weight:600}.fls .u{color:var(--mute)}
-.src{margin:10px 0 0;font-size:12px;line-height:1.45;color:var(--mute)}
-.unv{margin:0 0 10px;padding:7px 10px;border-radius:8px;border:1.5px dashed light-dark(#b35c00,#ffb861);color:light-dark(#8a4b00,#ffb861);font-size:13px;font-weight:600}
-.ln2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:8px}
-.ln2>div{background:var(--card);border:1px solid color-mix(in srgb,var(--fc) 30%,transparent);border-radius:8px;padding:6px 9px}
-.ln2 b{display:block;font-size:12.5px;color:var(--tx)}
-.lnx{margin:6px 0 0;font-size:13.5px}
-.f.ti,.f.an{border-width:1.5px;border-color:color-mix(in srgb,var(--fc) 45%,transparent)}
-.f.ti dd,.f.an dd{font-weight:500}
-.group{grid-column:1/-1;margin:10px 0 0;font-size:15px;font-weight:600;color:var(--mute)}
-.card.flash{outline:3px solid #3b5bdb;outline-offset:2px}
-.f dt{transition:none}.compact .f.te,.compact .f.mo{display:none}
-.forms{display:flex;gap:8px;overflow-x:auto;margin:2px 0 10px;padding-bottom:2px}
-.fm{flex:none;width:92px;border-radius:10px;background:color-mix(in srgb,var(--rc) 8%,var(--card));border:1px solid color-mix(in srgb,var(--rc) 25%,transparent);padding:6px 6px 7px;text-align:center}
-.fm svg{width:44px;height:44px;color:var(--rc);display:block;margin:0 auto 2px}
-.fm b{display:inline-block;font-size:11px;color:#fff;background:var(--rc);border-radius:5px;padding:1px 6px}
-.fm span{display:block;font-size:11.5px;line-height:1.25;color:var(--mute);margin-top:3px}
-.strip{display:flex;flex-wrap:wrap;gap:6px 10px;margin:-4px 0 10px;font-size:11.5px;color:var(--mute)}
-.strip i{display:inline-block;width:13px;height:13px;border-radius:50%;border:1px solid color-mix(in srgb,var(--ink) 25%,transparent);vertical-align:-2px;margin-right:3px}
-.empty{padding:40px 0;color:var(--mute);text-align:center;display:none}
-.note{font-size:12.5px;color:var(--mute);margin:14px 0 0}
-.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:var(--mute);margin-bottom:12px}
-.legend span{display:inline-flex;align-items:center;gap:5px}
-.legend i{width:11px;height:11px;border-radius:3px;background:var(--k)}
-.legend em{font-style:normal;font-weight:600;color:var(--ink)}
+.c{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.hd{padding:13px 15px 11px}
+.hd h1{font-size:26px;line-height:1.1;margin:0}.hd h1 span{font-size:16px;font-weight:400;color:var(--mute)}
+.hd p{margin:4px 0 0;font-size:17px}
+.bs{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.bs span{font-size:13px;font-weight:700;border:1.5px solid var(--stop);color:var(--stop);border-radius:6px;padding:1px 8px}.bs .p{border-color:var(--mute);color:var(--mute);font-weight:500}
+.stop{background:var(--stopbg);padding:9px 15px}.stop ul{margin:0;padding:0;list-style:none}.stop li{font-weight:600;color:var(--stop);padding-left:21px;position:relative;margin:3px 0}.stop li::before{content:"✕";position:absolute;left:2px}
+.s{border-top:1px solid var(--line);padding:11px 15px 12px;border-left:6px solid var(--k)}
+.s h2{font-size:15px;margin:0 0 6px;color:var(--k)}
+.s ul{margin:0;padding-left:18px}.s li{margin:3px 0}
+.r{display:grid;grid-template-columns:minmax(92px,max-content) minmax(0,1fr);margin:9px 0 0;border:1px solid var(--line);border-radius:9px;overflow:hidden}
+.r dt,.r dd{padding:6px 10px;margin:0;border-top:1px solid var(--line)}.r dt{color:var(--mute);max-width:150px}.r dd{font-weight:700}.r dt:first-of-type,.r dd:first-of-type{border-top:0}
+.ln{margin:8px 0 0}.fl{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0;align-items:center;font-size:14px}
+.fl span{border:1.5px solid var(--line);border-radius:6px;padding:1px 9px;color:var(--mute)}.fl .y{border-color:var(--ok);color:var(--ok);font-weight:700}.fl .x{border-color:var(--stop);color:var(--stop);font-weight:700}
+.fx{margin:9px 0 0;padding-top:8px;border-top:1px dashed var(--line)}
+.src{margin:0;border-top:1px solid var(--line);padding:9px 15px;font-size:13.5px;color:var(--mute)}.src b{color:var(--ink)}
+.back{display:block;width:100%;min-height:50px;margin-top:10px;border:1px solid var(--line);border-radius:12px;background:var(--card);font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;vertical-align:top;padding:8px 10px;border-top:1px solid var(--line)}thead th{border-top:0}tbody th{color:var(--mute);font-weight:500}
+@media(max-width:560px){table,tbody,tr,td{display:block}thead{display:none}tbody th{display:block;border-top:1px solid var(--line);color:var(--ink);font-weight:700;padding-bottom:0}td{border:0;padding:3px 10px}td::before{content:attr(data-l) ": ";color:var(--mute)}td:last-child{padding-bottom:9px}}
+.foot{font-size:13px;color:var(--mute);margin:16px 2px 0}
 </style>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-<symbol id="i-vial" viewBox="0 0 48 48"><rect x="17" y="3" width="14" height="6" rx="1.5" fill="currentColor"/><rect x="19.5" y="9" width="9" height="4" fill="none" stroke="currentColor" stroke-width="2"/><rect x="14" y="13" width="20" height="31" rx="4" fill="none" stroke="currentColor" stroke-width="2.5"/><rect x="16.5" y="27" width="15" height="14.5" rx="2" fill="var(--liq,currentColor)" opacity=".85"/><rect x="16.5" y="18" width="15" height="6" rx="1" fill="currentColor" opacity=".18"/></symbol>
-<symbol id="i-amp" viewBox="0 0 48 48"><path d="M20 45h8a4 4 0 0 0 4-4V25c0-3-4-4-4-8v-2c0-2 2-3 2-6s-2-5-6-5-6 2-6 5 2 4 2 6v2c0 4-4 5-4 8v16a4 4 0 0 0 4 4z" fill="none" stroke="currentColor" stroke-width="2.5"/><rect x="18.5" y="29" width="11" height="13.5" rx="2" fill="var(--liq,currentColor)" opacity=".85"/><line x1="19" y1="15" x2="29" y2="15" stroke="currentColor" stroke-width="2" stroke-dasharray="2 2"/></symbol>
-<symbol id="i-bag" viewBox="0 0 48 48"><circle cx="24" cy="5" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 8h24a3 3 0 0 1 3 3v22c0 4-5 7-9 7H18c-4 0-9-3-9-7V11a3 3 0 0 1 3-3z" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M11.5 22h25v11c0 3-4 5-7 5H18.5c-3 0-7-2-7-5z" fill="var(--liq,currentColor)" opacity=".8"/><rect x="22" y="40" width="4" height="6" rx="1" fill="currentColor"/><line x1="15" y1="13" x2="25" y2="13" stroke="currentColor" stroke-width="2" opacity=".5"/></symbol>
-<symbol id="i-tab" viewBox="0 0 48 48"><circle cx="24" cy="24" r="15" fill="var(--liq,currentColor)" stroke="currentColor" stroke-width="2.5"/><line x1="11" y1="24" x2="37" y2="24" stroke="currentColor" stroke-width="2" opacity=".55"/></symbol>
-<symbol id="i-oval" viewBox="0 0 48 48"><rect x="7" y="14" width="34" height="20" rx="10" fill="var(--liq,currentColor)" stroke="currentColor" stroke-width="2.5"/><line x1="24" y1="16" x2="24" y2="32" stroke="currentColor" stroke-width="2" opacity=".55"/></symbol>
-<symbol id="i-cap" viewBox="0 0 48 48"><g transform="rotate(-35 24 24)"><rect x="7" y="15" width="34" height="18" rx="9" fill="var(--card)" stroke="currentColor" stroke-width="2.5"/><path d="M24 16.2h-8a7.8 7.8 0 0 0 0 15.6h8z" fill="var(--liq,currentColor)"/></g></symbol>
-<symbol id="i-odt" viewBox="0 0 48 48"><circle cx="24" cy="26" r="13" fill="var(--liq,currentColor)" stroke="currentColor" stroke-width="2.5" stroke-dasharray="4 3"/><circle cx="10" cy="10" r="2" fill="currentColor"/><circle cx="38" cy="9" r="2.5" fill="currentColor" opacity=".6"/><circle cx="31" cy="5" r="1.5" fill="currentColor"/></symbol>
-<symbol id="i-patch" viewBox="0 0 48 48"><rect x="7" y="9" width="34" height="30" rx="7" fill="none" stroke="currentColor" stroke-width="2.5"/><rect x="14" y="16" width="20" height="16" rx="3" fill="var(--liq,currentColor)" opacity=".7"/><line x1="7" y1="44" x2="41" y2="44" stroke="currentColor" stroke-width="2" stroke-dasharray="3 3" opacity=".5"/></symbol>
-<symbol id="i-drop" viewBox="0 0 48 48"><path d="M21 3h6l2.5 9h-11z" fill="currentColor"/><rect x="15" y="12" width="18" height="32" rx="5" fill="none" stroke="currentColor" stroke-width="2.5"/><rect x="17.5" y="27" width="13" height="14.5" rx="3" fill="var(--liq,currentColor)" opacity=".8"/><path d="M40 20c0 2-1.5 3.5-3 3.5S34 22 34 20s3-6 3-6 3 4 3 6z" fill="currentColor" opacity=".6"/></symbol>
-<symbol id="i-bottle" viewBox="0 0 48 48"><rect x="18" y="3" width="12" height="7" rx="1.5" fill="currentColor"/><path d="M17 10h14v4l4 4v23a4 4 0 0 1-4 4H17a4 4 0 0 1-4-4V18l4-4z" fill="none" stroke="currentColor" stroke-width="2.5"/><rect x="15.5" y="28" width="17" height="14.5" rx="2" fill="var(--liq,currentColor)" opacity=".8"/></symbol>
-<symbol id="i-neb" viewBox="0 0 48 48"><circle cx="17" cy="7" r="2" fill="currentColor" opacity=".5"/><circle cx="24" cy="4" r="2.5" fill="currentColor" opacity=".35"/><circle cx="31" cy="7" r="2" fill="currentColor" opacity=".5"/><path d="M21 21v-8h6v8" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M12 21h24l-3 19a4 4 0 0 1-4 3.5h-10a4 4 0 0 1-4-3.5z" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M14.5 31h19l-1.3 8.6a3 3 0 0 1-3 2.4H18.8a3 3 0 0 1-3-2.4z" fill="var(--liq,currentColor)" opacity=".8"/></symbol>
-<symbol id="k-pu" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="currentColor"/></symbol>
-<symbol id="k-se" viewBox="0 0 24 24"><path d="M12 3l10 18H2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v5M12 17.5v.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
-<symbol id="k-te" viewBox="0 0 24 24"><path d="M4 5h16v11H10l-5 4v-4H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 9h8M8 12h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
-<symbol id="k-mo" viewBox="0 0 24 24"><path d="M2 13h4l2-5 4 10 3-7 2 2h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></symbol>
-<symbol id="k-gi" viewBox="0 0 24 24"><path d="M8 3h8v9a4 4 0 0 1-8 0zM12 16v5M8 8h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></symbol>
-<symbol id="k-xs" viewBox="0 0 24 24"><path d="M8 3h8l5 5v8l-5 5H8l-5-5V8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 8v5M12 16v.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
-<symbol id="k-ln" viewBox="0 0 24 24"><path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
-<symbol id="k-ti" viewBox="0 0 24 24"><path d="M4 7h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="9" cy="7" r="2.8" fill="var(--card)" stroke="currentColor" stroke-width="2"/><circle cx="15" cy="17" r="2.8" fill="var(--card)" stroke="currentColor" stroke-width="2"/></symbol>
-<symbol id="k-an" viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 8v7M8.5 11.5h7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
-</defs></svg>
-<main class="band" style="padding-top:16px"><div class="wrap">
-  <div class="legend">
-    <span><em>Sections</em></span>
-    <span style="--k:#1c7ed6"><i></i>Purpose</span><span style="--k:#e03131"><i></i>Side effects</span><span style="--k:#7048e8"><i></i>Teaching</span><span style="--k:#0c8599"><i></i>Monitoring</span><span style="--k:#e67700"><i></i>Titration / dose</span><span style="--k:#a61e8a"><i></i>IV line</span><span style="--k:#4c6ef5"><i></i>How to give</span><span style="--k:#2f9e44"><i></i>Antidote</span>
-  </div>
-  <div class="legend">
-    <span><em>Routes</em></span>
-    <span style="--k:#1864ab"><i></i>IV</span><span style="--k:#6741d9"><i></i>IM / SC</span><span style="--k:#2b8a3e"><i></i>PO</span><span style="--k:#c2255c"><i></i>SL / ODT</span><span style="--k:#0b7285"><i></i>Eye</span><span style="--k:#1098ad"><i></i>Inhaled</span><span style="--k:#d9480f"><i></i>Patch</span>
-  </div>
-  <div class="grid" id="grid"></div>
-  <p class="empty" id="empty">Nothing matches. Try a brand name, a class such as “opioid”, or what it’s for.</p>
-  <p class="note">Cards with a source line say only what that monograph says, plus a separate box for product label warnings. Revision dates are the ones printed on each monograph. The monographs were written for use inside one health authority; elsewhere, use your own.</p>
-  <p class="note">Cards marked “Unverified” have no monograph behind them yet. Don’t rely on their doses.</p>
-</div></main>
-
-<style>
-.cmp{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 16px 10px}
-table{width:100%;border-collapse:collapse}
-th,td{text-align:left;vertical-align:top;padding:9px 10px;border-top:1px solid var(--line);font-size:14px}
-thead th{border-top:0;font-size:13px}
-thead th span{display:block;font-weight:400;color:var(--mute);font-size:12px}
-tbody th{font-size:12px;color:var(--mute);font-weight:600;width:120px}
-h3{font-size:22px;margin:0 0 4px}
-.pk{font-weight:600}
-</style>
-<section class="band" id="electrolytes" style="padding-top:0"><div class="wrap">
-  <h3>Electrolytes: peripheral or central?</h3>
-  <p class="sub" style="margin:0 0 12px">From the Nova Scotia IV drug therapy manual, except the two rows marked unverified. Your own order set and pump library win if they differ.</p>
-  <div class="cmp">
-  <table class="stack etab">
-    <thead><tr><th>Drug</th><th>Peripheral</th><th>Central</th><th>Limits</th><th>LR at Y-site</th></tr></thead>
-    <tbody>
-      <tr><td class="pk">KCl</td><td>10 mmol/100 mL over 30–60 min; max 100 mmol/L</td><td>10 mmol/50 mL over 30–60 min; 20 mmol/50 mL over 1 h</td><td>Cardiac monitor above 20 mmol/h; emergency max 40 mmol/h; no IV push</td><td>OK</td></tr>
-      <tr><td class="pk">K phosphate</td><td>15 mmol/250 mL over 2 h; 30/500 mL over 4 h</td><td>15 mmol/100 mL over 2 h; 30/100 mL over 4 h</td><td>Usual max 80 mmol/24 h; no IV push</td><td><b>No:</b> contains calcium</td></tr>
-      <tr><td class="pk">Mg sulfate</td><td>4 g/100 mL over 2–8 h</td><td>No central requirement listed</td><td>2 g/h for replacement; 150 mg/min direct</td><td>OK</td></tr>
-      <tr><td class="pk">Ca gluconate</td><td>Small needle, large vein, if no central line</td><td>Preferred</td><td>2 g/h for low calcium; up to 3 g over 2–5 min for high K</td><td>OK</td></tr>
-      <tr><td class="pk">Ca chloride</td><td>Small needle, large vein</td><td>Preferred; required if continuous</td><td>1 g/100 mL over 1 h; 500 mg–1 g over 2–5 min for high K</td><td>Not listed</td></tr>
-      <tr><td class="pk">Na bicarbonate</td><td>Up to 50 mmol/250 mL; 0.15 mmol/mL continuous</td><td>Undiluted infusions</td><td>1 mmol/kg/min direct</td><td><b>No</b></td></tr>
-      <tr><td class="pk">Na phosphate (unverified)</td><td>No monograph loaded</td><td></td><td></td><td></td></tr>
-      <tr><td class="pk">NaCl 3% (unverified)</td><td>No monograph loaded</td><td></td><td></td><td></td></tr>
-    </tbody>
-  </table>
-  </div>
-  <p class="note">The manual says to check magnesium, and treat it if low, when replacing potassium or calcium.</p>
-</div></section>
-<section class="band" id="antiemetics" style="padding-top:0"><div class="wrap">
-  <h3>Antiemetics: metoclopramide vs ondansetron vs dimenhydrinate</h3>
-  <p class="sub" style="margin:0 0 12px"><b>Only the metoclopramide dose and side-effect treatment rows come from a monograph.</b> The ondansetron and dimenhydrinate columns, and the other rows, are unverified.</p>
-  <div class="cmp scroll">
-  <table class="stack">
-    <thead><tr><th></th><th>Metoclopramide<span>Maxeran, Reglan</span></th><th>Ondansetron<span>Zofran</span></th><th>Dimenhydrinate<span>Gravol</span></th></tr></thead>
-    <tbody>
-      <tr><th>Receptor</th><td>D2 antagonist + 5-HT4 agonist</td><td>5-HT3 antagonist</td><td>H1 antihistamine, anticholinergic</td></tr>
-      <tr><th>Best for</th><td class="pk">Slow gut: gastroparesis, feeding intolerance, high residuals</td><td class="pk">Chemo, post-op, general nausea</td><td class="pk">Motion sickness, vertigo, mild nausea</td></tr>
-      <tr><th>Gut motility</th><td>↑ speeds emptying</td><td>↓ constipating</td><td>↓ slows (anticholinergic)</td></tr>
-      <tr><th>Main risk</th><td>EPS, akathisia, tardive dyskinesia</td><td>QT prolongation, constipation, headache</td><td>Sedation, delirium, urinary retention, dry mouth</td></tr>
-      <tr><th>Sedation</th><td>Mild</td><td>Minimal</td><td>High</td></tr>
-      <tr><th>QT</th><td>Mild</td><td>Yes, dose-related</td><td>Minimal</td></tr>
-      <tr><th>Avoid in</th><td>Bowel obstruction, Parkinson’s, seizures, pheochromocytoma</td><td>Long QT, low K or Mg; caution with serotonergic drugs</td><td>Older adults (Beers), delirium, glaucoma, BPH or retention</td></tr>
-      <tr><th>Typical adult dose</th><td>10–20 mg IV PRN (every 3 h for chemo, every 4–6 h after surgery) over 1–2 min; 75% if CrCl 10–50, 50% if under 10</td><td>4–8 mg IV/PO q8h</td><td>25–50 mg IV/PO q4–6h PRN</td></tr>
-      <tr><th>Fix for side effect</th><td>EPS: diphenhydramine 25–50 mg IM/IV or benztropine 1–2 mg IM</td><td>Correct K and Mg; ECG</td><td>Severe anticholinergic toxicity: physostigmine (specialist)</td></tr>
-    </tbody>
-  </table>
-  </div>
-</div></section>
-
-<script src="drugs.js?v=20261224c"></script>
-<script src="search.js?v=20261224c"></script>
+<main class="w" id="out"></main>
+<script src="drugs.js?v=20261224d"></script>
+<script src="search.js?v=20261224d"></script>
 <script>
 {
-const {categories:C,drugs:D,forms:F}=window.DRUG_CARDS;
-const grid=document.getElementById('grid'),q=document.getElementById('q'),tt=document.getElementById('tt'),so=document.getElementById('so'),kc=document.getElementById('kc'),chips=document.getElementById('chips'),count=document.getElementById('count'),empty=document.getElementById('empty');
-let cat='All';
+const DATA=window.DRUG_CARDS,D=DATA.drugs,Q=DATA.quick||{},find=window.DrugSearch(DATA),$=i=>document.getElementById(i),q=$('q'),clr=$('clr'),msg=$('msg'),out=$('out');
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
-const ul=a=>'<ul>'+a.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>';
-const f=(k,l,v)=>'<div class="f '+k+'"><dt><svg><use href="#k-'+k+'"/></svg>'+l+'</dt><dd>'+v+'</dd></div>';
-const R={IV:"#1864ab","IM/SC":"#6741d9",SC:"#6741d9",IM:"#6741d9",PO:"#2b8a3e",SL:"#c2255c",ODT:"#c2255c",Eye:"#0b7285",Inhaled:"#1098ad",Patch:"#d9480f"};
-const WS=[["1","#f783ac"],["2","#b197fc"],["2.5","#8ce99a"],["3","#c9a27a"],["4","#4dabf7"],["5","#ffc078"],["6","#38d9a9"],["7.5","#ffe066"],["10","#fff"]];
-const forms=d=>{const a=F[d.n];if(!a)return'';return'<div class="forms">'+a.map(([i,r,l,c])=>'<div class="fm" style="--rc:'+R[r]+'"><svg style="--liq:'+c+'" aria-hidden="true"><use href="#i-'+i+'"/></svg><b>'+esc(r)+'</b><span>'+esc(l)+'</span></div>').join('')+'</div>'+(d.n==='Warfarin'?'<div class="strip">'+WS.map(([m,c])=>'<span><i style="background:'+c+'"></i>'+m+' mg</span>').join('')+'</div>':'')};
+const id=n=>n.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const ul=a=>a&&a.length?'<ul>'+a.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'';
+/* cards without a quick entry are drawn from their study fields */
+const quick=d=>Q[d.n]||{u:d.p,m:[],l:d.ln?'Peripheral: '+d.ln[0]+' Central: '+d.ln[1]:'',n:d.ln&&d.ln[2]?d.ln[2].replace(/\.$/,''):'',r:(d.ti?d.ti.split(' · '):d.dz||[]).map(x=>['',x]),c:d.mo,w:d.se,f:d.an};
 const FL=['x','y'];
-const fluids=o=>o?'<div class="fls">Y-site:'+['NS','D5W','LR'].map(k=>'<span class="'+(o[k]===null?'u':FL[o[k]])+'">'+k+(o[k]===null?' not listed':o[k]?' ✓':' ✕ incompatible')+'</span>').join('')+'</div>':'';
-const card=d=>'<article class="card" id="'+esc(d.n.toLowerCase().replace(/[^a-z]+/g,'-'))+'" style="--c:'+C[d.c]+'"><div class="badges">'+(d.t?'<span class="bd t">Titratable</span>':'')+(d.v?'<span class="bd v">Extravasation risk</span>':'')+(d.h?'<span class="bd h">High alert</span>':'')+'</div><span class="tab">'+esc(d.c)+'</span><h2>'+esc(d.n)+(d.b?' <span>'+esc(d.b)+'</span>':'')+'</h2><p class="cls">'+esc(d.cl)+'</p>'+(d.src?'':'<p class="unv">Unverified: no monograph loaded yet. Don’t rely on these doses.</p>')+forms(d)+'<dl>'+f('pu','Purpose',esc(d.p)+(d.c==='Electrolyte IV'?' <a href="#electrolytes" style="color:inherit;font-weight:600">Line table ↓</a>':'')+(d.x?' <a href="#antiemetics" style="color:inherit;font-weight:600">Compare ↓</a>':''))+f('se','Side effects',ul(d.se))+f('te','Pt/family teaching',ul(d.te))+f('mo','Monitoring',ul(d.mo))+(d.xs?f('xs','Serious warnings (from the product label)',ul(d.xs)):'')+(d.gi?f('gi','How to give (IV)',ul(d.gi)+fluids(d.fl)):'')+(d.ln?f('ln','Peripheral or central?','<div class="ln2"><div><b>Peripheral</b>'+esc(d.ln[0])+'</div><div><b>Central</b>'+esc(d.ln[1])+'</div></div>'+(d.ln[2]?'<p class="lnx"><b>Don’t mix with:</b> '+esc(d.ln[2])+'</p>':'')):'')+(d.dz?f('ti','Dose and rate',ul(d.dz)):'')+(d.ti?f('ti','Titration',esc(d.ti)):'')+f('an','Antidote',esc(d.an))+'</dl>'+(d.src?'<p class="src"><b>Source:</b> '+esc(d.src)+'. Teaching is worded from its adverse effects.</p>':'')+'</article>';
-const cats=['All',...Object.keys(C)];
-chips.innerHTML=cats.map(k=>'<button class="chip" style="--c:'+(C[k]||'var(--ink)')+'" data-k="'+esc(k)+'" aria-pressed="'+(k==='All')+'">'+(k==='All'?'':'<i></i>')+esc(k)+'</button>').join('');
-const find=window.DrugSearch(window.DRUG_CARDS),sug=document.getElementById('sug'),clr=document.getElementById('clr'),bartop=document.getElementById('bartop');
-const phone=matchMedia('(max-width:600px)'),TAG={typo:'close spelling',about:'fits description',mention:'mentioned'};
-let res=null,opts=[],act=-1;
-const pressed=b=>b.getAttribute('aria-pressed')==='true';
-const setCat=k=>{cat=k;for(const c of chips.children)c.setAttribute('aria-pressed',c.dataset.k===k)};
-const toTop=()=>scrollTo(0,Math.ceil(bartop.getBoundingClientRect().top+scrollY));
-function status(r,n){
-  const w='“'+esc(q.value.trim())+'”';
-  if(r.missing)return (r.missTypo?w+' looks like <b>'+esc(r.missing.n)+'</b>. ':'')+'No card for <b>'+esc(r.missing.n)+'</b> yet'+(r.missing.href?', but it’s in the <a href="'+r.missing.href+'" style="color:var(--ink)">antiemetic comparison</a>':'')+'.'+(n?' '+n+(n===1?' card mentions':' cards mention')+' it.':'');
-  if(!n)return 'Nothing found for '+w+'.';
-  if(r.kind==='typo')return 'No exact match for '+w+'. Closest spelling, <b>check the name</b>'+((r.maybe||[]).length?'. Or did you mean '+r.maybe.map(m=>'<b>'+esc(m.n)+'</b>').join(' or ')+' (no card yet)?':':');
-  if(r.kind==='about')return n+(n===1?' card fits ':' cards fit ')+w+(n>1?', best first':'');
-  if(r.kind==='mention')return n+(n===1?' card mentions ':' cards mention ')+w;
-  return n+(n===1?' match':' matches')+' for '+w;
+function card(d){const k=quick(d),fl=d.fl;
+  const runs=k.r.some(x=>x[0])?'<dl class="r">'+k.r.map(x=>'<dt>'+esc(x[0])+'</dt><dd>'+esc(x[1])+'</dd>').join('')+'</dl>':ul(k.r.map(x=>x[1]));
+  const bad=[d.h?'High alert':'',k.dc?'Independent double check: '+k.dc:''].filter(Boolean);
+  return '<article class="c"><div class="hd"><h1>'+esc(d.n)+(d.b?' <span>'+esc(d.b)+'</span>':'')+'</h1><p>'+esc(k.u)+'</p>'+(bad.length||k.pm?'<div class="bs">'+bad.map(b=>'<span>'+esc(b)+'</span>').join('')+(k.pm?'<span class="p">Pump: '+esc(k.pm)+'</span>':'')+'</div>':'')+'</div>'
+  +(k.x&&k.x.length?'<div class="stop"><ul>'+k.x.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>':'')
+  +'<section class="s" style="--k:var(--prep)"><h2>Prep and give</h2>'+ul(k.m)+(k.l?'<p class="ln"><b>Line:</b> '+esc(k.l)+'</p>':'')
+  +(fl?'<div class="fl">Y-site'+['NS','D5W','LR'].map(f=>'<span class="'+(fl[f]===null?'':FL[fl[f]])+'">'+f+(fl[f]===null?' not listed':fl[f]?' ✓':' ✕')+'</span>').join('')+'</div>':'')
+  +(k.n?'<p class="ln"><b>Never with:</b> '+esc(k.n)+'</p>':'')+runs+'</section>'
+  +'<section class="s" style="--k:var(--ok)"><h2>Check after</h2>'+ul(k.c)+(k.w&&k.w.length?'<p class="fx"><b>Trouble:</b> '+k.w.map(esc).join(' · ')+'</p>':'')+(k.f?'<p class="ln"><b>Antidote or fix:</b> '+esc(k.f)+'</p>':'')+'</section>'
+  +'<p class="src">'+(d.src?'<b>Hospital policy:</b> '+esc(d.src):DATA.general?'General standard. Follow your hospital’s policy.':'<b>General standard.</b> No hospital monograph loaded: check policy.')+'</p></article>'
+  +(d.x?'<button class="back" data-go="antiemetics">Compare nausea drugs</button>':'')+'<button class="back" data-go="">All drugs</button>'}
+const tile=(d,use)=>'<button class="t" data-go="'+id(d.n)+'">'+esc(d.n)+(use?'<span>'+esc((d.b?d.b+' · ':'')+quick(d).u)+'</span>':d.b?'<span>'+esc(d.b)+'</span>':'')+'</button>';
+function home(){const g={};for(const d of D)(g[d.c]=g[d.c]||[]).push(d);
+  return Object.keys(DATA.categories).filter(c=>g[c]).map(c=>'<h2 class="grp">'+esc(c)+'</h2><div class="tiles">'+g[c].map(d=>tile(d)).join('')+(c==='GI & antiemetic'?'<button class="t" data-go="antiemetics">Nausea: which drug?<span>3 compared</span></button>':'')+'</div>').join('')+'<p class="foot">'+(DATA.general?'Nursing study reference, not medical advice. Adult doses, general standard. Your hospital’s policy, order set and pump library come first.':'Adult doses. Hospital policy, order set and pump library come first.')+'</p>'}
+const A=[['Metoclopramide','Slow stomach, feeding intolerance','Restlessness, EPS','Past tardive dyskinesia, bowel obstruction, epilepsy, Parkinson’s',DATA.anti[0],DATA.anti[1]],['Ondansetron (Zofran)','Chemo, post-op, general','Long QT, constipation, headache','Long QT, low K or Mg','4–8 mg IV/PO q8h (general standard)','Correct K and Mg, ECG'],['Dimenhydrinate (Gravol)','Motion sickness, vertigo','Sedation, delirium, urinary retention','Older adults, delirium, glaucoma, retention','25–50 mg IV/PO q4–6h PRN (general standard)','Stop']];
+const AH=['Best for','Main risk','Avoid','Dose','Fix'];
+const anti=()=>'<div class="c"><div class="hd"><h1>Nausea: which drug?</h1></div><table><thead><tr><th></th>'+AH.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+A.map(a=>'<tr><th>'+esc(a[0])+'</th>'+a.slice(1).map((x,i)=>'<td data-l="'+AH[i]+'">'+esc(x)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div><button class="back" data-go="">All drugs</button>';
+let last='';
+const say=h=>{msg.innerHTML=h||'';msg.hidden=!h};
+const toTop=()=>{const y=$('top').getBoundingClientRect().top+scrollY;if(scrollY>y)scrollTo(0,y)};
+function search(){
+  const s=q.value.trim();clr.hidden=!s&&!location.hash;
+  if(!s){out.innerHTML=home();say('');return}
+  const r=find(s);if(s.length<2&&!r.missing&&r.kind!=='name'){out.innerHTML=home();say('');return}
+  const w='“'+esc(s)+'”',hits=r.hits.map(h=>h.d);let list=hits,note='';
+  if(r.missing){list=r.also.map(h=>h.d);const known=r.missing.href?' See <a href="#antiemetics">nausea drugs</a>.':'';
+    note=(r.missTypo?w+' looks like <b>'+esc(r.missing.n)+'</b>. ':'')+'<b>No card for '+esc(r.missing.n)+'.</b>'+known+(list.length?' It is mentioned on:':'')}
+  else if(!hits.length)note=s.length<2?'':'Nothing for '+w+'. Try a brand name or its use.';
+  else if(r.kind==='typo')note='Closest spelling to '+w+'. <b>Check the name.</b>'+((r.maybe||[]).length?' Or '+r.maybe.map(m=>'<b>'+esc(m.n)+'</b>').join(' or ')+' (no card)?':'');
+  else if(r.kind==='mention')note='Mentioned on:';
+  say(note);
+  if(!r.missing&&hits.length===1&&r.kind!=='mention')out.innerHTML=card(hits[0]);
+  else if(s.length<2&&!list.length)out.innerHTML=home();
+  else out.innerHTML='<div class="rows">'+list.map(d=>tile(d,1)).join('')+'</div>'+(list.length?'':'<button class="back" data-go="">All drugs</button>');
 }
-function draw(){
-  const s=q.value.trim(),ok=d=>(cat==='All'||d.c===cat)&&(!pressed(tt)||d.t)&&(!pressed(so)||d.src);
-  res=s?find(s):null;
-  if(res&&s.length<2&&!res.hits.length&&!res.missing)res=null;
-  document.body.classList.toggle('searching',!!res);clr.hidden=!q.value;
-  const main=(res?res.hits.map(h=>h.d):D).filter(ok),also=res?res.also.map(h=>h.d).filter(ok):[];
-  grid.innerHTML=main.map(card).join('')+(also.length?(main.length?'<h2 class="group">Also mentioned on</h2>':'')+also.map(card).join(''):'');
-  const n=res&&res.missing?also.length:main.length;
-  empty.style.display=main.length+also.length||res&&res.missing?'none':'block';
-  if(res)count.innerHTML=status(res,n);else count.textContent=main.length+' of '+D.length+' cards';
-}
-function list(open){
-  opts=[];act=-1;
-  if(open&&res){
-    if(res.missing)opts.push({m:res.missing,t:'no card yet'});
-    for(const h of res.hits.slice(0,6))opts.push({d:h.d,t:TAG[h.kind]||(h.why&&!String(h.d.b).toLowerCase().includes(h.why)?h.why:'')});
-    for(const m of res.maybe||[])opts.push({m,t:'or this? no card yet'});
-  }
-  sug.innerHTML=opts.map((o,i)=>'<li role="option" id="o'+i+'" data-i="'+i+'" aria-selected="false" style="--c:'+(o.d?C[o.d.c]:'var(--mute)')+'"><i></i><div>'+esc((o.d||o.m).n)+((o.d||o.m).b?' <span>'+esc((o.d||o.m).b)+'</span>':'')+'</div>'+(o.t?'<em>'+esc(o.t)+'</em>':'')+'</li>').join('');
-  sug.hidden=!opts.length;q.setAttribute('aria-expanded',String(!sug.hidden));q.removeAttribute('aria-activedescendant');
-}
-function show(name){ /* close the keyboard, then put the first result right under the search bar */
-  list(false);q.blur();toTop();
-  if(name){const c=grid.querySelector('.card');if(c){c.classList.add('flash');setTimeout(()=>c.classList.remove('flash'),1200)}}
-  if(phone.matches)setTimeout(toTop,350);
-}
-function pick(i){const o=opts[i];if(!o)return;
-  q.value=(o.d||o.m).n;draw();
-  if(o.m&&o.m.href){list(false);q.blur();document.querySelector(o.m.href).scrollIntoView();return}
-  show(true)}
-let had=false;
-q.addEventListener('input',()=>{const on=!!q.value.trim();if(on&&!had){setCat('All');for(const b of[tt,so])b.setAttribute('aria-pressed','false')}had=on;draw();list(on);if(on&&(phone.matches||bartop.getBoundingClientRect().top<0)){toTop();requestAnimationFrame(()=>requestAnimationFrame(toTop))}});
-q.addEventListener('focus',()=>{if(q.value.trim()){draw();list(true)}});
-q.addEventListener('blur',()=>setTimeout(()=>{if(document.activeElement!==q)list(false)},180));
-q.addEventListener('keydown',e=>{if(e.isComposing)return;
-  if((e.key==='ArrowDown'||e.key==='ArrowUp')&&opts.length){e.preventDefault();act=(act+(e.key==='ArrowDown'?1:act<0?0:-1)+opts.length)%opts.length;
-    for(const l of sug.children)l.setAttribute('aria-selected',String(+l.dataset.i===act));q.setAttribute('aria-activedescendant','o'+act);sug.children[act].scrollIntoView({block:'nearest'})}
-  else if(e.key==='Enter'){e.preventDefault();if(act>=0)pick(act);else if(q.value.trim())show(false)}
-  else if(e.key==='Escape'){if(!sug.hidden){e.preventDefault();list(false)}}});
-sug.addEventListener('mousedown',e=>e.preventDefault());
-sug.addEventListener('click',e=>{const l=e.target.closest('li');if(l)pick(+l.dataset.i)});
-clr.addEventListener('mousedown',e=>e.preventDefault());
-clr.addEventListener('click',()=>{q.value='';had=false;draw();list(false);q.focus()});
-document.addEventListener('keydown',e=>{if(e.key==='/'&&!e.ctrlKey&&!e.metaKey&&!/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)){e.preventDefault();q.focus()}});
-chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;setCat(b.dataset.k);draw()});
-for(const b of[tt,so])b.addEventListener('click',()=>{b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');draw()});
-kc.addEventListener('click',()=>{const on=kc.getAttribute('aria-pressed')!=='true';kc.setAttribute('aria-pressed',on);grid.classList.toggle('compact',on)});
-draw();
-const theme=document.getElementById('theme');if(theme)theme.addEventListener('click',()=>{const t=document.documentElement.dataset.theme==='light'?'dark':'light';document.documentElement.dataset.theme=t;try{localStorage.setItem('sh-theme',t)}catch(e){}});
+function route(){const h=location.hash.slice(1),d=D.find(x=>id(x.n)===h);
+  if(d||h==='antiemetics'){q.value=d?d.n:'';clr.hidden=false;say('');out.innerHTML=d?card(d):anti();toTop()}else{q.value=last;search()}}
+const go=h=>{q.blur();if(h){if(location.hash.slice(1)===h)route();else location.hash=h}else{q.value=last='';if(location.hash)location.hash='';search();toTop()}};
+
+q.addEventListener('input',()=>{last=q.value;if(location.hash){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}search();toTop()});
+q.addEventListener('focus',()=>{if(q.value)q.select()});
+q.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();q.blur();const f=out.querySelector('.rows .t');if(f&&find(q.value).kind!=='mention'&&!find(q.value).missing&&out.querySelectorAll('.rows .t').length===1)f.click();toTop()}if(e.key==='Escape')go('')});
+clr.addEventListener('mousedown',e=>e.preventDefault());clr.addEventListener('click',()=>{go('');q.focus()});
+out.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go)});
+addEventListener('hashchange',route);
+document.addEventListener('keydown',e=>{if(e.key==='/'&&e.target!==q&&!e.ctrlKey&&!e.metaKey){e.preventDefault();q.focus()}});
+route();
+const th=$('theme');if(th)th.addEventListener('click',()=>{const t=document.documentElement.dataset.theme==='light'?'dark':'light';document.documentElement.dataset.theme=t;try{localStorage.setItem('sh-theme',t)}catch(e){}});
 }
 </script>
 </body>
