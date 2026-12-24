@@ -46,7 +46,21 @@ input[type=search]:focus,button:focus-visible{outline:2px solid #3b5bdb;outline-
 .chip{flex:none;font:inherit;font-size:13px;min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:flex;align-items:center;gap:6px}
 .chip i{width:9px;height:9px;border-radius:50%;background:var(--c)}
 .chip[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);font-weight:600}
-.count{font-size:13px;color:var(--mute)}
+.count{font-size:13.5px;color:var(--mute)}.count b{color:var(--ink)}
+.bar .wrap{position:relative}
+.find{position:relative;flex:1 1 260px}.find input[type=search]{width:100%;padding-right:48px;-webkit-appearance:none;appearance:none}
+input[type=search]::-webkit-search-cancel-button{display:none}
+#clr{position:absolute;right:0;top:0;width:44px;height:44px;border:0;background:none;color:var(--mute);font-size:22px;line-height:1;cursor:pointer}
+#sug{position:absolute;left:0;right:0;top:50px;z-index:9;margin:0;padding:6px;list-style:none;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 18px 40px #0005;max-height:min(330px,46vh);overflow-y:auto}
+#sug li{display:flex;align-items:center;gap:4px 10px;min-height:46px;padding:5px 10px;border-radius:8px;cursor:pointer}
+#sug li[aria-selected=true],#sug li:hover{background:color-mix(in srgb,var(--ink) 9%,transparent)}
+#sug i{flex:none;width:10px;height:10px;border-radius:50%;background:var(--c)}
+#sug div{flex:1;line-height:1.25;overflow:hidden;text-overflow:ellipsis}#sug div span{color:var(--mute);font-size:13px}
+#sug em{flex:none;font-style:normal;font-size:12px;color:var(--mute)}
+[hidden]{display:none!important}
+.searching .legend{display:none}
+@media(max-width:600px){.searching .chips,.searching .tog{display:none}}
+@supports not (color:light-dark(#fff,#000)){:root{--bg:#111315;--card:#1b1e21;--ink:#eceef0;--mute:#a3aab5;--line:#2c3036;--hi:#2e2a17}:root[data-theme=light]{--bg:#f4f5f7;--card:#fff;--ink:#16181b;--mute:#5b6270;--line:#e3e6ea;--hi:#fff6d6}}
 .jump{display:flex;flex-wrap:wrap;gap:4px 18px}.jump a{color:var(--ink);font-size:14px;font-weight:600;padding:6px 0}
 </style>
 <style>
@@ -62,14 +76,15 @@ input[type=search]:focus,button:focus-visible{outline:2px solid #3b5bdb;outline-
 </div>
 <p class="warn"><b>Nursing study reference, not medical advice.</b> Adult doses. Not reviewed or endorsed by any hospital. Before giving a drug, check your own order set, drug library and pharmacist.</p>
 </div></header>
-<div class="bar"><div class="wrap">
+<div id="bartop"></div>
+<div class="bar" id="bar"><div class="wrap">
   <div class="row1">
-    <input id="q" type="search" placeholder="Search any word: bradycardia, naloxone, QT…" aria-label="Search drug cards">
+    <div class="find" role="search"><input id="q" type="search" placeholder="What is it? Name, typo or description" aria-label="Search drugs by name, brand, misspelling or description" role="combobox" aria-expanded="false" aria-controls="sug" aria-autocomplete="list" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><button id="clr" type="button" aria-label="Clear search" hidden>×</button><ul id="sug" role="listbox" aria-label="Matching drugs" hidden></ul></div>
     <button id="tt" class="tog" aria-pressed="false">Titratable only</button>
     <button id="kc" class="tog" aria-pressed="false">Key lines only</button>
   </div>
   <div class="chips" id="chips" role="group" aria-label="Filter by category"></div>
-  <span class="count" id="count"></span>
+  <span class="count" id="count" role="status"></span>
 </div></div>
 
 <style>
@@ -97,7 +112,9 @@ dd ul{margin:0;padding-left:16px}dd li{margin:1px 0}dd li::marker{color:var(--fc
 .lnx{margin:6px 0 0;font-size:13.5px}
 .f.ti,.f.an{border-width:1.5px;border-color:color-mix(in srgb,var(--fc) 45%,transparent)}
 .f.ti dd,.f.an dd{font-weight:500}
-.compact .f.te,.compact .f.mo{display:none}
+.group{grid-column:1/-1;margin:10px 0 0;font-size:15px;font-weight:600;color:var(--mute)}
+.card.flash{outline:3px solid #3b5bdb;outline-offset:2px}
+.f dt{transition:none}.compact .f.te,.compact .f.mo{display:none}
 .forms{display:flex;gap:8px;overflow-x:auto;margin:2px 0 10px;padding-bottom:2px}
 .fm{flex:none;width:92px;border-radius:10px;background:color-mix(in srgb,var(--rc) 8%,var(--card));border:1px solid color-mix(in srgb,var(--rc) 25%,transparent);padding:6px 6px 7px;text-align:center}
 .fm svg{width:44px;height:44px;color:var(--rc);display:block;margin:0 auto 2px}
@@ -142,7 +159,7 @@ dd ul{margin:0;padding-left:16px}dd li{margin:1px 0}dd li::marker{color:var(--fc
     <span style="--k:#1864ab"><i></i>IV</span><span style="--k:#6741d9"><i></i>IM / SC</span><span style="--k:#2b8a3e"><i></i>PO</span><span style="--k:#c2255c"><i></i>SL / ODT</span><span style="--k:#0b7285"><i></i>Eye</span><span style="--k:#1098ad"><i></i>Inhaled</span><span style="--k:#d9480f"><i></i>Patch</span>
   </div>
   <div class="grid" id="grid"></div>
-  <p class="empty" id="empty">No card matches. Try another word or clear the filters.</p>
+  <p class="empty" id="empty">Nothing matches. Try a brand name, a class such as “opioid”, or what it’s for.</p>
   <p class="note">Study reference built from labels and standard ICU practice. Titration ranges are typical adult values; follow your unit’s order sets, CPS or Lexicomp, and pharmacy.</p>
   <p class="note">Electrolyte cards: line, concentration and rate limits come from Canadian adult monographs (Southern Health–Santé Sud, Vancouver Coastal Health) and product labels. Limits differ between hospitals: confirm against your own order set and pump library before use.</p>
 </div></main>
@@ -198,7 +215,8 @@ h3{font-size:22px;margin:0 0 4px}
   </div>
 </div></section>
 
-<script src="/drug-cards/drugs.js?v=20261224"></script>
+<script src="drugs.js?v=20261224b"></script>
+<script src="search.js?v=20261224b"></script>
 <script>
 {
 const {categories:C,drugs:D,forms:F}=window.DRUG_CARDS;
@@ -213,20 +231,70 @@ const forms=d=>{const a=F[d.n];if(!a)return'';return'<div class="forms">'+a.map(
 const card=d=>'<article class="card" id="'+esc(d.n.toLowerCase().replace(/[^a-z]+/g,'-'))+'" style="--c:'+C[d.c]+'"><div class="badges">'+(d.t?'<span class="bd t">Titratable</span>':'')+(d.v?'<span class="bd v">Extravasation risk</span>':'')+(d.h?'<span class="bd h">High alert</span>':'')+'</div><span class="tab">'+esc(d.c)+'</span><h2>'+esc(d.n)+(d.b?' <span>'+esc(d.b)+'</span>':'')+'</h2><p class="cls">'+esc(d.cl)+'</p>'+forms(d)+'<dl>'+f('pu','Purpose',esc(d.p)+(d.ln?' <a href="#electrolytes" style="color:inherit;font-weight:600">Line table ↓</a>':'')+(d.x?' <a href="#antiemetics" style="color:inherit;font-weight:600">Compare ↓</a>':''))+f('se','Side effects',ul(d.se))+f('te','Pt/family teaching',ul(d.te))+f('mo','Monitoring',ul(d.mo))+(d.ln?f('ln','Peripheral or central?','<div class="ln2"><div><b>Peripheral</b>'+esc(d.ln[0])+'</div><div><b>Central</b>'+esc(d.ln[1])+'</div></div><p class="lnx"><b>Don’t mix:</b> '+esc(d.ln[2])+'</p>'):'')+(d.dz?f('ti','Dose and rate',ul(d.dz)):'')+(d.ti?f('ti','Titration',esc(d.ti)):'')+f('an','Antidote',esc(d.an))+'</dl></article>';
 const cats=['All',...Object.keys(C)];
 chips.innerHTML=cats.map(k=>'<button class="chip" style="--c:'+(C[k]||'var(--ink)')+'" data-k="'+esc(k)+'" aria-pressed="'+(k==='All')+'">'+(k==='All'?'':'<i></i>')+esc(k)+'</button>').join('');
-const hay=d=>[d.n,d.b,d.c,d.cl,d.p,d.an,d.ti||'',d.k||'',...(d.ln||[]),...(d.dz||[]),...d.se,...d.te,...d.mo].join(' ').toLowerCase();
-function draw(){
-  const s=q.value.trim().toLowerCase(),onlyT=tt.getAttribute('aria-pressed')==='true';
-  const list=D.filter(d=>(cat==='All'||d.c===cat)&&(!onlyT||d.t)&&(!s||s.split(/\s+/).every(w=>hay(d).includes(w))));
-  grid.innerHTML=list.map(card).join('');
-  empty.style.display=list.length?'none':'block';
-  count.textContent=list.length+' of '+D.length+' cards';
+const find=window.DrugSearch(window.DRUG_CARDS),sug=document.getElementById('sug'),clr=document.getElementById('clr'),bartop=document.getElementById('bartop');
+const phone=matchMedia('(max-width:600px)'),TAG={typo:'close spelling',about:'fits description',mention:'mentioned'};
+let res=null,opts=[],act=-1;
+const pressed=b=>b.getAttribute('aria-pressed')==='true';
+const setCat=k=>{cat=k;for(const c of chips.children)c.setAttribute('aria-pressed',c.dataset.k===k)};
+const toTop=()=>scrollTo(0,Math.ceil(bartop.getBoundingClientRect().top+scrollY));
+function status(r,n){
+  const w='“'+esc(q.value.trim())+'”';
+  if(r.missing)return (r.missTypo?w+' looks like <b>'+esc(r.missing.n)+'</b>. ':'')+'No card for <b>'+esc(r.missing.n)+'</b> yet'+(r.missing.href?', but it’s in the <a href="'+r.missing.href+'" style="color:var(--ink)">antiemetic comparison</a>':'')+'.'+(n?' '+n+(n===1?' card mentions':' cards mention')+' it.':'');
+  if(!n)return 'Nothing found for '+w+'.';
+  if(r.kind==='typo')return 'No exact match for '+w+'. Closest spelling, <b>check the name</b>'+((r.maybe||[]).length?'. Or did you mean '+r.maybe.map(m=>'<b>'+esc(m.n)+'</b>').join(' or ')+' (no card yet)?':':');
+  if(r.kind==='about')return n+(n===1?' card fits ':' cards fit ')+w+(n>1?', best first':'');
+  if(r.kind==='mention')return n+(n===1?' card mentions ':' cards mention ')+w;
+  return n+(n===1?' match':' matches')+' for '+w;
 }
-chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cat=b.dataset.k;for(const c of chips.children)c.setAttribute('aria-pressed',c===b);draw()});
-q.addEventListener('input',draw);
+function draw(){
+  const s=q.value.trim(),ok=d=>(cat==='All'||d.c===cat)&&(!pressed(tt)||d.t);
+  res=s?find(s):null;
+  if(res&&s.length<2&&!res.hits.length&&!res.missing)res=null;
+  document.body.classList.toggle('searching',!!res);clr.hidden=!q.value;
+  const main=(res?res.hits.map(h=>h.d):D).filter(ok),also=res?res.also.map(h=>h.d).filter(ok):[];
+  grid.innerHTML=main.map(card).join('')+(also.length?(main.length?'<h2 class="group">Also mentioned on</h2>':'')+also.map(card).join(''):'');
+  const n=res&&res.missing?also.length:main.length;
+  empty.style.display=main.length+also.length||res&&res.missing?'none':'block';
+  if(res)count.innerHTML=status(res,n);else count.textContent=main.length+' of '+D.length+' cards';
+}
+function list(open){
+  opts=[];act=-1;
+  if(open&&res){
+    if(res.missing)opts.push({m:res.missing,t:'no card yet'});
+    for(const h of res.hits.slice(0,6))opts.push({d:h.d,t:TAG[h.kind]||(h.why&&!String(h.d.b).toLowerCase().includes(h.why)?h.why:'')});
+    for(const m of res.maybe||[])opts.push({m,t:'or this? no card yet'});
+  }
+  sug.innerHTML=opts.map((o,i)=>'<li role="option" id="o'+i+'" data-i="'+i+'" aria-selected="false" style="--c:'+(o.d?C[o.d.c]:'var(--mute)')+'"><i></i><div>'+esc((o.d||o.m).n)+((o.d||o.m).b?' <span>'+esc((o.d||o.m).b)+'</span>':'')+'</div>'+(o.t?'<em>'+esc(o.t)+'</em>':'')+'</li>').join('');
+  sug.hidden=!opts.length;q.setAttribute('aria-expanded',String(!sug.hidden));q.removeAttribute('aria-activedescendant');
+}
+function show(name){ /* close the keyboard, then put the first result right under the search bar */
+  list(false);q.blur();toTop();
+  if(name){const c=grid.querySelector('.card');if(c){c.classList.add('flash');setTimeout(()=>c.classList.remove('flash'),1200)}}
+  if(phone.matches)setTimeout(toTop,350);
+}
+function pick(i){const o=opts[i];if(!o)return;
+  q.value=(o.d||o.m).n;draw();
+  if(o.m&&o.m.href){list(false);q.blur();document.querySelector(o.m.href).scrollIntoView();return}
+  show(true)}
+let had=false;
+q.addEventListener('input',()=>{const on=!!q.value.trim();if(on&&!had){setCat('All');tt.setAttribute('aria-pressed','false')}had=on;draw();list(on);if(on&&(phone.matches||bartop.getBoundingClientRect().top<0)){toTop();requestAnimationFrame(()=>requestAnimationFrame(toTop))}});
+q.addEventListener('focus',()=>{if(q.value.trim()){draw();list(true)}});
+q.addEventListener('blur',()=>setTimeout(()=>{if(document.activeElement!==q)list(false)},180));
+q.addEventListener('keydown',e=>{if(e.isComposing)return;
+  if((e.key==='ArrowDown'||e.key==='ArrowUp')&&opts.length){e.preventDefault();act=(act+(e.key==='ArrowDown'?1:act<0?0:-1)+opts.length)%opts.length;
+    for(const l of sug.children)l.setAttribute('aria-selected',String(+l.dataset.i===act));q.setAttribute('aria-activedescendant','o'+act);sug.children[act].scrollIntoView({block:'nearest'})}
+  else if(e.key==='Enter'){e.preventDefault();if(act>=0)pick(act);else if(q.value.trim())show(false)}
+  else if(e.key==='Escape'){if(!sug.hidden){e.preventDefault();list(false)}}});
+sug.addEventListener('mousedown',e=>e.preventDefault());
+sug.addEventListener('click',e=>{const l=e.target.closest('li');if(l)pick(+l.dataset.i)});
+clr.addEventListener('mousedown',e=>e.preventDefault());
+clr.addEventListener('click',()=>{q.value='';had=false;draw();list(false);q.focus()});
+document.addEventListener('keydown',e=>{if(e.key==='/'&&!e.ctrlKey&&!e.metaKey&&!/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)){e.preventDefault();q.focus()}});
+chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;setCat(b.dataset.k);draw()});
 tt.addEventListener('click',()=>{tt.setAttribute('aria-pressed',tt.getAttribute('aria-pressed')!=='true');draw()});
 kc.addEventListener('click',()=>{const on=kc.getAttribute('aria-pressed')!=='true';kc.setAttribute('aria-pressed',on);grid.classList.toggle('compact',on)});
 draw();
-document.getElementById('theme').addEventListener('click',()=>{const t=document.documentElement.dataset.theme==='light'?'dark':'light';document.documentElement.dataset.theme=t;try{localStorage.setItem('sh-theme',t)}catch(e){}});
+const theme=document.getElementById('theme');if(theme)theme.addEventListener('click',()=>{const t=document.documentElement.dataset.theme==='light'?'dark':'light';document.documentElement.dataset.theme=t;try{localStorage.setItem('sh-theme',t)}catch(e){}});
 }
 </script>
 </body>

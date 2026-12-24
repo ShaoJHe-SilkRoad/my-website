@@ -1,4 +1,5 @@
-/* ICU drug card data. Add a drug to `drugs`, and its dosage forms to `forms` (icon, route, label, colour).
+/* ICU drug card data. Add a drug to `drugs`, its dosage forms to `forms` (icon, route, label, colour),
+   its search words to `aka`, and remove it from `missing`. Then run: node scripts/check-drug-search.cjs
    Fields: n name, b brand, c category, t titratable, h high alert, v extravasation risk, k search words, cl class,
    p purpose, se side effects, te teaching, mo monitoring, ln [peripheral, central, don't mix], dz dose, ti titration, an antidote. */
 window.DRUG_CARDS=(()=>{
@@ -64,5 +65,38 @@ const F={
 "Mirtazapine":[["oval","PO","15, 30, 45 mg","#ffd43b"],["odt","ODT","Orally disintegrating","#ffe8cc"]],
 "Travoprost + timolol":[["drop","Eye","2.5 mL bottle, 1 drop daily",CL]]
 };
-return {categories:C,drugs:D,forms:F};
+/* Search words. names: brands, short forms and Chinese names. about: plain descriptions. */
+const A={
+"Norepinephrine":{names:["norepi","noradrenaline","levo","NE","去甲肾上腺素"],about:["pressor","raises blood pressure","low blood pressure drip","septic shock","leave em dead","升压药","感染性休克"]},
+"Propofol":{names:["prop","丙泊酚","异丙酚"],about:["milk of amnesia","white milky sedative","milky white drip","sleeping drug","sedation drip","镇静","牛奶针"]},
+"Dexmedetomidine":{names:["dex","dexmed","右美托咪定","右美"],about:["light sedation","awake sedation","sedative that does not stop breathing","alpha 2 agonist","镇静"]},
+"Fentanyl":{names:["fent","sublimaze","duragesic","芬太尼"],about:["strong painkiller","opioid","narcotic","pain drip","pain patch","镇痛","阿片"]},
+"Pregabalin":{names:["pregab","普瑞巴林"],about:["nerve pain","neuropathic pain","gabapentin like","神经痛"]},
+"TEVA-Lenoltec":{names:["lenoltec","tylenol 1","tylenol 2","tylenol 3","tylenol 4","tylenol no 3","T1","T3","T4","tylenol with codeine","codeine","acetaminophen codeine","可待因"],about:["tylenol codeine painkiller","opioid tablet","止痛药"]},
+"Lorazepam":{names:["loraz","劳拉西泮","氯羟安定"],about:["benzo","anxiety pill","stops a seizure","alcohol withdrawal","ciwa","抗焦虑","癫痫"]},
+"Levetiracetam":{names:["lev","左乙拉西坦"],about:["anti seizure","antiseizure","antiepileptic","seizure prevention","抗癫痫","癫痫"]},
+"Metoclopramide":{names:["metoclop","metonia","胃复安","甲氧氯普胺"],about:["nausea","anti nausea","stomach emptying","gut motility","止吐","促胃动力"]},
+"Netupitant + palonosetron":{names:["netupitant","palonosetron","奈妥匹坦","帕洛诺司琼"],about:["chemo nausea","chemotherapy vomiting","anti nausea","止吐","化疗"]},
+"Pantoprazole":{names:["panto","protonix","泮托拉唑"],about:["ppi","acid reducer","stomach acid","heartburn","gi bleed","胃酸","护胃"]},
+"Loperamide":{names:["洛哌丁胺","易蒙停"],about:["stops diarrhea","anti diarrhea","stool slower","loose stool","止泻"]},
+"Metformin":{names:["二甲双胍","格华止"],about:["diabetes pill","blood sugar","sugar pill for diabetes","type 2 diabetes","降糖","糖尿病"]},
+"Cyanocobalamin":{names:["B12","cobalamin","vit b12","维生素B12","甲钴胺"],about:["red vitamin shot","red injection","pernicious anemia","维生素","贫血"]},
+"Rivaroxaban":{names:["riva","利伐沙班","拜瑞妥"],about:["blood thinner","doac","noac","xa inhibitor","抗凝"]},
+"Warfarin":{names:["华法林"],about:["blood thinner","inr","vitamin k antagonist","rat poison","coloured tablets","抗凝"]},
+"Potassium chloride":{names:["K","K+","KCL","potassium","氯化钾","钾"],about:["low potassium","hypokalemia","potassium replacement","低钾","补钾","电解质"]},
+"Potassium phosphate":{names:["kphos","KPO4","磷酸钾"],about:["low phosphate","hypophosphatemia","phos replacement","低磷","补磷","电解质"]},
+"Sodium phosphate":{names:["naphos","NaPO4","磷酸钠"],about:["low phosphate","hypophosphatemia","phos replacement","低磷","补磷","电解质"]},
+"Magnesium sulfate":{names:["mag","mg","mag sulfate","mgso4","magnesium sulphate","硫酸镁","镁"],about:["low magnesium","hypomagnesemia","torsades","低镁","电解质"]},
+"Calcium gluconate":{names:["ca gluconate","cal gluc","ca gluc","葡萄糖酸钙","钙"],about:["low calcium","hypocalcemia","high potassium heart protection","低钙","电解质"]},
+"Calcium chloride":{names:["cacl","cacl2","氯化钙","钙"],about:["low calcium","hypocalcemia","crash cart calcium","低钙","电解质"]},
+"Sodium chloride 3%":{names:["3% saline","3% nacl","3% ns","hypertonic","hts","高渗盐水","高渗盐"],about:["low sodium","hyponatremia","brain swelling","raised icp","低钠","电解质"]},
+"Sodium bicarbonate":{names:["bicarb","nahco3","hco3","碳酸氢钠","小苏打"],about:["metabolic acidosis","low ph","酸中毒"]},
+"Acetylcysteine":{names:["n acetylcysteine","mucomyst","乙酰半胱氨酸"],about:["tylenol overdose","acetaminophen overdose","tylenol antidote","rotten egg smell","loosens mucus","解毒剂","对乙酰氨基酚中毒"]},
+"Allopurinol":{names:["allo","别嘌醇"],about:["gout","uric acid","tumour lysis","tumor lysis","痛风","尿酸"]},
+"Mirtazapine":{names:["mirtaz","米氮平"],about:["antidepressant","depression","depressed","sleep and appetite","helps appetite","抗抑郁","抑郁"]},
+"Travoprost + timolol":{names:["travoprost","timolol","travatan","timoptic","曲伏前列素","噻吗洛尔"],about:["eye drops","glaucoma","eye pressure","青光眼","眼药水"]}
+};
+/* Common drugs with no card yet. Listed so a search says so, instead of offering a look-alike name. Remove one when its card is added. */
+const M=["Ondansetron|Zofran|#antiemetics","Dimenhydrinate|Gravol|#antiemetics","Epinephrine|Adrenaline|Epi|EpiPen","Vasopressin","Phenylephrine","Dopamine","Dobutamine","Milrinone","Ephedrine","Midazolam|Versed","Diazepam|Valium","Clonazepam|Rivotril","Ketamine|Ketalar","Etomidate","Rocuronium","Succinylcholine","Cisatracurium|Nimbex","Vecuronium","Morphine","Hydromorphone|Dilaudid","Oxycodone|OxyContin|Percocet","Remifentanil","Sufentanil","Methadone","Buprenorphine|Suboxone","Tramadol","Naloxone|Narcan","Flumazenil","Acetaminophen|Tylenol|Paracetamol","Ibuprofen|Advil|Motrin","Ketorolac|Toradol","Naproxen|Aleve","Aspirin|ASA","Clopidogrel|Plavix","Ticagrelor|Brilinta","Heparin","Enoxaparin|Lovenox","Dalteparin|Fragmin","Apixaban|Eliquis","Dabigatran|Pradaxa","Edoxaban|Lixiana","Alteplase|tPA","Tenecteplase|TNK","Tranexamic acid|TXA","Amiodarone","Lidocaine|Xylocaine","Adenosine","Digoxin|Lanoxin","Atropine","Glycopyrrolate","Metoprolol|Lopressor","Bisoprolol","Labetalol|Trandate","Esmolol","Carvedilol","Propranolol","Diltiazem|Cardizem","Amlodipine|Norvasc","Nifedipine|Adalat","Nicardipine","Hydralazine","Nitroglycerin|Nitro","Nitroprusside","Ramipril|Altace","Perindopril","Candesartan","Furosemide|Lasix","Spironolactone|Aldactone","Hydrochlorothiazide|HCTZ","Mannitol","Insulin|Humulin|Lantus|Novorapid","Gliclazide|Diamicron","Empagliflozin|Jardiance","Sitagliptin|Januvia","Semaglutide|Ozempic","Levothyroxine|Synthroid","Hydrocortisone|Solu-Cortef","Methylprednisolone|Solu-Medrol","Dexamethasone|Decadron","Prednisone","Phenytoin|Dilantin","Fosphenytoin","Valproic acid|Valproate|Epival","Lacosamide|Vimpat","Phenobarbital","Carbamazepine|Tegretol","Gabapentin|Neurontin","Lamotrigine|Lamictal","Haloperidol|Haldol","Quetiapine|Seroquel","Olanzapine|Zyprexa","Risperidone|Risperdal","Trazodone","Sertraline|Zoloft","Escitalopram|Cipralex","Citalopram|Celexa","Venlafaxine|Effexor","Bupropion|Wellbutrin","Omeprazole|Losec","Esomeprazole|Nexium","Famotidine|Pepcid","Lactulose","Senna|Senokot","Bisacodyl|Dulcolax","Octreotide","Prochlorperazine|Stemetil","Diphenhydramine|Benadryl","Hydroxyzine|Atarax","Cetirizine|Reactine","Salbutamol|Ventolin|Albuterol","Ipratropium|Atrovent","Tiotropium|Spiriva","Budesonide|Pulmicort","Vancomycin","Piperacillin tazobactam|Pip tazo|Tazocin","Ceftriaxone|Rocephin","Cefazolin|Ancef","Meropenem|Merrem","Ampicillin","Amoxicillin|Clavulin","Ciprofloxacin|Cipro","Levofloxacin|Levaquin","Moxifloxacin","Azithromycin|Zithromax","Metronidazole|Flagyl","Gentamicin","Tobramycin","Linezolid","Fluconazole|Diflucan","Acyclovir|Zovirax","Atorvastatin|Lipitor","Rosuvastatin|Crestor","Tamsulosin|Flomax","Vitamin K|Phytonadione","Thiamine|Vitamin B1","Folic acid","Vitamin D","Iron sucrose|Venofer","Dextrose|D50","Octaplex|PCC"].map(x=>{const p=x.split('|'),h=p.at(-1)[0]==='#'?p.pop():'';return{n:p[0],b:p[1]||'',names:p,href:h}});
+return {categories:C,drugs:D,forms:F,aka:A,missing:M};
 })();
