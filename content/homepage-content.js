@@ -63,7 +63,7 @@ window.SHAOTING_HOME_CONTENT = {
     "work": {
       "eyebrow": "01 / FROM OBSERVATION TO SOFTWARE",
       "title": "The work speaks.",
-      "intro": "Native AI usage tools for Windows and Mac. Health explainers in Chinese. A one-click screenshot lens for Windows.",
+      "intro": "Native AI usage tools for Windows and Mac. Health explainers in Chinese. A one-click screenshot lens for Windows. ICU drug cards for nurses.",
       "all": "Explore my GitHub"
     },
     "projects": [
@@ -303,6 +303,42 @@ window.SHAOTING_HOME_CONTENT = {
         "focus": "Download ScreenSnap.exe from the ScreenSnap page and double-click it. The lens appears near the top-right of your screen.",
         "inviteTitle": "Good to know",
         "invite": "It uses the built-in Windows PowerShell, never saves or sends your screenshots, and hides itself so it is never in the picture."
+      },
+      {
+        "id": "drug-cards",
+        "number": "04",
+        "name": "Drug Cards",
+        "subtitle": "ICU quick reference",
+        "status": "28 drugs",
+        "trust": "Study reference, not medical advice. Always check your own order set and pharmacist.",
+        "kind": "Nursing reference",
+        "headline": "The key points of a drug, on one card.",
+        "description": "Searchable cards for common ICU and ward drugs: purpose, side effects, teaching, monitoring, titration and antidote. IV electrolytes also show peripheral and central line limits.",
+        "tags": [
+          "Electrolyte line table",
+          "Search any word",
+          "Works on phones"
+        ],
+        "primary": "Open the cards",
+        "url": "/drug-cards/",
+        "caption": "Drug Cards · one drug, one card",
+        "whyTitle": "What it is for",
+        "why": "Reviewing a drug quickly, in the same order every time, without paging through a full drug guide.",
+        "focusTitle": "How to use it",
+        "focus": "Search a drug, a side effect or an antidote, or filter by category. “Key lines only” hides teaching and monitoring for a faster read.",
+        "inviteTitle": "Good to know",
+        "invite": "Adult doses, in English. No hospital has reviewed it. If something looks wrong, please tell me.",
+        "art": {
+          "cat": "Vasopressor",
+          "badge": "High alert",
+          "rows": [
+            "Purpose",
+            "Side effects",
+            "Monitoring",
+            "Titration",
+            "Antidote"
+          ]
+        }
       }
     ],
     "digest": {
@@ -404,7 +440,7 @@ window.SHAOTING_HOME_CONTENT = {
     "work": {
       "eyebrow": "01 / 从观察到作品",
       "title": "让作品说话。",
-      "intro": "Windows 与 Mac 原生 AI 用量工具、中文健康科普，以及一键截屏的 Windows 小镜头。",
+      "intro": "Windows 与 Mac 原生 AI 用量工具、中文健康科普、一键截屏的 Windows 小镜头，以及给护士的 ICU 药物卡。",
       "all": "探索我的 GitHub"
     },
     "projects": [
@@ -644,6 +680,42 @@ window.SHAOTING_HOME_CONTENT = {
         "focus": "在 ScreenSnap 页面下载 ScreenSnap.exe，双击运行，镜头会出现在屏幕右上方附近。",
         "inviteTitle": "值得知道",
         "invite": "它使用系统自带的 Windows PowerShell，不保存也不发送截图，截图时会自动隐藏，不会出现在画面里。"
+      },
+      {
+        "id": "drug-cards",
+        "number": "04",
+        "name": "Drug Cards",
+        "subtitle": "ICU 药物速查卡",
+        "status": "28 种药物",
+        "trust": "仅供学习参考，不构成医疗建议。用药前请核对所在医院的医嘱集，并咨询药师。",
+        "kind": "护理参考",
+        "headline": "一种药的要点，一张卡看完。",
+        "description": "可搜索的 ICU 与病房常用药卡片：用途、副作用、宣教、监测、滴定与解毒剂。静脉电解质还列出外周与中心静脉的给药限制。",
+        "tags": [
+          "电解质给药表",
+          "任意词搜索",
+          "手机可用"
+        ],
+        "primary": "打开药物卡",
+        "url": "/drug-cards/",
+        "caption": "Drug Cards · 一药一卡",
+        "whyTitle": "用来做什么",
+        "why": "按固定顺序快速复习一种药，不用翻整本药物手册。",
+        "focusTitle": "怎么用",
+        "focus": "搜索药名、副作用或解毒剂，也可以按类别筛选。“Key lines only” 会隐藏宣教与监测，读得更快。",
+        "inviteTitle": "值得知道",
+        "invite": "成人剂量，页面内容为英文，未经任何医院审核。如果发现错误，请告诉我。",
+        "art": {
+          "cat": "升压药",
+          "badge": "高警示",
+          "rows": [
+            "用途",
+            "副作用",
+            "监测",
+            "滴定",
+            "解毒剂"
+          ]
+        }
       }
     ],
     "digest": {

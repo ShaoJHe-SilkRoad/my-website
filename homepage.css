@@ -633,3 +633,19 @@ html{scroll-padding-top:100px}
   body::before{width:calc(var(--aurora-box) / 3);height:calc(var(--aurora-box) / 3);margin:calc(var(--aurora-box) / -6) 0 0 calc(var(--aurora-box) / -6);background-size:calc((100vw + 70vmax) / 3) calc((100vh + 70vmax) / 3);transform:scale(3);animation-name:v85-aurora}
   @keyframes v85-aurora{0%{transform:rotate(0) scale(3)}50%{transform:rotate(180deg) scale(3.42)}100%{transform:rotate(360deg) scale(3)}}
 }
+
+/* Drug Cards: a drawn sample card, one coloured row per section. */
+.dose-art{background:radial-gradient(ellipse at 50% 45%,#173238 0%,#0c1b20 62%,#081216 100%);padding-bottom:56px}
+.dose-card{width:min(310px,84%);padding:18px 18px 20px;border-radius:16px;background:#14212a;color:#eef2ec;box-shadow:0 24px 44px #0008,0 0 0 1px #d6ece426;display:grid;gap:9px;transition:transform .2s}
+.project--drug-cards .project-art:hover .dose-card{transform:translateY(-3px)}
+.dose-top{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:12px;font-weight:600}
+.dose-top span{background:#c2410c;color:#fff;padding:3px 9px;border-radius:6px}.dose-top i{font-style:normal;color:#ff9c9c;border:1px solid currentColor;padding:2px 8px;border-radius:6px}
+.dose-card strong{font-size:24px;line-height:1.2;letter-spacing:-.03em;margin:2px 0 4px}
+.dose-row{--r:#4dabf7;display:grid;grid-template-columns:92px 1fr;align-items:center;gap:10px;padding:8px 11px;border-radius:9px;background:color-mix(in srgb,var(--r) 15%,transparent);border:1px solid color-mix(in srgb,var(--r) 38%,transparent);font-size:12px}
+.dose-row b{font-weight:600}.dose-row span{height:6px;border-radius:3px;background:var(--r);opacity:.55;width:82%}
+.dose-row:nth-of-type(3){--r:#ff8787}.dose-row:nth-of-type(4){--r:#3bc9db}.dose-row:nth-of-type(5){--r:#ffa94d}.dose-row:nth-of-type(6){--r:#69db7c}
+.dose-row:nth-of-type(3) span{width:100%}.dose-row:nth-of-type(5) span{width:64%}.dose-row:nth-of-type(6) span{width:46%}
+:root[data-theme=light] .dose-art{background:radial-gradient(ellipse at 50% 45%,#d5e5e2 0%,#e4ecea 70%,#eef3f0 100%)}:root[data-theme=light] .dose-art figcaption{color:#3f5a5a}
+:root[data-theme=light] .dose-card{background:#fff;color:#0f171c;box-shadow:0 24px 44px #1c3b3b2e,0 0 0 1px #0f171c14}:root[data-theme=light] .dose-top i{color:#a61e1e}
+:root[data-rhythm=vf] .dose-art{background:linear-gradient(140deg,#51101c,#2d070f)}
+:root[data-motion=off] .dose-card{transition:none}@media(prefers-reduced-motion:reduce){.dose-card{transition:none}.project--drug-cards .project-art:hover .dose-card{transform:none}}
