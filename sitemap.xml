@@ -21,15 +21,19 @@
   </url>
   <url>
     <loc>https://shaotinghe.com/auv/install/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://shaotinghe.com/auv/manual/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://shaotinghe.com/auv/privacy/extension/</loc>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://shaotinghe.com/threados/</loc>
