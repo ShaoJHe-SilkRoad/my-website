@@ -75,7 +75,7 @@ window.SHAOTING_HOME_CONTENT = {
         "status": "macOS 1.0.7 · Windows 0.18.7",
         "kind": "Windows & Mac app",
         "headline": "Know how much AI coding time you have left.",
-        "description": "AUV is a desktop app for Mac and Windows that shows your Claude Code, Codex, Gemini, Antigravity, WorkBuddy, Grok, LibTV and Jimeng usage and limits at a glance, so you can pace your work. Every agent sits on the same usage card, in three looks: Standard, Wabi-sabi and Brutalist. Mac 1.0.7 adds Grok, LibTV and Jimeng, an Ultra Small desktop view and break reminders.",
+        "description": "AUV is a desktop app for Mac and Windows that shows your Claude Code, Codex, Gemini, Antigravity, WorkBuddy, Grok, LibTV and Jimeng usage and limits at a glance, so you can pace your work. Every agent sits on the same usage card, in three looks (Standard, Wabi-sabi and Brutalist) or a theme of your own. Mac 1.0.7 adds Grok, LibTV and Jimeng, an Ultra Small desktop view and break reminders.",
         "tags": [
           "English / 中文"
         ],
@@ -452,7 +452,7 @@ window.SHAOTING_HOME_CONTENT = {
         "status": "macOS 1.0.7 · Windows 0.18.7",
         "kind": "Windows 与 Mac 应用",
         "headline": "一眼看清 AI 编程还剩多少额度。",
-        "description": "AUV 是一款 Mac 与 Windows 桌面应用，随时显示 Claude Code、Codex、Gemini、Antigravity、WorkBuddy、Grok、LibTV 和即梦的用量和限额，帮你安排工作节奏。每个智能体都用同一张用量卡片显示，有标准、侘寂、粗野主义三套外观。Mac 1.0.7 新增 Grok、LibTV 和即梦，还有超小桌面模式和休息提醒。",
+        "description": "AUV 是一款 Mac 与 Windows 桌面应用，随时显示 Claude Code、Codex、Gemini、Antigravity、WorkBuddy、Grok、LibTV 和即梦的用量和限额，帮你安排工作节奏。每个智能体都用同一张用量卡片显示，有标准、侘寂、粗野主义三套外观，也能自己做主题。Mac 1.0.7 新增 Grok、LibTV 和即梦，还有超小桌面模式和休息提醒。",
         "tags": [
           "English / 中文"
         ],
