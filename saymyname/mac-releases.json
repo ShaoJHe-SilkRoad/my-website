@@ -1,13 +1,13 @@
 [
   {
-    "tag_name": "v2.0.7-2027010110",
+    "tag_name": "v2.0.7-2027010112",
     "draft": false,
     "prerelease": false,
     "assets": [
       {
         "name": "AUV_Mac_2.0.7_Universal.zip",
-        "size": 29945224,
-        "digest": "sha256:50cec63148aa2abad383a9d9b3f3262d36378a9c7d4e9821225b907070bf2647",
+        "size": 29043747,
+        "digest": "sha256:c0c030d8931d665a15b8c6a7ea6392148220beb1ba9de390d7f55db14a54b76c",
         "browser_download_url": "https://shaotinghe.com/saymyname/AUV_Mac_2.0.7_Universal.zip"
       }
     ]
