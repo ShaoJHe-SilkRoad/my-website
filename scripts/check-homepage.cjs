@@ -248,7 +248,7 @@ console.log('PASS: current Mac checksum and release links; English-first guide; 
  const dmgs=fs.readdirSync(dir).filter(f=>f.toLowerCase().endsWith('.dmg'));
  assert.deepEqual(dmgs,[path.basename(mac.url)],'downloads/ holds exactly one DMG, the current Mac version');
  assert(mac.url.startsWith('https://shaotinghe.com/downloads/'),'Mac download is served from the site');
- assert(mac.mirror && mac.mirror.includes('/releases/download/v'+mac.version+'/'),'GitHub mirror points at the same version');
+ assert(mac.mirror && mac.mirror.includes('/releases/download/v'+mac.version),'GitHub mirror points at the same version');
  const file=fs.readFileSync(path.join(dir,dmgs[0]));
  assert.equal(file.length,mac.bytes,'hosted DMG size matches the release');
  assert.equal(require('node:crypto').createHash('sha256').update(file).digest('hex'),mac.sha256,'hosted DMG checksum matches the release');

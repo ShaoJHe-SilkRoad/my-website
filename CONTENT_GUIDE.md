@@ -11,7 +11,7 @@ This site is a static GitHub Pages style website for `shaotinghe.com`.
 - Run `node scripts/build-homepage.cjs` after homepage/release changes. It regenerates the homepage and platform download choices in the bilingual `auv/install/index.html` guide.
 - Run `node scripts/check-homepage.cjs`; preview desktop/mobile, language switching, light/dark, focus and no-JS fallback.
 - Active sections: `#top`, `#projects`, `#uma`, `#bid`, `#focus`, `#about`, `#contact`. Preserve compatibility anchors.
-- Product guides: `/auv/install/`, `/threados/`, `/sectorium/`. Existing Mac screenshots must remain platform-labeled.
+- Product guides: `/auv/install/`, `/auv/manual/`, `/sectorium/`. `/threados/` only forwards to the manual: ThreadOS was given up on 2027-01-01. Existing Mac screenshots must remain platform-labeled.
 - Keep cache versions synchronized when changing loaded scripts/styles. Preserve the existing GitHub Pages deployment.
 
 The historical content map below describes the earlier V3 structure; do not use its inline CONTENT paths for the active homepage.
