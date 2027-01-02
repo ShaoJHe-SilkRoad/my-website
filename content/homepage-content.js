@@ -7,6 +7,11 @@ window.SHAOTING_HOME_CONTENT = {
     },
     "nav": [
       [
+        "drug-cards",
+        "Drug Cards",
+        "/drug-cards/"
+      ],
+      [
         "projects",
         "Work"
       ],
@@ -383,6 +388,11 @@ window.SHAOTING_HOME_CONTENT = {
       "description": "我是何少霆，一名在 ICU 工作的注册护士，也是一名独立开发者。这里是我的作品：AUV、QDigest 和 ScreenSnap。"
     },
     "nav": [
+      [
+        "drug-cards",
+        "Drug Cards",
+        "/drug-cards/"
+      ],
       [
         "projects",
         "作品"

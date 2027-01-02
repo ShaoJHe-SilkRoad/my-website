@@ -649,3 +649,11 @@ html{scroll-padding-top:100px}
 :root[data-theme=light] .dose-card{background:#fff;color:#0f171c;box-shadow:0 24px 44px #1c3b3b2e,0 0 0 1px #0f171c14}:root[data-theme=light] .dose-top i{color:#a61e1e}
 :root[data-rhythm=vf] .dose-art{background:linear-gradient(140deg,#51101c,#2d070f)}
 :root[data-motion=off] .dose-card{transition:none}@media(prefers-reduced-motion:reduce){.dose-card{transition:none}.project--drug-cards .project-art:hover .dose-card{transform:none}}
+
+/* Drug Cards leads the top banner: first in the menu, and on phones a button of its own, with Reading Lab in the bottom bar. */
+.cards-link,.mobile-nav .mobile-lab{display:none}
+@media screen and (max-width:759px){
+  :root .cards-link{display:inline-flex;background:var(--ink);color:var(--bg);border-color:var(--ink);padding:0 14px;margin-right:4px;font-weight:600}
+  :root .header-tools .lab-link:not(.cards-link){display:none}
+  :root .mobile-nav .mobile-lab{display:flex}
+}

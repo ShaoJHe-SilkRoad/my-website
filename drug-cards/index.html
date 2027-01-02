@@ -2,133 +2,25 @@
 <html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>ICU drug cards | Shaoting He</title>
 <meta name="description" content="Fast drug lookup for nurses: what to avoid, how to prepare and give, what to check after. General standard, study reference.">
 <link rel="canonical" href="https://shaotinghe.com/drug-cards/">
 <meta name="robots" content="noindex">
-<link rel="icon" href="/favicon-32x32.png"><meta name="color-scheme" content="dark light">
-<script>(function(){try{document.documentElement.dataset.theme=localStorage.getItem('sh-theme')==='light'?'light':'dark';}catch(e){}})();</script>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-/* VOICE: bedside, urgent, exact. IDEA: a pocket card with three steps: see, prep, check.
-   PICTURE: the open card. COLOUR: blue see, orange prep, green check, red stop; nothing else. LAYOUT: search on top, one card under it. */
-:root{color-scheme:light dark;--bg:#f4f5f7;--card:#fff;--ink:#15181b;--mute:#59606c;--line:#dfe3e8;--see:#1864ab;--prep:#b44700;--ok:#22753a;--stop:#c01f1f;--stopbg:#fdecec}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#101214;--card:#1a1d20;--ink:#eff1f3;--mute:#a5acb7;--line:#2e3338;--see:#74b8ef;--prep:#ffab5e;--ok:#79d594;--stop:#ff8f8f;--stopbg:#351a1b}}
-:root[data-theme=light]{color-scheme:light}
-:root[data-theme=dark]{color-scheme:dark;--bg:#101214;--card:#1a1d20;--ink:#eff1f3;--mute:#a5acb7;--line:#2e3338;--see:#74b8ef;--prep:#ffab5e;--ok:#79d594;--stop:#ff8f8f;--stopbg:#351a1b}
-*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.42 "Public Sans",system-ui,sans-serif;overflow-x:clip}
-.w{max-width:860px;margin:0 auto;padding:0 14px}
-button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:3px solid #3b7ddd;outline-offset:2px}
-</style>
+<link rel="icon" href="/favicon-32x32.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="color-scheme" content="dark light">
+<script>/* light or dark: the choice made on the website, else the device's own setting */(function(){var m=matchMedia('(prefers-color-scheme:light)'),f=function(){var t;try{t=localStorage.getItem('sh-theme')}catch(e){}document.documentElement.dataset.theme=t==='light'||t==='dark'?t:m.matches?'light':'dark'};f();m.addEventListener('change',f);addEventListener('storage',f);addEventListener('pageshow',f)})();</script>
+<link rel="stylesheet" href="app.css?v=5c87411436">
 </head>
 <body>
-<style>.site{display:flex;align-items:center;gap:18px;font-size:14px;padding-top:4px;padding-bottom:4px}.site a{color:var(--ink);text-decoration:none;padding:12px 0}.site a:first-child{font-weight:700}.site button{margin-left:auto;width:44px;height:44px;border:0;background:none;font-size:18px}</style>
-<nav class="w site" aria-label="Site"><a href="/">SHAOTING HE</a><a href="/#drug-cards">Drug cards</a><a href="/drug-cards/all/">🔒 All cards</a><button id="theme" type="button" aria-label="Toggle light and dark appearance">◐</button></nav>
-<style>
-.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:9px 0}
-.find{position:relative}
-#q{width:100%;height:52px;font:inherit;font-size:18px;padding:0 54px 0 16px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);-webkit-appearance:none;appearance:none}
-#q:focus{outline:0;border-color:#3b7ddd}#q::-webkit-search-cancel-button{display:none}
-#clr{position:absolute;right:2px;top:2px;width:48px;height:48px;border:0;background:none;font-size:26px;line-height:1;color:var(--mute)}
-#msg{font-size:14px;color:var(--mute);margin:7px 2px 0}#msg b{color:var(--ink)}#msg a{color:var(--ink)}
-main{padding:14px 0 40px}
-.grp{font-size:14px;font-weight:700;color:var(--mute);margin:18px 2px 7px}.grp:first-child{margin-top:0}
-.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:7px}
-.t{min-height:54px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:7px 11px;font-weight:600;line-height:1.2}
-.t span{display:block;font-weight:400;font-size:13px;color:var(--mute);margin-top:2px}
-.rows .t{display:block;width:100%;margin-bottom:7px;font-size:17px}.rows .t span{font-size:14px}
-</style>
 <div id="top"></div>
 <div class="bar"><div class="w">
-  <div class="find" role="search"><input id="q" type="search" placeholder="Drug name, brand, typo or use" aria-label="Search drugs" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><button id="clr" type="button" aria-label="Clear and show all drugs" hidden>×</button></div>
-  <p id="msg" role="status" hidden></p>
+  <div class="find" role="search"><input id="q" type="search" placeholder="Search drugs" aria-label="Search by drug, brand, misspelling or use" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><button id="clr" type="button" aria-label="Clear and search again" hidden>×</button></div>
+  <nav class="dock" id="dock" aria-label="Cards"><button type="button" data-tab="">All</button><a href="/drug-cards/all/" aria-label="Full set, locked">🔒</a></nav>
 </div></div>
-<style>
-.c{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
-.hd{padding:13px 15px 11px}
-.hd h1{font-size:26px;line-height:1.1;margin:0}.hd h1 span{font-size:16px;font-weight:400;color:var(--mute)}
-.hd p{margin:4px 0 0;font-size:17px}
-.bs{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.bs span{font-size:13px;font-weight:700;border:1.5px solid var(--stop);color:var(--stop);border-radius:6px;padding:1px 8px}.bs .p{border-color:var(--mute);color:var(--mute);font-weight:500}
-.stop{background:var(--stopbg);padding:9px 15px}.stop ul{margin:0;padding:0;list-style:none}.stop li{font-weight:600;color:var(--stop);padding-left:21px;position:relative;margin:3px 0}.stop li::before{content:"✕";position:absolute;left:2px}
-.s{border-top:1px solid var(--line);padding:11px 15px 12px;border-left:6px solid var(--k)}
-.s h2{font-size:15px;margin:0 0 6px;color:var(--k)}
-.s ul{margin:0;padding-left:18px}.s li{margin:3px 0}
-.r{display:grid;grid-template-columns:minmax(92px,max-content) minmax(0,1fr);margin:9px 0 0;border:1px solid var(--line);border-radius:9px;overflow:hidden}
-.r dt,.r dd{padding:6px 10px;margin:0;border-top:1px solid var(--line)}.r dt{color:var(--mute);max-width:150px}.r dd{font-weight:700}.r dt:first-of-type,.r dd:first-of-type{border-top:0}
-.ln{margin:8px 0 0}.fl{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0;align-items:center;font-size:14px}
-.fl span{border:1.5px solid var(--line);border-radius:6px;padding:1px 9px;color:var(--mute)}.fl .y{border-color:var(--ok);color:var(--ok);font-weight:700}.fl .x{border-color:var(--stop);color:var(--stop);font-weight:700}
-.fx{margin:9px 0 0;padding-top:8px;border-top:1px dashed var(--line)}
-.src{margin:0;border-top:1px solid var(--line);padding:9px 15px;font-size:13.5px;color:var(--mute)}.src b{color:var(--ink)}
-.back{display:block;width:100%;min-height:50px;margin-top:10px;border:1px solid var(--line);border-radius:12px;background:var(--card);font-weight:600}
-table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;vertical-align:top;padding:8px 10px;border-top:1px solid var(--line)}thead th{border-top:0}tbody th{color:var(--mute);font-weight:500}
-@media(max-width:560px){table,tbody,tr,td{display:block}thead{display:none}tbody th{display:block;border-top:1px solid var(--line);color:var(--ink);font-weight:700;padding-bottom:0}td{border:0;padding:3px 10px}td::before{content:attr(data-l) ": ";color:var(--mute)}td:last-child{padding-bottom:9px}}
-.foot{font-size:13px;color:var(--mute);margin:16px 2px 0}
-</style>
+<div class="w notes"><p class="off" id="off" role="status" hidden>No connection. This is the copy saved on this device.</p><p id="msg" role="status" hidden></p></div>
 <main class="w" id="out"></main>
-<script src="drugs.js?v=20270102a"></script>
-<script src="search.js?v=20270102a"></script>
-<script>
-{
-const DATA=window.DRUG_CARDS,D=DATA.drugs,Q=DATA.quick||{},find=window.DrugSearch(DATA),$=i=>document.getElementById(i),q=$('q'),clr=$('clr'),msg=$('msg'),out=$('out');
-const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
-const id=n=>n.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
-const ul=a=>a&&a.length?'<ul>'+a.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'';
-/* cards without a quick entry are drawn from their study fields */
-const quick=d=>Q[d.n]||{u:d.p,m:[],l:d.ln?'Peripheral: '+d.ln[0]+' Central: '+d.ln[1]:'',n:d.ln&&d.ln[2]?d.ln[2].replace(/\.$/,''):'',r:(d.ti?d.ti.split(' · '):d.dz||[]).map(x=>['',x]),c:d.mo,w:d.se,f:d.an};
-const FL=['x','y'];
-function card(d){const k=quick(d),fl=d.fl;
-  const runs=k.r.some(x=>x[0])?'<dl class="r">'+k.r.map(x=>'<dt>'+esc(x[0])+'</dt><dd>'+esc(x[1])+'</dd>').join('')+'</dl>':ul(k.r.map(x=>x[1]));
-  const bad=[d.h?'High alert':'',k.dc?'Independent double check: '+k.dc:''].filter(Boolean);
-  return '<article class="c"><div class="hd"><h1>'+esc(d.n)+(d.b?' <span>'+esc(d.b)+'</span>':'')+'</h1><p>'+esc(k.u)+'</p>'+(bad.length||k.pm?'<div class="bs">'+bad.map(b=>'<span>'+esc(b)+'</span>').join('')+(k.pm?'<span class="p">Pump: '+esc(k.pm)+'</span>':'')+'</div>':'')+'</div>'
-  +(k.x&&k.x.length?'<div class="stop"><ul>'+k.x.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>':'')
-  +'<section class="s" style="--k:var(--prep)"><h2>Prep and give</h2>'+ul(k.m)+(k.l?'<p class="ln"><b>Line:</b> '+esc(k.l)+'</p>':'')
-  +(fl?'<div class="fl">Y-site'+['NS','D5W','LR'].map(f=>'<span class="'+(fl[f]===null?'':FL[fl[f]])+'">'+f+(fl[f]===null?' not listed':fl[f]?' ✓':' ✕')+'</span>').join('')+'</div>':'')
-  +(k.n?'<p class="ln"><b>Never with:</b> '+esc(k.n)+'</p>':'')+runs+'</section>'
-  +'<section class="s" style="--k:var(--ok)"><h2>Check after</h2>'+ul(k.c)+(k.w&&k.w.length?'<p class="fx"><b>Trouble:</b> '+k.w.map(esc).join(' · ')+'</p>':'')+(k.f?'<p class="ln"><b>Antidote or fix:</b> '+esc(k.f)+'</p>':'')+'</section>'
-  +'<p class="src">'+(d.src?'<b>Hospital policy:</b> '+esc(d.src):DATA.general?'General standard. Follow your hospital’s policy.':'<b>General standard.</b> No hospital monograph loaded: check policy.')+'</p></article>'
-  +(d.x?'<button class="back" data-go="antiemetics">Compare nausea drugs</button>':'')+'<button class="back" data-go="">All drugs</button>'}
-const tile=(d,use)=>'<button class="t" data-go="'+id(d.n)+'">'+esc(d.n)+(use?'<span>'+esc((d.b?d.b+' · ':'')+quick(d).u)+'</span>':d.b?'<span>'+esc(d.b)+'</span>':'')+'</button>';
-function home(){const g={};for(const d of D)(g[d.c]=g[d.c]||[]).push(d);
-  return Object.keys(DATA.categories).filter(c=>g[c]).map(c=>'<h2 class="grp">'+esc(c)+'</h2><div class="tiles">'+g[c].map(d=>tile(d)).join('')+(c==='GI & antiemetic'?'<button class="t" data-go="antiemetics">Nausea: which drug?<span>3 compared</span></button>':'')+'</div>').join('')+'<p class="foot">'+(DATA.general?'Nursing study reference, not medical advice. Adult doses, general standard. Your hospital’s policy, order set and pump library come first.':'Adult doses. Hospital policy, order set and pump library come first.')+'</p>'}
-const A=[['Metoclopramide','Slow stomach, feeding intolerance','Restlessness, EPS','Past tardive dyskinesia, bowel obstruction, epilepsy, Parkinson’s',DATA.anti[0],DATA.anti[1]],['Ondansetron (Zofran)','Chemo, post-op, general','Long QT, constipation, headache','Long QT, low K or Mg','4–8 mg IV/PO q8h (general standard)','Correct K and Mg, ECG'],['Dimenhydrinate (Gravol)','Motion sickness, vertigo','Sedation, delirium, urinary retention','Older adults, delirium, glaucoma, retention','25–50 mg IV/PO q4–6h PRN (general standard)','Stop']];
-const AH=['Best for','Main risk','Avoid','Dose','Fix'];
-const anti=()=>'<div class="c"><div class="hd"><h1>Nausea: which drug?</h1></div><table><thead><tr><th></th>'+AH.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+A.map(a=>'<tr><th>'+esc(a[0])+'</th>'+a.slice(1).map((x,i)=>'<td data-l="'+AH[i]+'">'+esc(x)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div><button class="back" data-go="">All drugs</button>';
-let last='';
-const say=h=>{msg.innerHTML=h||'';msg.hidden=!h};
-const toTop=()=>{const y=$('top').getBoundingClientRect().top+scrollY;if(scrollY>y)scrollTo(0,y)};
-function search(){
-  const s=q.value.trim();clr.hidden=!s&&!location.hash;
-  if(!s){out.innerHTML=home();say('');return}
-  const r=find(s);if(s.length<2&&!r.missing&&r.kind!=='name'){out.innerHTML=home();say('');return}
-  const w='“'+esc(s)+'”',hits=r.hits.map(h=>h.d);let list=hits,note='';
-  if(r.missing){list=r.also.map(h=>h.d);const known=r.missing.href?' See <a href="#antiemetics">nausea drugs</a>.':'';
-    note=(r.missTypo?w+' looks like <b>'+esc(r.missing.n)+'</b>. ':'')+'<b>No card for '+esc(r.missing.n)+'.</b>'+((r.maybe||[]).length?' Nor for '+r.maybe.map(m=>esc(m.n)).join(', ')+'.':'')+known+(list.length?' It is mentioned on:':'')}
-  else if(!hits.length)note=s.length<2?'':'Nothing for '+w+'. Try a brand name or its use.';
-  else if(r.kind==='typo')note='Closest spelling to '+w+'. <b>Check the name.</b>'+((r.maybe||[]).length?' Or '+r.maybe.map(m=>'<b>'+esc(m.n)+'</b>').join(' or ')+' (no card)?':'');
-  else if(r.kind==='mention')note='Mentioned on:';
-  else if((r.maybe||[]).length)note='Also matches '+w+', but no card: '+r.maybe.map(m=>'<b>'+esc(m.n)+'</b>').join(', ')+'.';
-  say(note);
-  if(!r.missing&&hits.length===1&&r.kind!=='mention'&&!(r.kind==='name'&&(r.maybe||[]).length))out.innerHTML=card(hits[0]);
-  else if(s.length<2&&!list.length)out.innerHTML=home();
-  else out.innerHTML='<div class="rows">'+list.map(d=>tile(d,1)).join('')+'</div>'+(list.length?'':'<button class="back" data-go="">All drugs</button>');
-}
-function route(){const h=location.hash.slice(1),d=D.find(x=>id(x.n)===h);
-  if(d||h==='antiemetics'){q.value=d?d.n:'';clr.hidden=false;say('');out.innerHTML=d?card(d):anti();toTop()}else{q.value=last;search()}}
-const go=h=>{q.blur();if(h){if(location.hash.slice(1)===h)route();else location.hash=h}else{q.value=last='';if(location.hash)location.hash='';search();toTop()}};
-
-q.addEventListener('input',()=>{last=q.value;if(location.hash){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}search();toTop()});
-q.addEventListener('focus',()=>{if(q.value)q.select()});
-q.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();q.blur();const f=out.querySelector('.rows .t');if(f&&find(q.value).kind!=='mention'&&!find(q.value).missing&&out.querySelectorAll('.rows .t').length===1)f.click();toTop()}if(e.key==='Escape')go('')});
-clr.addEventListener('mousedown',e=>e.preventDefault());clr.addEventListener('click',()=>{go('');q.focus()});
-out.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go)});
-addEventListener('hashchange',route);
-document.addEventListener('keydown',e=>{if(e.key==='/'&&e.target!==q&&!e.ctrlKey&&!e.metaKey){e.preventDefault();q.focus()}});
-route();
-const th=$('theme');if(th)th.addEventListener('click',()=>{const t=document.documentElement.dataset.theme==='light'?'dark':'light';document.documentElement.dataset.theme=t;try{localStorage.setItem('sh-theme',t)}catch(e){}});
-}
-</script>
+<script src="drugs.js?v=9d07a613cb"></script>
+<script src="search.js?v=eb1a3d207b"></script>
+<script src="app.js?v=9ee337b0da"></script>
 </body>
 </html>

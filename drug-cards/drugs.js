@@ -115,5 +115,5 @@ const quick={
 "Mirtazapine":{"u": "Depression; helps sleep, appetite", "x": ["MAOI", "Don’t stop suddenly"], "m": ["PO at bedtime"], "r": [["Dose", "7.5–45 mg"]], "c": ["Sedation, falls", "Na, mood"], "w": ["Fever or sore throat: CBC"], "f": "None"},
 "Travoprost + timolol":{"u": "Glaucoma", "x": ["Asthma, bradycardia, heart block: beta-blocker"], "m": ["Eye drop. Contacts out, back in after 15 min"], "r": [["Dose", "1 drop once daily"], ["After", "press inner corner 1–2 min"], ["Other drops", "wait 5 min"]], "c": ["HR, BP, wheeze"], "w": ["Bradycardia, bronchospasm"], "f": "None for drops"}
 };
-return {categories:C,drugs:D,forms:F,aka:A,missing:M,quick,anti:["10 mg IV/PO q6h, IV over 1–2 min (general standard)", "Diphenhydramine 25–50 mg IV or benztropine 1–2 mg IV"],general:true};
+return {categories:C,drugs:D,forms:F,aka:A,missing:M,quick,anti:["10 mg IV/PO q6h, IV over 1–2 min (general standard)", "Diphenhydramine 25–50 mg IV or benztropine 1–2 mg IV"],gravol:['Motion sickness, vertigo','Sedation, delirium, urinary retention','Older adults, delirium, glaucoma, retention','25–50 mg IV/PO q4–6h PRN (general standard)','Stop'],general:true};
 })();

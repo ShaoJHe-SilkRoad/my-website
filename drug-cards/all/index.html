@@ -2,32 +2,34 @@
 <html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Drug cards, locked | Shaoting He</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Drug Cards</title>
 <meta name="robots" content="noindex">
 <link rel="icon" href="/favicon-32x32.png"><meta name="color-scheme" content="dark light">
-<script>(function(){try{document.documentElement.dataset.theme=localStorage.getItem('sh-theme')==='light'?'light':'dark';}catch(e){}})();</script>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>/* light or dark: the choice made on the website, else the device's own setting */(function(){var m=matchMedia('(prefers-color-scheme:light)'),f=function(){var t;try{t=localStorage.getItem('sh-theme')}catch(e){}document.documentElement.dataset.theme=t==='light'||t==='dark'?t:m.matches?'light':'dark'};f();m.addEventListener('change',f);addEventListener('storage',f);addEventListener('pageshow',f)})();</script>
+<link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="Drug Cards">
 <style>
-:root{color-scheme:dark;--bg:#101214;--card:#1a1d20;--ink:#eff1f3;--mute:#a5acb7;--line:#2e3338;--go:#1864ab;--stop:#ff8f8f}
-:root[data-theme=light]{color-scheme:light;--bg:#f4f5f7;--card:#fff;--ink:#15181b;--mute:#59606c;--line:#dfe3e8;--stop:#c01f1f}
+@font-face{font-family:Geist;font-weight:400 700;font-display:swap;src:url(../geist.woff2) format("woff2")}
+:root{color-scheme:dark;--bg:#070c12;--card:#121a22;--ink:#eef2ec;--mute:#a3afb5;--line:#26313a;--stop:#ff9a97}
+:root[data-theme=light]{color-scheme:light;--bg:#f3f2ec;--card:#fff;--ink:#0f171c;--mute:#525d63;--line:#d9dad3;--stop:#b3191c}
 *{box-sizing:border-box}[hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Public Sans",system-ui,sans-serif}
-main{max-width:420px;margin:0 auto;padding:12vh 18px 40px}
-h1{font-size:26px;margin:0 0 6px}p{margin:0 0 16px;color:var(--mute)}
+body{margin:0;min-height:100vh;min-height:100svh;background:var(--bg);color:var(--ink);font:1.0625rem/1.4 Geist,system-ui,sans-serif;display:flex;-webkit-tap-highlight-color:transparent}
+main{width:100%;max-width:400px;margin:auto;padding:20px max(20px,env(safe-area-inset-left)) calc(20px + env(safe-area-inset-bottom))}
+h1{font-size:1.875rem;letter-spacing:-.025em;line-height:1.1;margin:0 0 6px}p{margin:0 0 16px;color:var(--mute)}
 label{display:block;font-weight:600;margin:0 0 6px}
-input{width:100%;height:56px;font:inherit;font-size:20px;padding:0 16px;margin:0 0 16px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
-#pin{font-size:30px;text-align:center;letter-spacing:.35em}
-input:focus{outline:0;border-color:#3b7ddd}button{width:100%;min-height:54px;font:inherit;font-weight:700;border:0;border-radius:12px;background:var(--go);color:#fff;cursor:pointer}
-button:disabled{opacity:.6}button.alt{background:none;color:var(--mute);font-weight:500;margin-top:8px}:focus-visible{outline:3px solid #3b7ddd;outline-offset:2px}
-#err{color:var(--stop);font-weight:600;min-height:1.5em;margin:12px 0 0}a{color:var(--mute)}
+input{width:100%;height:58px;font:inherit;font-size:1.25rem;padding:0 20px;margin:0 0 16px;border:1.5px solid var(--mute);border-radius:29px;background:var(--card);color:var(--ink)}
+input:focus{outline:0;border:2.5px solid var(--ink)}
+button{width:100%;min-height:56px;font:inherit;font-weight:600;border:0;border-radius:28px;background:var(--ink);color:var(--bg);cursor:pointer;touch-action:manipulation}
+button:disabled{opacity:.5}button:active{opacity:.6}button.alt{background:none;color:var(--mute);font-weight:500;margin-top:6px}:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+#pin{font-size:1.875rem;text-align:center;letter-spacing:.35em;margin-bottom:10px}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.pad button{min-height:clamp(52px,9.5svh,72px);border-radius:12px;background:var(--card);color:var(--ink);font-size:1.625rem;font-weight:500}.pad .w{font-size:1.0625rem;font-weight:600}.pad .ok{background:var(--ink);color:var(--bg)}
+#err{color:var(--stop);font-weight:600;min-height:1.4em;margin:10px 0 0;text-align:center}#err+p{margin:6px 0 0;text-align:center;font-size:.9375rem}a{color:var(--mute);display:inline-block;padding:10px}
 </style>
 </head>
 <body>
 <main>
 <form id="unlock" hidden><h1>Drug cards</h1><p>Enter your passcode.</p>
-<input id="pin" type="password" inputmode="numeric" autocomplete="off" aria-label="Passcode"><button>Unlock</button><button type="button" class="alt" id="forget">Use the long key instead</button></form>
+<input id="pin" type="password" inputmode="numeric" autocomplete="off" aria-label="Passcode"><div class="pad" id="pad"><button type="button">1</button><button type="button">2</button><button type="button">3</button><button type="button">4</button><button type="button">5</button><button type="button">6</button><button type="button">7</button><button type="button">8</button><button type="button">9</button><button type="button" class="w" data-k="del">Delete</button><button type="button">0</button><button class="w ok">Unlock</button></div><button type="button" class="alt" id="forget">Use the long key instead</button></form>
 <form id="setup" hidden><h1>Set up this device</h1><p>You do this once. After that, only the short passcode is asked.</p>
 <input type="text" name="username" value="drug-cards" autocomplete="username" hidden>
 <label for="key">Long key</label><input id="key" type="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false">
@@ -45,13 +47,14 @@ const db=(mode,f)=>new Promise((ok,no)=>{const o=indexedDB.open('drug-cards',1);
 const load=()=>db('readonly',s=>s.get('device')),save=v=>db('readwrite',s=>s.put(v,'device')),wipe=()=>db('readwrite',s=>s.delete('device'));
 const pass=async(p,salt,iter)=>S.deriveKey({name:'PBKDF2',hash:'SHA-256',salt,iterations:iter},await S.importKey('raw',te.encode(p),'PBKDF2',false,['deriveKey']),{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
 const open=(k,iv,d)=>S.decrypt({name:'AES-GCM',iv},k,d),shut=async(k,d)=>{const iv=rnd(12);return{iv,d:await S.encrypt({name:'AES-GCM',iv},k,d)}};
-const get=async f=>{const r=await fetch(f,{cache:'no-cache'});if(!r.ok)throw Error('net');return r.json()};
+let isSaved=false; /* the cards came from this phone, not the network: the page says so */
+const get=async f=>{const r=await fetch(f,{cache:'no-cache'});if(!r.ok)throw Error('net');if(r.headers.get('x-saved-copy')&&f==='cards.json')isSaved=true;return r.json()};
 async function show(pk){ /* pk: the private key, as bytes */
   const box=await get('cards.json'),priv=await S.importKey('pkcs8',pk,{name:'RSA-OAEP',hash:'SHA-256'},false,['decrypt']);
   const k=await S.importKey('raw',await S.decrypt({name:'RSA-OAEP'},priv,un(box.key)),'AES-GCM',false,['decrypt']);
   const z=new Uint8Array(await open(k,un(box.iv),un(box.data))),n=new DataView(z.buffer).getUint32(0);
   const html=await new Response(new Blob([z.slice(4,4+n)]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
-  document.open();document.write(html);document.close()}
+  document.open();document.write(isSaved?html.replace('</head>',()=>'<script>window.DC_SAVED=1<\/script></head>'):html);document.close()}
 const busy=(f,on)=>{for(const e of f.elements)e.disabled=on};
 const why=e=>e&&e.name==='OperationError'?'':'Could not load the cards. Check your connection and try again.';
 $('setup').onsubmit=async e=>{e.preventDefault();const f=e.target,pin=$('new').value.trim(),key=$('key').value.toLowerCase().replace(/[^a-z0-9]/g,'').replace(/o/g,'0').replace(/[il]/g,'1');
@@ -64,13 +67,17 @@ $('setup').onsubmit=async e=>{e.preventDefault();const f=e.target,pin=$('new').v
 let dev=null,going=false;
 async function tryPin(){if(going)return;going=true;const f=$('unlock');err('');busy(f,true);let pk;
   try{pk=await open(await pass($('pin').value.trim(),dev.salt,200000),dev.iv,await open(dev.dev,dev.iv2,dev.d))}
-  catch(x){dev.bad++;if(dev.bad>=MAX){await wipe();start('Too many tries. Enter the long key.')}else{await save(dev);busy(f,false);$('pin').value='';$('pin').focus();err('Wrong passcode. '+(MAX-dev.bad)+' tries left.')}going=false;return}
+  catch(x){dev.bad++;if(dev.bad>=MAX){await wipe();start('Too many tries. Enter the long key.')}else{await save(dev);busy(f,false);$('pin').value='';if(!touch)$('pin').focus();err('Wrong passcode. '+(MAX-dev.bad)+' tries left.')}going=false;return}
   try{if(dev.bad){dev.bad=0;await save(dev)}await show(pk)}catch(x){busy(f,false);going=false;err(why(x)||'The long key has changed. Use the new one.')}}
 $('unlock').onsubmit=e=>{e.preventDefault();if($('pin').value.trim())tryPin()};
 $('pin').oninput=()=>{if(dev&&$('pin').value.trim().length===dev.len)tryPin()};
+/* the keypad saves waiting for the phone's own keyboard */
+$('pad').onclick=e=>{const b=e.target.closest('button[type=button]');if(!b||going)return;const p=$('pin');p.value=b.dataset.k?p.value.slice(0,-1):p.value+b.textContent;p.oninput()};
+const touch=matchMedia('(pointer:coarse)').matches;
 $('forget').onclick=async()=>{await wipe().catch(()=>{});start()};
-async function start(m){dev=null;try{dev=await load()}catch(x){}going=false;const on=dev?'unlock':'setup';for(const i of['unlock','setup']){$(i).hidden=i!==on;busy($(i),false)}err(m);$(dev?'pin':'key').focus()}
+async function start(m){dev=null;try{dev=await load()}catch(x){}going=false;const on=dev?'unlock':'setup';for(const i of['unlock','setup']){$(i).hidden=i!==on;busy($(i),false)}err(m);$('pin').value='';if(!touch)$(dev?'pin':'key').focus()}
 if(!window.DecompressionStream||!S)err('This browser is too old to open the cards. Update it, or use another one.');else start();
+if('serviceWorker'in navigator)navigator.serviceWorker.register('/drug-cards/sw.js').catch(()=>{});
 })();
 </script>
 </body>
