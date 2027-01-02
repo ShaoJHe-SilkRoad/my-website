@@ -4,7 +4,7 @@
 const DATA=window.DRUG_CARDS,D=DATA.drugs,Q=DATA.quick,Y=window.YSITE,find=window.DrugSearch(DATA),$=i=>document.getElementById(i),q=$('q'),clr=$('clr'),msg=$('msg'),out=$('out'),dock=$('dock');
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const id=n=>n.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
-const ul=a=>a&&a.length?'<ul>'+a.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'';
+const ul=a=>a&&a.length?'<ul>'+a.map(x=>'<li>'+num(x)+'</li>').join('')+'</ul>':'';
 /* cards without a quick entry are drawn from their study fields */
 const quick=d=>Q[d.n]||{u:d.p,m:[],l:d.ln?'Peripheral: '+d.ln[0]+' Central: '+d.ln[1]:'',n:d.ln&&d.ln[2]?d.ln[2].replace(/\.$/,''):'',r:(d.ti?d.ti.split(' · '):d.dz||[]).map(x=>['',x]),c:d.mo,w:d.se,f:d.an};
 const at=()=>location.hash.slice(1),inY=()=>!!Y&&at()==='ysite';
@@ -20,7 +20,7 @@ function card(d){const k=quick(d),fl=d.fl,g=k.g||[];
   const runs=!k.r.length?'':'<div class="dose'+(g.length?'':' last')+'">'+(k.r.some(x=>x[0])?'<dl style="margin:0">'+k.r.map(x=>'<div><dt>'+num(x[0])+'</dt><dd>'+num(x[1])+'</dd></div>').join('')+'</dl>':ul(k.r.map(x=>x[1])))+'</div>';
   const body=x=>'<div class="b">'+(g.length<3?'<h3>'+num(x[0])+'</h3>':'')+x[1].map(t=>'<p>'+num(t)+'</p>').join('')+(x[2]?'<small>Pump: '+num(x[2])+'</small>':'')+'</div>';
   /* three or more uses: open only the one you are giving, so two doses are never side by side */
-  const uses=!g.length?'':'<div class="ind last">'+(g.length<3?g.map(x=>'<div class="one">'+body(x)+'</div>').join(''):'<p class="pick">Tap the one you are giving</p>'+g.map(x=>'<details name="use"><summary>'+num(x[0])+'</summary>'+body(x)+'</details>').join(''))+'</div>';
+  const uses=!g.length?'':'<div class="ind last">'+(g.length<3?g.map(x=>'<div class="one">'+body(x)+'</div>').join(''):'<p class="pick">Tap the one that fits your patient</p>'+g.map(x=>'<details name="use"><summary>'+num(x[0])+'</summary>'+body(x)+'</details>').join(''))+'</div>';
   const bad=[d.h?'High alert':'',...(k.al||[]),k.dc?'Independent double check: '+k.dc:''].filter(Boolean);
   return '<article class="c"><div class="hd"><h1>'+num(d.n)+'</h1>'+(d.b?'<p class="br">'+num(d.b)+'</p>':'')+'<p class="use">'+num(k.u)+'</p>'
   +(bad.length?'<p class="al">'+bad.map(b=>'<span>'+num(b)+'</span>').join('')+'</p>':'')+(k.pm?'<p class="pm"><b>Pump:</b> '+num(k.pm)+'</p>':'')+'</div>'
