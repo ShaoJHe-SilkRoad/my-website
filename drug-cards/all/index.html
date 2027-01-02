@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Drug cards, locked | Shaoting He</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon-32x32.png"><meta name="color-scheme" content="dark light">
+<script>(function(){try{document.documentElement.dataset.theme=localStorage.getItem('sh-theme')==='light'?'light':'dark';}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#101214;--card:#1a1d20;--ink:#eff1f3;--mute:#a5acb7;--line:#2e3338;--go:#1864ab;--stop:#ff8f8f}
+:root[data-theme=light]{color-scheme:light;--bg:#f4f5f7;--card:#fff;--ink:#15181b;--mute:#59606c;--line:#dfe3e8;--stop:#c01f1f}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Public Sans",system-ui,sans-serif}
+main{max-width:420px;margin:0 auto;padding:12vh 18px 40px}
+h1{font-size:26px;margin:0 0 6px}p{margin:0 0 16px;color:var(--mute)}
+label{display:block;font-weight:600;margin:0 0 6px}
+input{width:100%;height:56px;font:inherit;font-size:20px;padding:0 16px;margin:0 0 16px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
+#pin{font-size:30px;text-align:center;letter-spacing:.35em}
+input:focus{outline:0;border-color:#3b7ddd}button{width:100%;min-height:54px;font:inherit;font-weight:700;border:0;border-radius:12px;background:var(--go);color:#fff;cursor:pointer}
+button:disabled{opacity:.6}button.alt{background:none;color:var(--mute);font-weight:500;margin-top:8px}:focus-visible{outline:3px solid #3b7ddd;outline-offset:2px}
+#err{color:var(--stop);font-weight:600;min-height:1.5em;margin:12px 0 0}a{color:var(--mute)}
+</style>
+</head>
+<body>
+<main>
+<form id="unlock" hidden><h1>Drug cards</h1><p>Enter your passcode.</p>
+<input id="pin" type="password" inputmode="numeric" autocomplete="off" aria-label="Passcode"><button>Unlock</button><button type="button" class="alt" id="forget">Use the long key instead</button></form>
+<form id="setup" hidden><h1>Set up this device</h1><p>You do this once. After that, only the short passcode is asked.</p>
+<input type="text" name="username" value="drug-cards" autocomplete="username" hidden>
+<label for="key">Long key</label><input id="key" type="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false">
+<label for="new">Short passcode for this device</label><input id="new" type="password" inputmode="numeric" autocomplete="off" minlength="4"><button>Unlock</button></form>
+<p id="err" role="alert"></p><p><a href="/drug-cards/">Open cards without a key</a></p>
+</main>
+<script>
+(()=>{
+/* The long key opens the private key in key.json. This device then keeps it behind the short passcode and a key the browser will not export.
+   The short passcode is a screen lock for this device only: it cannot open the files in the public repository. */
+const $=i=>document.getElementById(i),S=crypto.subtle,te=new TextEncoder,un=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),MAX=8;
+const err=t=>{$('err').textContent=t||''},rnd=n=>crypto.getRandomValues(new Uint8Array(n));
+const db=(mode,f)=>new Promise((ok,no)=>{const o=indexedDB.open('drug-cards',1);o.onupgradeneeded=()=>o.result.createObjectStore('k');o.onerror=()=>no(o.error);
+  o.onsuccess=()=>{const t=o.result.transaction('k',mode),r=f(t.objectStore('k'));t.oncomplete=()=>{o.result.close();ok(r.result)};t.onerror=t.onabort=()=>no(t.error)}});
+const load=()=>db('readonly',s=>s.get('device')),save=v=>db('readwrite',s=>s.put(v,'device')),wipe=()=>db('readwrite',s=>s.delete('device'));
+const pass=async(p,salt,iter)=>S.deriveKey({name:'PBKDF2',hash:'SHA-256',salt,iterations:iter},await S.importKey('raw',te.encode(p),'PBKDF2',false,['deriveKey']),{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+const open=(k,iv,d)=>S.decrypt({name:'AES-GCM',iv},k,d),shut=async(k,d)=>{const iv=rnd(12);return{iv,d:await S.encrypt({name:'AES-GCM',iv},k,d)}};
+const get=async f=>{const r=await fetch(f,{cache:'no-cache'});if(!r.ok)throw Error('net');return r.json()};
+async function show(pk){ /* pk: the private key, as bytes */
+  const box=await get('cards.json'),priv=await S.importKey('pkcs8',pk,{name:'RSA-OAEP',hash:'SHA-256'},false,['decrypt']);
+  const k=await S.importKey('raw',await S.decrypt({name:'RSA-OAEP'},priv,un(box.key)),'AES-GCM',false,['decrypt']);
+  const z=new Uint8Array(await open(k,un(box.iv),un(box.data))),n=new DataView(z.buffer).getUint32(0);
+  const html=await new Response(new Blob([z.slice(4,4+n)]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
+  document.open();document.write(html);document.close()}
+const busy=(f,on)=>{for(const e of f.elements)e.disabled=on};
+const why=e=>e&&e.name==='OperationError'?'':'Could not load the cards. Check your connection and try again.';
+$('setup').onsubmit=async e=>{e.preventDefault();const f=e.target,pin=$('new').value.trim(),key=$('key').value.toLowerCase().replace(/[^a-z0-9]/g,'').replace(/o/g,'0').replace(/[il]/g,'1');
+  if(key.length!==20)return err('The long key has 20 letters and numbers.');if(pin.length<4)return err('The short passcode needs at least 4 digits.');
+  err('');busy(f,true);
+  try{const j=await get('key.json'),pk=await open(await pass(key,un(j.salt),j.iter),un(j.priv.iv),un(j.priv.data));
+    try{const dev=await S.generateKey({name:'AES-GCM',length:256},false,['encrypt','decrypt']),salt=rnd(16),a=await shut(await pass(pin,salt,200000),pk),b=await shut(dev,a.d);
+      await save({dev,salt,iv:a.iv,iv2:b.iv,d:b.d,len:pin.length,bad:0,id:j.salt});if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{})}catch(x){console.warn('not remembered on this device')}
+    await show(pk)}catch(x){busy(f,false);err(why(x)||'That long key is not right.')}};
+let dev=null,going=false;
+async function tryPin(){if(going)return;going=true;const f=$('unlock');err('');busy(f,true);let pk;
+  try{pk=await open(await pass($('pin').value.trim(),dev.salt,200000),dev.iv,await open(dev.dev,dev.iv2,dev.d))}
+  catch(x){dev.bad++;if(dev.bad>=MAX){await wipe();start('Too many tries. Enter the long key.')}else{await save(dev);busy(f,false);$('pin').value='';$('pin').focus();err('Wrong passcode. '+(MAX-dev.bad)+' tries left.')}going=false;return}
+  try{if(dev.bad){dev.bad=0;await save(dev)}await show(pk)}catch(x){busy(f,false);going=false;err(why(x)||'The long key has changed. Use the new one.')}}
+$('unlock').onsubmit=e=>{e.preventDefault();if($('pin').value.trim())tryPin()};
+$('pin').oninput=()=>{if(dev&&$('pin').value.trim().length===dev.len)tryPin()};
+$('forget').onclick=async()=>{await wipe().catch(()=>{});start()};
+async function start(m){dev=null;try{dev=await load()}catch(x){}going=false;const on=dev?'unlock':'setup';for(const i of['unlock','setup']){$(i).hidden=i!==on;busy($(i),false)}err(m);$(dev?'pin':'key').focus()}
+if(!window.DecompressionStream||!S)err('This browser is too old to open the cards. Update it, or use another one.');else start();
+})();
+</script>
+</body>
+</html>

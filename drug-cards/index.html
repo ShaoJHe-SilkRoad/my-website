@@ -26,7 +26,7 @@ button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:3px soli
 </head>
 <body>
 <style>.site{display:flex;align-items:center;gap:18px;font-size:14px;padding-top:4px;padding-bottom:4px}.site a{color:var(--ink);text-decoration:none;padding:12px 0}.site a:first-child{font-weight:700}.site button{margin-left:auto;width:44px;height:44px;border:0;background:none;font-size:18px}</style>
-<nav class="w site" aria-label="Site"><a href="/">SHAOTING HE</a><a href="/#drug-cards">Drug cards</a><button id="theme" type="button" aria-label="Toggle light and dark appearance">◐</button></nav>
+<nav class="w site" aria-label="Site"><a href="/">SHAOTING HE</a><a href="/#drug-cards">Drug cards</a><a href="/drug-cards/all/">🔒 All cards</a><button id="theme" type="button" aria-label="Toggle light and dark appearance">◐</button></nav>
 <style>
 .bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:9px 0}
 .find{position:relative}
@@ -68,8 +68,8 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;v
 .foot{font-size:13px;color:var(--mute);margin:16px 2px 0}
 </style>
 <main class="w" id="out"></main>
-<script src="drugs.js?v=20261224d"></script>
-<script src="search.js?v=20261224d"></script>
+<script src="drugs.js?v=20270102a"></script>
+<script src="search.js?v=20270102a"></script>
 <script>
 {
 const DATA=window.DRUG_CARDS,D=DATA.drugs,Q=DATA.quick||{},find=window.DrugSearch(DATA),$=i=>document.getElementById(i),q=$('q'),clr=$('clr'),msg=$('msg'),out=$('out');
@@ -105,12 +105,13 @@ function search(){
   const r=find(s);if(s.length<2&&!r.missing&&r.kind!=='name'){out.innerHTML=home();say('');return}
   const w='“'+esc(s)+'”',hits=r.hits.map(h=>h.d);let list=hits,note='';
   if(r.missing){list=r.also.map(h=>h.d);const known=r.missing.href?' See <a href="#antiemetics">nausea drugs</a>.':'';
-    note=(r.missTypo?w+' looks like <b>'+esc(r.missing.n)+'</b>. ':'')+'<b>No card for '+esc(r.missing.n)+'.</b>'+known+(list.length?' It is mentioned on:':'')}
+    note=(r.missTypo?w+' looks like <b>'+esc(r.missing.n)+'</b>. ':'')+'<b>No card for '+esc(r.missing.n)+'.</b>'+((r.maybe||[]).length?' Nor for '+r.maybe.map(m=>esc(m.n)).join(', ')+'.':'')+known+(list.length?' It is mentioned on:':'')}
   else if(!hits.length)note=s.length<2?'':'Nothing for '+w+'. Try a brand name or its use.';
   else if(r.kind==='typo')note='Closest spelling to '+w+'. <b>Check the name.</b>'+((r.maybe||[]).length?' Or '+r.maybe.map(m=>'<b>'+esc(m.n)+'</b>').join(' or ')+' (no card)?':'');
   else if(r.kind==='mention')note='Mentioned on:';
+  else if((r.maybe||[]).length)note='Also matches '+w+', but no card: '+r.maybe.map(m=>'<b>'+esc(m.n)+'</b>').join(', ')+'.';
   say(note);
-  if(!r.missing&&hits.length===1&&r.kind!=='mention')out.innerHTML=card(hits[0]);
+  if(!r.missing&&hits.length===1&&r.kind!=='mention'&&!(r.kind==='name'&&(r.maybe||[]).length))out.innerHTML=card(hits[0]);
   else if(s.length<2&&!list.length)out.innerHTML=home();
   else out.innerHTML='<div class="rows">'+list.map(d=>tile(d,1)).join('')+'</div>'+(list.length?'':'<button class="back" data-go="">All drugs</button>');
 }

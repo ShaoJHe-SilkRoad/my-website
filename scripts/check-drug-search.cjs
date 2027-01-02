@@ -18,4 +18,8 @@ for(const[q,want]of Object.entries({epinephrine:'Epinephrine',epinefrine:'Epinep
 assert(find('propnolol').missing?.n==='Propranolol'||find('propnolol').maybe.some(m=>m.n==='Propranolol'),'a guess also offers the other likely drug');
 assert(!find('cant poop').hits.some(h=>h.kind!=='mention'&&h.d.n==='Loperamide'),'constipation never suggests loperamide');
 for(const q of ['zzzzqq','xylophone','asdfgh','   ','?']){const r=find(q);if(r.hits.length){bad++;console.log('FAIL nonsense',q,'->',say(r))}}
+// Slang and brands, and the first few letters with a slip in them
+for(const[q,want]of Object.entries({fetty:'Fentanyl','china white':'Fentanyl','vitamin a':'Lorazepam',benzos:'Lorazepam','baking soda':'Sodium bicarbonate',t3s:'TEVA-Lenoltec',propf:'Propofol',fentn:'Fentanyl',loarz:'Lorazepam',norpin:'Norepinephrine',pantp:'Pantoprazole',keppr:'Levetiracetam','去甲肾上腺素':'Norepinephrine'})){const r=find(q);if(r.hits[0]?.d.n!==want){bad++;console.log('FAIL',q,'->',say(r),'| wanted',want)}}
+for(const[q,want]of Object.entries({'肾上腺素':'Epinephrine','肝素':'Heparin',sulfa:'Trimethoprim-sulfamethoxazole',dopm:'Dopamine',valium:'Diazepam',haldol:'Haloperidol',d50:'Dextrose',ancef:'Cefazolin','vitamin k':'Vitamin K',levot:'Levothyroxine'})){const r=find(q);if(r.missing?.n!==want){bad++;console.log('FAIL',q,'->',say(r),'| should say no card for',want)}}
+assert(find('meto').maybe.some(m=>m.n==='Metoprolol'),'shared first letters name the drug without a card');
 assert.equal(bad,0,bad+' drug search checks failed');console.log('PASS: drug search, '+Object.keys(first).length+' typo, brand and description lookups; look-alikes and nonsense rejected.');
