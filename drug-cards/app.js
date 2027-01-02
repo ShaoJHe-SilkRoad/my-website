@@ -81,9 +81,10 @@ function search(){
   else if(!hits.length)note=s.length<2?'':'Nothing for '+w+'. Try a brand name or its use.';
   else if(r.kind==='typo')note='Closest spelling to '+w+'. <b>Check the name.</b>'+((r.maybe||[]).length?' Or '+r.maybe.map(m=>'<b>'+esc(m.n)+'</b>').join(' or ')+' (no card)?':'');
   else if(r.kind==='mention')note='Mentioned on:';
+  else if(r.kind==='name'&&(r.guess||(r.beside||[]).length))note='Starts with '+w+', or is spelled close to it. <b>Check the name.</b>'+((r.beside||[]).length?' No card for '+r.beside.slice(0,4).map(m=>'<b>'+esc(m.n)+'</b>').join(', ')+'.':'');
   else if((r.maybe||[]).length)note='Also matches '+w+', but no card: '+r.maybe.map(m=>'<b>'+esc(m.n)+'</b>').join(', ')+'.';
   say(note);
-  if(!r.missing&&hits.length===1&&r.kind!=='mention'&&!(r.kind==='name'&&(r.maybe||[]).length)){out.innerHTML=card(hits[0]);return hits[0]}
+  if(!r.missing&&hits.length===1&&r.kind!=='mention'&&r.kind!=='typo'&&!r.guess&&!(r.beside||[]).length&&!(r.kind==='name'&&(r.maybe||[]).length)){out.innerHTML=card(hits[0]);return hits[0]}
   if(s.length<2&&!rows.length)out.innerHTML=home();
   else out.innerHTML='<div class="rows">'+rows.map(d=>tile(d,1)).join('')+'</div>';
 }
@@ -100,7 +101,7 @@ q.addEventListener('input',()=>{if(inY()){yview();toTop();return}last=q.value;if
 q.addEventListener('focus',()=>{if(q.value)q.select()});
 /* leaving the box on a card that typing opened counts as having used it */
 q.addEventListener('blur',()=>{if(at()||!q.value.trim())return;const h=out.querySelector('.c h1'),d=h&&D.find(x=>x.n===h.textContent);if(d)seen(d)});
-q.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();q.blur();if(inY())return;const f=out.querySelectorAll('.rows .t'),r=find(q.value);if(f.length===1&&r.kind!=='mention'&&!r.missing)f[0].click();toTop()}if(e.key==='Escape')go('')});
+q.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();q.blur();if(inY())return;const f=out.querySelectorAll('.rows .t'),r=find(q.value);if(f.length===1&&r.kind!=='mention'&&r.kind!=='typo'&&!r.guess&&!r.missing)f[0].click();toTop()}if(e.key==='Escape')go('')});
 /* scrolling the result puts the keyboard away */
 document.addEventListener('touchmove',()=>{if(document.activeElement===q)q.blur()},{passive:true});
 clr.addEventListener('mousedown',e=>e.preventDefault());clr.addEventListener('click',()=>{if(inY()){q.value='';yview()}else go('');q.focus()});

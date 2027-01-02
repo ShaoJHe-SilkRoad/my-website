@@ -93,14 +93,22 @@ function DrugSearch(data){
       const typo=named.filter(n=>n.s===top)[0].typo,cut=typo?(short?.45:top-.12):Math.min(.8,top-.02);
       const own=n=>norm(n.x.d.n).startsWith(key)?1:0;
       const hits=named.filter(n=>n.s>=cut&&(typo||!n.typo)).sort((a,b)=>b.s-a.s||own(b)-own(a)).map(n=>({d:n.x.d,score:n.s,kind:n.typo?'typo':'name',why:n.label&&norm(n.x.d.n)!==n.label?n.label:''}));
+      /* a listed misspelling of the drug's own name is still a misspelling */
+      const slip=!typo&&hits.length===1&&lead1[0].label===key&&lead1[0].label!==norm(hits[0].d.n)&&Math.abs(key.length-norm(hits[0].d.n).length)<3&&near(key,norm(hits[0].d.n),true)[1];
+      /* only the first letters typed, and one card fits: also offer the drugs one slip away, so that no card opens on a guess */
+      const stem=hits.length===1&&key!==norm(hits[0].d.n)&&norm(hits[0].d.n).startsWith(key);
+      const beside=[];if(!typo&&!slip&&hits.length===1&&(top<.97||stem)&&toks.length===1&&/^[a-z]{4,}$/.test(key)){
+        const close=ws=>ws.some(w=>w[0]===key[0]&&w.length>=key.length-1&&[-1,0,1].some(k=>dist(key,w.slice(0,key.length+k),1)<=1));
+        for(const n of named)if(n.x.d!==hits[0].d&&close(n.x.nw))hits.push({d:n.x.d,score:.5,kind:'typo',why:''});
+        for(const g of gone)if(close(g.names.flatMap(n=>n.split(' '))))beside.push(g.m)}
       const set=new Set(hits.map(h=>h.d));
       const also=typo?[]:desc.filter(r=>r.n===toks.length&&!set.has(r.x.d)).map(r=>({d:r.x.d}));
-      return{hits,also,missing:null,kind:hits[0].kind,maybe:typo?others(null):also2}}
+      return{hits,also,missing:null,kind:slip?'typo':hits[0].kind,guess:hits.some(h=>h.kind==='typo'),beside,maybe:typo?others(null):also2}}
     if(!desc.length)return{...none,missing:miss,missTypo:mt,maybe:mt?others(miss):kin};
     const most=desc[0].n,lead=desc[0].s,strong=desc[0].strong;
     /* a phrase of several words that a card is filed under wins outright: "slow heart rate" must not also offer drugs for a fast one */
     const exact=(toks.length>1||filed)&&desc[0].phrase;
     const hits=desc.filter(r=>r.n===most&&(!exact||r.phrase)&&r.s>=lead*(toks.length>1?.5:.2)).map(r=>({d:r.x.d,score:r.s,kind:r.strong||r.phrase?'about':'mention',why:''}));
-    return miss?{hits:[],also:hits.filter(()=>!mt).map(h=>({d:h.d})),missing:miss,missTypo:mt,maybe:mt?others(miss):kin,kind:'none'}:{hits,also:[],missing:null,kind:strong||desc[0].phrase?'about':'mention',partial:most<toks.length}}}
+    return miss?{hits:[],also:hits.filter(()=>!mt).map(h=>({d:h.d})),missing:miss,missTypo:mt,maybe:mt?others(miss):kin,kind:'none'}:{hits,also:[],missing:null,kind:strong||desc[0].phrase?'about':'mention',guess:!desc[0].phrase&&toks.some(t=>opts(t).some(o=>o[1]===.8)),partial:most<toks.length}}}
 if(typeof module!=='undefined'&&module.exports)module.exports=DrugSearch;else root.DrugSearch=DrugSearch;
 })(typeof window!=='undefined'?window:globalThis);
