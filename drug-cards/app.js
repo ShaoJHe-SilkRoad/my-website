@@ -43,7 +43,7 @@ function home(){const r=recent.map(n=>D.find(d=>d.n===n)).filter(Boolean);
   return (r.length?'<h2 class="g">Recent</h2><div class="tiles">'+r.map(d=>tile(d)).join('')+'</div><h2 class="g">All drugs</h2>':'')+chips()+'<div class="tiles" id="all">'+list()+'</div><p class="foot">'+(DATA.general?'Nursing study reference, not medical advice. Adult doses, general standard. Your hospital’s policy, order set and pump library come first.':'Adult doses. Hospital policy, order set and pump library come first.')+(location.pathname.startsWith('/drug-cards/')?' <a href="/">shaotinghe.com</a>':'')+'</p>'}
 
 /* nausea drugs side by side */
-const A=[['Metoclopramide','Slow stomach, feeding intolerance','Restlessness, EPS','Past tardive dyskinesia, bowel obstruction, epilepsy, Parkinson’s',DATA.anti[0],DATA.anti[1]],['Ondansetron (Zofran)','Chemo, post-op, general','Long QT, constipation, headache','Long QT, low K or Mg','4–8 mg IV/PO q8h (general standard)','Correct K and Mg, ECG'],['Dimenhydrinate (Gravol)',...DATA.gravol]];
+const A=[['Metoclopramide','Slow stomach, feeding intolerance','Restlessness, EPS','Past tardive dyskinesia, bowel obstruction, epilepsy, Parkinson’s',DATA.anti[0],DATA.anti[1]],['Ondansetron (Zofran)',...DATA.ond||['Chemo, post-op, general','Long QT, constipation, headache','Long QT, low K or Mg','4–8 mg IV/PO q8h (general standard)','Correct K and Mg, ECG']],['Dimenhydrinate (Gravol)',...DATA.gravol]];
 const AH=['Best for','Main risk','Avoid','Dose','Fix'];
 const anti=()=>'<article class="c cmp"><div class="hd"><h1>Nausea: which drug?</h1></div>'+A.map(a=>'<section class="s"><h2>'+esc(a[0])+'</h2><dl>'+a.slice(1).map((x,i)=>'<dt>'+AH[i]+'</dt><dd>'+esc(x)+'</dd>').join('')+'</dl></section>').join('')+'</article>';
 

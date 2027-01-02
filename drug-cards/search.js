@@ -91,7 +91,8 @@ function DrugSearch(data){
     const lead1=named.filter(n=>n.s===top),filed=!miss&&docs.some(x=>x.about.includes(key))&&!docs.some(x=>x.names.includes(key)||x.nw.includes(key))&&(lead1.every(n=>n.typo)||key.length<4||!lead1.some(n=>n.x.names.some(a=>a.startsWith(key))));
     if(top>=.45&&!filed){
       const typo=named.filter(n=>n.s===top)[0].typo,cut=typo?(short?.45:top-.12):Math.min(.8,top-.02);
-      const hits=named.filter(n=>n.s>=cut&&(typo||!n.typo)).sort((a,b)=>b.s-a.s).map(n=>({d:n.x.d,score:n.s,kind:n.typo?'typo':'name',why:n.label&&norm(n.x.d.n)!==n.label?n.label:''}));
+      const own=n=>norm(n.x.d.n).startsWith(key)?1:0;
+      const hits=named.filter(n=>n.s>=cut&&(typo||!n.typo)).sort((a,b)=>b.s-a.s||own(b)-own(a)).map(n=>({d:n.x.d,score:n.s,kind:n.typo?'typo':'name',why:n.label&&norm(n.x.d.n)!==n.label?n.label:''}));
       const set=new Set(hits.map(h=>h.d));
       const also=typo?[]:desc.filter(r=>r.n===toks.length&&!set.has(r.x.d)).map(r=>({d:r.x.d}));
       return{hits,also,missing:null,kind:hits[0].kind,maybe:typo?others(null):also2}}
